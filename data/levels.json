@@ -474,6 +474,8 @@
   {
     "id": "08",
     "title": "Tidal Shift",
+    "guide": true,
+    "guide_page": 1,
     "chapter": "Flux",
     "max_echoes": 1,
     "rows": [

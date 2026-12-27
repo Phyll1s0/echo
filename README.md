@@ -67,7 +67,7 @@ Open the local URL printed by the server. Web export uses the single-threaded Co
 
 On touch devices, a four-way direction pad appears below the board in portrait, or beside it in landscape. Each press moves exactly one tile; holding never repeats. **Leave an Echo** and **Undo** sit beside the pad. On desktop, the pad is hidden and keyboard/mouse input remains available. Detection uses the browser's primary pointer, hover capability, and touch support; screen dimensions choose the layout, rather than treating every narrow window as a phone.
 
-Rotating or resizing preserves the current round, echoes, and undo history. Menus, settings, and help scroll where needed. Browser progress is stored locally in IndexedDB under `user://echo/progress.json`, separate from other games on the same domain. It persists on the same browser and device; clearing site data also clears those saves. Native saves are unchanged.
+Each room remembers its own unfinished route, including pending edits. **Continue** opens the most recent campaign draft. The address follows the current room so refreshing a shared link returns to the puzzle you are playing. The browser uses IndexedDB and a per-room local storage copy to coordinate tabs. Clearing site data removes those saves.
 
 The release is deployed at `/echo/` through the existing [personal-site repository](https://github.com/Phyll1s0/Phyll1s0.com), which verifies the exported files and their hashes before publishing.
 
@@ -89,6 +89,8 @@ The release is deployed at `/echo/` through the existing [personal-site reposito
 The small GitHub mark in the upper-right corner of the home screen opens this repository in your browser. The gear beside it opens Settings. During play, use the pause icon or press Esc to open the sidebar. Settings has **Audio**, **Display**, and **Puzzle** tabs for music and effects levels, footsteps, fullscreen, motion, movement animation speed, room title duration, echo paths, and path contrast. Preferences save automatically. **How to Play** is available in Settings; room hints are available with H or **Hint** in the pause sidebar.
 
 Choose **English** or **Simplified Chinese** in the language row at the top of Settings. Changes apply immediately and persist after restarting. Menus, chapter and room names, hints, instructions, and completion messages all follow the selected language. Switching languages preserves the current puzzle, pending echo edits, and undo history.
+
+**Hint** starts with a nudge. **Example Route** shows separate arrows for each recording and the final walk. It highlights the next input while your route matches. After revealing the example, open Hint again to check your place. On small boards the counter also shows nearby door conditions. The question mark in **10 Tidal Shift** opens the bridge demonstration.
 
 ![Settings with language, audio, display, and puzzle controls](docs/images/settings.png)
 

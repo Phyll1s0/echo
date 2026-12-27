@@ -1509,3 +1509,45 @@ msgstr "左翅绕四步的小圈，右翅用两步返回。B 应在 A 再次回�
 
 msgid "Record UULLLUUUURDLU, then UURRRUUUUDU. Walk UULDLURRUUUUUU."
 msgstr "先录制 UULLLUUUURDLU，再录制 UURRRUUUUDU，最后走 UULDLURRUUUUUU。"
+
+msgid "Previous"
+msgstr "上一条"
+
+msgid "Next Hint"
+msgstr "下一条提示"
+
+msgid "Example Route"
+msgstr "示例路线"
+
+msgid "Tap Undo to return to the step you want to change."
+msgstr "点按撤销，回到想修改的那一步。"
+
+msgid "Walk to A and tap Leave an Echo. Then take the path to the exit."
+msgstr "走到 A，点按「留下回声」，再沿另一条路走到出口。"
+
+msgid "In progress"
+msgstr "进行中"
+
+msgid "Echo %d"
+msgstr "回声 %d"
+
+msgid "Exit"
+msgstr "出口"
+
+msgid "Next move   %d / %d"
+msgstr "下一步   %d / %d"
+
+msgid "Recorded"
+msgstr "已录制"
+
+msgid "%d moves"
+msgstr "%d 步"
+
+msgid "Your route differs from the example at step %d."
+msgstr "你的路线从第 %d 步起与示例不同。"
+
+msgid "Echo %d differs from this example."
+msgstr "回声 %d 的路线与示例不同。"
+
+msgid "Leave an echo now."
+msgstr "现在可以留下回声。"

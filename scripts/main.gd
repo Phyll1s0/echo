@@ -7,6 +7,7 @@ const Atmosphere = preload("res://scripts/atmosphere.gd")
 const Mark = preload("res://scripts/mark.gd")
 const REPOSITORY_URL := "https://github.com/Phyll1s0/echo"
 const ChapterGuide = preload("res://scripts/chapter_guide.gd")
+const RouteHint = preload("res://scripts/route_hint.gd")
 const MUSIC := preload("res://assets/audio/stillwater.ogg")
 const STEPS := [preload("res://assets/audio/step.wav"), preload("res://assets/audio/step_b.wav"), preload("res://assets/audio/step_c.wav")]
 const SOUNDS := {
@@ -53,6 +54,7 @@ var music_fade: Tween
 var music_position := 0.0
 var closing := false
 var hint_index := -1
+var route_hint
 var status_text := ""
 var beat_label: Label
 var capacity_label: Label
@@ -132,6 +134,7 @@ func _profile() -> String:
 func _adapt_layout() -> void:
 	if not is_instance_valid(page) or layout_profile == _profile(): return
 	var previous_modal := modal_kind
+	var hint_round: int = route_hint.selected_round if is_instance_valid(route_hint) else -1
 	var previous_guide_page := guide_page
 	var previous_guide_step: int = guide_demo.step_index if is_instance_valid(guide_demo) else 0
 	var previous_guide_playing: bool = guide_demo.playing if is_instance_valid(guide_demo) else false
@@ -143,6 +146,7 @@ func _adapt_layout() -> void:
 		"game": _show_game()
 	room_return = return_page
 	match previous_modal:
+		"hint": _show_hint_sheet(hint_round)
 		"settings": show_settings()
 		"pause": show_pause()
 		"help": show_help()
@@ -173,9 +177,12 @@ func _layout() -> void:
 			modal_panel.custom_minimum_size.x = panel_width
 		rescale_text(modal)
 		if is_instance_valid(modal_scroll) and modal_kind != "pause":
-			modal_scroll.custom_minimum_size.y = minf(modal_scroll.get_child(0).get_combined_minimum_size().y, maxf(100, size.y - 70))
+			var inset := 30 if modal_kind == "hint" else 70
+			modal_scroll.custom_minimum_size.y = minf(modal_scroll.get_child(0).get_combined_minimum_size().y, maxf(100, size.y - inset))
 
 func _fresh_page(name_: String, landscape: String = "") -> void:
+	if screen == "game" and name_ != "game":
+		store.sync_room_url("")
 	_dismiss_room_title()
 	_close_modal()
 	if is_instance_valid(page):
@@ -380,7 +387,8 @@ func show_rooms(chapter: String) -> void:
 		if info.chapter != chapter:
 			continue
 		var done: bool = _completed_rooms(chapter).has(info.id)
-		var unlocked: bool = chapter == EXTRA or done or i == 0 or info.get("chapter_entry", false) or store.data.completed.has(levels[i-1].id) or store.data.completed.has(info.get("also_unlock_after", ""))
+		var in_progress: bool = chapter != EXTRA and store.has_campaign_draft(info.id)
+		var unlocked: bool = chapter == EXTRA or done or in_progress or i == 0 or info.get("chapter_entry", false) or store.data.completed.has(levels[i-1].id) or store.data.completed.has(info.get("also_unlock_after", ""))
 		var room := list_action("%s    %s" % [room_number(i), tr(info.title)], open_level.bind(i, true))
 		room.set_meta("base_px", 18 if compact_ui() else 21)
 		room.disabled = not unlocked
@@ -389,6 +397,9 @@ func show_rooms(chapter: String) -> void:
 		room.tooltip_text = state
 		if done:
 			_row_value(room, "✓")
+		elif in_progress:
+			_row_value(room, "○")
+			room.accessibility_description = tr("In progress")
 		index.add_child(room)
 	_layout()
 
@@ -407,10 +418,11 @@ func open_level(index: int, resume: bool = false, introduce: bool = true) -> voi
 	session = Puzzle.new(levels[index])
 	if entered_from_rooms:
 		room_return = show_rooms.bind(session.level.chapter)
-	var saved: Variant = store.data.session
+	store.sync_room_url(session.level.id, resume)
+	var saved: Variant = store.campaign_draft(session.level.id)
 	if session.level.chapter == EXTRA:
 		saved = store.data.extra_sessions.get(session.level.id, {})
-	elif saved.get("level_id") != session.level.id and session.level.has("legacy_id"):
+	elif session.level.has("legacy_id") and not store.has_campaign_draft(session.level.id) and store.data.extra_sessions.has(session.level.legacy_id):
 		saved = store.data.extra_sessions.get(session.level.legacy_id, {}).duplicate(true)
 		if not saved.is_empty():
 			saved.level_id = session.level.id
@@ -487,6 +499,7 @@ func _show_game(introduce: bool = false) -> void:
 	board.move_requested.connect(try_move)
 	board.inspection_changed.connect(func(message: String): status_text = message; _refresh())
 	board.motion_finished.connect(_animation_done)
+	board.resized.connect(_refresh_gate_caption)
 	message_label = text_label("", 14 if compact_ui() else 18, ink, HORIZONTAL_ALIGNMENT_CENTER)
 	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	message_label.custom_minimum_size.y = 24 if compact_ui() else 38 * ui_scale()
@@ -655,19 +668,28 @@ func _save_session() -> void:
 		var completed := _completed_rooms(session.level.chapter)
 		completed[session.level.id] = {"echoes": session.echoes.size(), "beats": session.tick()}
 		if is_extra: store.data.extra_sessions.erase(session.level.id)
-		else: store.data.session = {}
+		else: store.set_campaign_draft(session.level.id, {})
 	elif is_extra:
 		store.data.extra_sessions[session.level.id] = session.snapshot()
 	else:
-		store.data.session = session.snapshot()
+		store.set_campaign_draft(session.level.id, session.snapshot())
 	if not store.flush():
 		status_text = store.last_error
+
+func _refresh_gate_caption() -> void:
+	if not is_instance_valid(board) or not is_instance_valid(capacity_label): return
+	capacity_label.text = tr("  /  Echoes  %d / %d") % [session.echoes.size(), session.level.max_echoes]
+	if board.cell_size() >= 26: return
+	for gate in session.gates:
+		if session.player() in [gate.a, gate.b]:
+			capacity_label.text = "  /  " + (tr("Gate requires %s") % board.gate_condition(gate))
+			return
 
 func _refresh() -> void:
 	if screen != "game":
 		return
 	beat_label.text = tr("Beat %02d") % session.tick()
-	capacity_label.text = tr("  /  Echoes  %d / %d") % [session.echoes.size(), session.level.max_echoes]
+	_refresh_gate_caption()
 	message_label.text = tr(status_text)
 	message_label.visible = not compact_ui() or not status_text.is_empty()
 	if status_text.begins_with("Projection requires "):
@@ -746,7 +768,7 @@ func edit_last() -> void:
 		return
 	if session.rerecord_last():
 		board.cancel_animation()
-		status_text = "Press Z to return to the step you want to change."
+		status_text = "Tap Undo to return to the step you want to change." if touch_controls else "Press Z to return to the step you want to change."
 		_save_session()
 		_refresh()
 
@@ -754,10 +776,60 @@ func toggle_routes() -> void:
 	_toggle_setting("paths")
 
 func next_hint() -> void:
-	var tips: Array = [session.level.intro] + session.level.hints
-	hint_index = (hint_index + 1) % tips.size()
-	status_text = tips[hint_index]
-	_refresh()
+	# Once revealed, the worked route stays one tap away throughout this attempt.
+	hint_index = mini(hint_index + 1, session.level.hints.size())
+	if compact_ui() or touch_controls or hint_index == session.level.hints.size():
+		_show_hint_sheet()
+	else:
+		status_text = _hint_text()
+		_refresh()
+
+func _hint_text() -> String:
+	if hint_index > 0: return session.level.hints[hint_index - 1]
+	if touch_controls and session.level.id == "01":
+		return "Walk to A and tap Leave an Echo. Then take the path to the exit."
+	return session.level.intro
+
+func _show_hint_sheet(selected_round: int = -1) -> void:
+	var example: bool = hint_index == session.level.hints.size()
+	var content := _panel("hint", "", 590)
+	var short_screen := size.y < 360
+	if short_screen:
+		content.get_child(0).hide()
+		content.add_theme_constant_override("separation", 3)
+	modal_panel.add_theme_stylebox_override("panel", box(surface, Color.TRANSPARENT, 16 if compact_ui() else 28))
+	content.get_child(1).hide()
+	var header := HBoxContainer.new()
+	content.add_child(header)
+	header.add_child(text_label("Example Route" if example else "Hint", 21))
+	header.add_child(spacer())
+	var close := action("×", _resume_game, 44)
+	close.accessibility_name = tr("Back")
+	close.set_meta("base_px", 24)
+	header.add_child(close)
+	if example:
+		route_hint = RouteHint.new()
+		content.add_child(route_hint)
+		route_hint.configure(session, ink, muted, accent)
+		if selected_round >= 0: route_hint.select_round(selected_round)
+	else:
+		var tip := text_label(_hint_text(), 16 if compact_ui() else 18)
+		tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(tip)
+	var navigation := HBoxContainer.new()
+	if short_screen and example:
+		header.add_child(navigation)
+		header.move_child(navigation, -2)
+	else:
+		content.add_child(navigation)
+	if hint_index > 0:
+		navigation.add_child(action("Previous", func(): hint_index -= 1; _show_hint_sheet()))
+	navigation.add_child(spacer())
+	if not example:
+		var last: bool = hint_index + 1 == session.level.hints.size()
+		navigation.add_child(action("Example Route" if last else "Next Hint", next_hint))
+	content.add_child(Control.new())
+	_focus_dialog(close)
 
 func _close_modal() -> void:
 	_commit_volume()
@@ -769,6 +841,7 @@ func _close_modal() -> void:
 	modal_panel = null
 	modal_scroll = null
 	guide_demo = null
+	route_hint = null
 	setting_values.clear()
 	if is_instance_valid(page):
 		page.process_mode = Node.PROCESS_MODE_INHERIT
@@ -1237,6 +1310,8 @@ func show_complete() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and (event.ctrl_pressed or event.meta_pressed or event.alt_pressed):
+		return
 	if title_card != null and ((event is InputEventKey and event.pressed and not event.echo) or (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed)):
 		_dismiss_room_title()
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -1245,11 +1320,15 @@ func _input(event: InputEvent) -> void:
 	if code == KEY_F11:
 		_toggle_setting("fullscreen")
 	elif modal != null:
-		if code == KEY_ESCAPE:
+		if modal_kind == "hint" and code == KEY_H:
+			if route_hint != null: _resume_game()
+			else: next_hint()
+		elif code == KEY_ESCAPE:
 			if modal_kind == "complete": show_rooms(session.level.chapter)
 			elif modal_kind == "help": show_settings()
 			elif modal_kind == "settings": _leave_settings()
 			elif modal_kind == "pause": _resume_game()
+			elif modal_kind == "hint": _resume_game()
 			elif modal_kind == "guide": _close_chapter_guide()
 			else: _close_modal()
 		elif code == KEY_Z and modal_kind == "complete":

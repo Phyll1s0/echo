@@ -83,6 +83,139 @@ noHover.addEventListener('change', queueViewport);
 window.visualViewport?.addEventListener('resize', queueViewport);
 commitViewport();
 
+// Each running Godot tab has its own in-memory copy of IDBFS. Publish changes
+// per room so a tab with an older filesystem cannot roll back another room.
+window.echoProgress = (() => {
+	const prefix = 'echo.progress.v1.';
+	const preferences = ['language', 'volume', 'music_volume', 'sound', 'motion', 'step_sounds',
+		'fullscreen', 'paths', 'move_speed', 'room_titles', 'path_weight'];
+	let active = '';
+	let baseline;
+	let entering = false;
+	let blocked = false;
+	const overlay = document.getElementById('status');
+
+	function stored(key) {
+		try { return JSON.parse(localStorage.getItem(key)); }
+		catch { return null; }
+	}
+
+	function room(data, id) {
+		const extra = id.startsWith('X');
+		return {
+			draft: (extra ? data.extra_sessions : data.campaign_sessions)[id] || null,
+			done: (extra ? data.extra_completed : data.completed)[id] || null,
+		};
+	}
+
+	function read(data) {
+		const rooms = [];
+		for (let i = 0; i < localStorage.length; i++) {
+			const key = localStorage.key(i);
+			if (!key?.startsWith(prefix)) continue;
+			const id = key.slice(prefix.length);
+			if (!/^X?\d{2}$/.test(id)) continue;
+			const record = stored(key);
+			if (!record || !Number.isFinite(record.time)) continue;
+			const extra = id.startsWith('X');
+			const drafts = extra ? data.extra_sessions : data.campaign_sessions;
+			if (record.draft?.level_id === id) drafts[id] = record.draft;
+			else delete drafts[id];
+			if (record.done) (extra ? data.extra_completed : data.completed)[id] = record.done;
+			if (!extra) rooms.push({id, time: record.time});
+		}
+		if (rooms.length) {
+			rooms.sort((a, b) => a.time - b.time);
+			const order = new Set(data.campaign_order);
+			for (const {id} of rooms) {
+				order.delete(id);
+				if (data.campaign_sessions[id]) order.add(id);
+			}
+			data.campaign_order = [...order];
+			const latest = rooms[rooms.length - 1].id;
+			data.session = data.campaign_sessions[latest] || [...order].reverse()
+				.map(id => data.campaign_sessions[id])
+				.find(draft => draft?.draft?.length > 1 || draft?.echoes?.length || draft?.edit_origin) || {};
+		}
+		for (const name of preferences) {
+			const value = stored(prefix + name);
+			if (value !== null) data[name] = value;
+		}
+		return data;
+	}
+
+	function conflict(language) {
+		blocked = true;
+		const zh = language === 'zh_CN';
+		overlay.querySelector('progress').hidden = true;
+		overlay.querySelector('#loading-label').hidden = true;
+		const message = overlay.querySelector('#status-notice');
+		message.textContent = zh ? '另一标签页已更新本关。重新加载可继续最新路线。'
+			: 'Another tab updated this room. Reload to continue its latest route.';
+		message.hidden = false;
+		const retry = overlay.querySelector('#retry');
+		retry.textContent = zh ? '重新加载' : 'Reload';
+		retry.hidden = false;
+		overlay.style.opacity = '1';
+		document.body.appendChild(overlay);
+		retry.focus();
+	}
+
+	return {
+		setRoom(id) {
+			active = id;
+			entering = true;
+			const url = new URL(location.href);
+			url.searchParams.delete('number');
+			if (id) url.searchParams.set('room', id);
+			else url.searchParams.delete('room');
+			if (url.href !== location.href) history.replaceState(history.state, '', url);
+		},
+		loadSave(raw) {
+			baseline = JSON.parse(raw);
+			try { read(baseline); } catch { baseline = JSON.parse(raw); return raw; }
+			return JSON.stringify(baseline);
+		},
+		mergeSave(raw) {
+			if (blocked) return '';
+			const data = JSON.parse(raw);
+			try {
+				if (active) {
+					const next = room(data, active);
+					const proposed = JSON.stringify(next);
+					const before = JSON.stringify(room(baseline, active));
+					if (entering || before !== proposed) {
+						const key = prefix + active;
+						const latest = stored(key);
+						if (latest && Number.isFinite(latest.time)) {
+							const remote = JSON.stringify({draft: latest.draft, done: latest.done});
+							if (remote !== before && remote !== proposed) {
+								conflict(data.language);
+								return '';
+							}
+						}
+						try {
+							localStorage.setItem(key, JSON.stringify({...next, time: Date.now()}));
+						} catch {
+							// A full quota must not leave a stale mirror masking the file save.
+							localStorage.removeItem(key);
+						}
+					}
+				}
+				for (const name of preferences) {
+					if (data[name] !== baseline[name]) localStorage.setItem(prefix + name, JSON.stringify(data[name]));
+				}
+				entering = false;
+				baseline = data;
+				return JSON.stringify(read(JSON.parse(raw)));
+			} catch {
+				// Restricted storage still permits Godot's normal file save.
+				return raw;
+			}
+		},
+	};
+})();
+
 (function () {
 	const overlay = document.getElementById('status');
 	const progress = document.getElementById('status-progress');

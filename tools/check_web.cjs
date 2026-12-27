@@ -124,6 +124,8 @@ try{
  await page.screenshot({path:`builds/web-${kind}-complete.png`,scale:'css'});
  await page.reload();await ready(page);
  assert.equal((await page.evaluate(()=>readProgress())).completed['01'].beats,4);
+ // A refresh resumes the room URL. Navigate home before opening preferences.
+ await page.goto(url);await ready(page);
  await page.setViewportSize({width:390,height:664});size='390x664';await page.waitForTimeout(800);
  await tap('settings');await page.waitForTimeout(500);
  await tap('chinese');await saved(page,async()=> (await readProgress())?.language==='zh_CN');
