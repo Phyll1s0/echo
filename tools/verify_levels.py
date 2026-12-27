@@ -345,6 +345,29 @@ class Room:
             relaxed = json.loads(json.dumps(self.level))
             relaxed["gates"][-1].pop("vacant")
             assert Room(relaxed).shortest_final([records[0], lingering_b]) is not None, "The last empty-B condition must enforce the handoff"
+        if self.level["id"] == "35":
+            # The last signal is a real choice: A then B opens the inner arm,
+            # but returning to A traps the traveller one step from the star.
+            route = self.level["recordings"][0]
+            assert self.shortest_final([self.replay(route[:-1], [])]) is None, "B must follow the first A pulse"
+            returning = self.replay(route + "U", [])
+            assert self.shortest_final([returning]) is None, "A must stay empty after the B pulse"
+            lit_star = dict(self.level, gates=[gate for gate in self.level["gates"] if not gate.get("vacant")])
+            assert Room(lit_star).shortest_final([returning]) is not None, "Only the dark doors reject this late return"
+        if self.level["id"] in ["34", "27"]:
+            for source in ["A", "B"]:
+                assert self.goal not in self.recording_reach([self.pads[source]]), "Neither relay can skip its other signal"
+        if self.level["id"] == "44":
+            assert self.pads["B"] not in self.recording_reach(), "The far dock needs a previous visit to A"
+            assert self.pads["B"] in self.recording_reach([self.pads["A"]]), "A must light an exit from the far dock"
+            for portal, post in [("I", "B"), ("II", "A")]:
+                other = [pair for pair in self.level["portals"] if pair["id"] != portal]
+                cut = Room(dict(self.level, portals=other))
+                assert cut.pads[post] not in cut.recording_reach([cut.pads["A"]]), "Both portal crossings must matter"
+            first = records[0].index(self.pads["A"])
+            early = self.replay(self.level["recordings"][0][:first], [])
+            second = self.replay(self.level["recordings"][1], [early])
+            assert self.shortest_final([early, second]) is None, "Opening the dock is not enough: A must return for the core"
         if self.level["id"] in ["37", "41"]:
             assert self.pads["B"] not in self.recording_reach(), "B must depend on an earlier A recording"
         if self.level["id"] == "37":

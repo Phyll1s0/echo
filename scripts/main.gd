@@ -680,10 +680,18 @@ func _refresh_gate_caption() -> void:
 	if not is_instance_valid(board) or not is_instance_valid(capacity_label): return
 	capacity_label.text = tr("  /  Echoes  %d / %d") % [session.echoes.size(), session.level.max_echoes]
 	if board.cell_size() >= 26: return
+	var adjacent: Array[String] = []
+	var condition := ""
+	var arrows := {Vector2i.LEFT: "←", Vector2i.RIGHT: "→", Vector2i.UP: "↑", Vector2i.DOWN: "↓"}
 	for gate in session.gates:
 		if session.player() in [gate.a, gate.b]:
-			capacity_label.text = "  /  " + (tr("Gate requires %s") % board.gate_condition(gate))
-			return
+			var toward: Vector2i = gate.b if session.player() == gate.a else gate.a
+			condition = board.gate_condition(gate)
+			adjacent.append(arrows[toward - session.player()] + " " + condition)
+	if adjacent.size() == 1:
+		capacity_label.text = "  /  " + (tr("Gate requires %s") % condition)
+	elif adjacent.size() > 1:
+		capacity_label.text = "  /  " + "   ".join(adjacent)
 
 func _refresh() -> void:
 	if screen != "game":

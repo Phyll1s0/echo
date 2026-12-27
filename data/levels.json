@@ -886,51 +886,40 @@
     "chapter_entry": true,
     "max_echoes": 1,
     "rows": [
-      "####A####",
-      "####.####",
-      "###...###",
-      "##..#..##",
-      "....X....",
-      "##..#..##",
-      "###...###",
-      "####.####",
-      "####S####"
+      "#####A#####",
+      "#####B#####",
+      "####...####",
+      "##...#...##",
+      "#..#####..#",
+      ".....X.....",
+      "#..#####..#",
+      "##...#...##",
+      "####...####",
+      "#####.#####",
+      "#####S#####"
     ],
     "gates": [
       {
         "a": [
-          3,
-          3
-        ],
-        "b": [
-          3,
-          4
-        ],
-        "requires": [
-          "A"
-        ]
-      },
-      {
-        "a": [
-          3,
-          5
-        ],
-        "b": [
-          3,
-          4
-        ],
-        "requires": [
-          "A"
-        ]
-      },
-      {
-        "a": [
           2,
-          4
+          5
         ],
         "b": [
           3,
-          4
+          5
+        ],
+        "requires": [
+          "A"
+        ]
+      },
+      {
+        "a": [
+          8,
+          5
+        ],
+        "b": [
+          7,
+          5
         ],
         "requires": [
           "A"
@@ -939,51 +928,37 @@
       {
         "a": [
           3,
-          4
+          5
         ],
         "b": [
           4,
-          4
-        ],
-        "requires": [],
-        "vacant": [
-          "A"
-        ]
-      },
-      {
-        "a": [
-          5,
-          3
-        ],
-        "b": [
-          5,
-          4
+          5
         ],
         "requires": [
-          "A"
+          "B"
         ]
       },
       {
         "a": [
-          5,
+          7,
+          5
+        ],
+        "b": [
+          6,
+          5
+        ],
+        "requires": [
+          "B"
+        ]
+      },
+      {
+        "a": [
+          4,
           5
         ],
         "b": [
           5,
-          4
-        ],
-        "requires": [
-          "A"
-        ]
-      },
-      {
-        "a": [
-          5,
-          4
-        ],
-        "b": [
-          4,
-          4
+          5
         ],
         "requires": [],
         "vacant": [
@@ -993,26 +968,27 @@
       {
         "a": [
           6,
-          4
+          5
         ],
         "b": [
           5,
-          4
+          5
         ],
-        "requires": [
+        "requires": [],
+        "vacant": [
           "A"
         ]
       }
     ],
     "recordings": [
-      "UULULUURURUU"
+      "UULULLUUUURRURUUD"
     ],
-    "final": "UURURUULULLDDR",
-    "intro": "Borrow the light of the upper star tip. Enter while it shines and cross the centre when it goes dark.",
+    "final": "UURURRUUURDLURDLLLL",
+    "intro": "The star opens in three beats. Read the three doors from the outside in.",
     "hints": [
-      "The upper tip holds A. Record a walk that ends there.",
-      "Take the opposite arm. Enter on the last beat of light; the echo fades as you step inside.",
-      "Record UULULUURURUU. Walk UURURUULULLDDR."
+      "The first door needs A, the next needs B, and the last needs A empty.",
+      "Touch the top of the star, then step down to B and end the recording. Circle either side until the first door opens.",
+      "Record UULULLUUUURRURUUD. Walk UURURRUUURDLURDLLLL."
     ]
   },
   {
@@ -1267,19 +1243,32 @@
     "chapter_entry": true,
     "max_echoes": 1,
     "rows": [
-      "##...A.##",
-      "#..###..#",
+      "##..A..##",
+      "...###..B",
       "..#...#..",
       ".#..#..#.",
       ".#.#X..#.",
-      ".....##..",
-      "#..#.#..#",
-      "##...####",
+      "....###..",
+      "#..###..#",
+      "##.....##",
       "####.####",
       "####.####",
       "####S####"
     ],
     "gates": [
+      {
+        "a": [
+          4,
+          2
+        ],
+        "b": [
+          5,
+          2
+        ],
+        "requires": [
+          "A"
+        ]
+      },
       {
         "a": [
           5,
@@ -1290,32 +1279,19 @@
           4
         ],
         "requires": [
-          "A"
-        ]
-      },
-      {
-        "a": [
-          4,
-          5
-        ],
-        "b": [
-          4,
-          4
-        ],
-        "requires": [
-          "A"
+          "B"
         ]
       }
     ],
     "recordings": [
-      "UUUUULLLLUUURURURRR"
+      "UUULLUULLUUUURRURRRRDRR"
     ],
-    "final": "UUULLULURUURURRDRDLL",
-    "intro": "The stick splits into two ribbons. The sugar at the centre unwraps when the outer ribbon reaches A.",
+    "final": "UUULLULURDLURUURURRDRDLL",
+    "intro": "One ribbon circles the candy. The other curls into its centre.",
     "hints": [
-      "Follow the rim with your recording. You can trace the inner curl yourself.",
-      "Count from the fork. Arrive beside the centre as your echo reaches the top.",
-      "Record UUUUULLLLUUURURURRR. Walk UUULLULURUURURRDRDLL."
+      "The top of the rim opens the inner curl. The right edge opens the centre.",
+      "Trace the rim from either side. After A, your echo needs five more moves to reach B. Take the small bend inside the curl.",
+      "Record UUULLUULLUUUURRURRRRDRR. Walk UUULLULURDLURUURURRDRDLL."
     ]
   },
   {
@@ -1516,15 +1492,15 @@
       }
     ],
     "recordings": [
-      "UUDUDUDURL"
+      "UURRDULLR"
     ],
-    "final": "UUDURRDDRR",
+    "final": "UURRDURRDD",
     "chapter_entry": true,
     "intro": "Watch the triangle. It marks the group that will sink when you take your next step.",
     "hints": [
       "A tile can rise as you step onto it. Plan for the next group, rather than avoiding every tile that is submerged now.",
       "The lower crossing and the upper loop reach the exit on different beats. Let your echo visit A at the beat before you cross a gate.",
-      "Record UUDUDUDURL. Finally walk UUDURRDDRR."
+      "Record UURRDULLR. Walk UURRDURRDD."
     ]
   },
   {
@@ -1886,37 +1862,51 @@
     "title": "Short Circuit",
     "chapter_entry": true,
     "rows": [
-      "A..####",
-      "...####",
-      "S.>>>.X",
-      "...####"
+      "..B###...",
+      "...##X...",
+      "A..#####^",
+      "...#####^",
+      ".S.>>>..."
     ],
     "gates": [
       {
         "a": [
-          5,
-          2
+          7,
+          4
         ],
         "b": [
-          6,
-          2
+          8,
+          4
         ],
         "requires": [
           "A"
+        ]
+      },
+      {
+        "a": [
+          6,
+          1
+        ],
+        "b": [
+          5,
+          1
+        ],
+        "requires": [
+          "B"
         ]
       }
     ],
     "max_echoes": 1,
     "recordings": [
-      "UU"
+      "UULUURR"
     ],
-    "final": "RRR",
+    "final": "RRRRULLL",
     "hints": [
-      "The arrows carry you to the first ordinary tile. The whole ride costs one beat.",
-      "A is only two steps away. Let your echo handle it while you use the express lane.",
-      "Record UU. Finally walk RRR."
+      "The first current brings you near the A gate. After the turn, a second current carries you toward the B gate.",
+      "Send your echo up the left bank to A, then across to B. On the short route the two gates are four beats apart.",
+      "Record UULUURR. Walk RRRRULLL."
     ],
-    "intro": "Cross the express lane while your echo reaches A. A whole current is one beat.",
+    "intro": "Ride both currents. Each row of arrows takes one beat, however far it carries you.",
     "guide": true,
     "guide_page": 1
   },
@@ -1978,17 +1968,17 @@
     ],
     "max_echoes": 2,
     "recordings": [
-      "RRUDLRLULRRLLRL",
-      "RLRLRRRRRRURLRL"
+      "RRUDLRDLLUU",
+      "DLURRRRRRRU"
     ],
-    "final": "DRLRLRLRLRRRURRR",
+    "final": "DRRULURDRRRR",
     "hints": [
-      "The portal lands on the lens. Arrange a meeting there after one self has raised bank b.",
-      "The first echo must revisit the diamond: b gets your second recording out; a gets you home.",
-      "Use the lower loop to arrive after the bridge swap. The short current changes your arrival beat.",
-      "Record RRUDLRLULRRLLRL, then RLRLRRRRRRURLRL. Finally walk DRLRLRLRLRRRURRR."
+      "Visit the diamond above L during the first recording. Come back to L with the second traveller, then split toward A and B.",
+      "Raise b for the second recording. On your final trip you can switch back to a yourself. The echo remembers crossing b.",
+      "Try meeting on L at beat six. On the final trip, turn the switch on beat seven and step back into the portal.",
+      "Record RRUDLRDLLUU, then DLURRRRRRRU. Walk DRRULURDRRRR."
     ],
-    "intro": "Meet on the lens, swap the bridge banks, then split between A and B."
+    "intro": "Record two trips through the same portal. The first echo can help the second leave the lens."
   },
   {
     "id": "29",
@@ -2946,13 +2936,13 @@
     "art": "warp",
     "max_echoes": 2,
     "rows": [
+      "...###...",
+      "...###...",
       "A..###..B",
-      ".........",
-      "...#.#...",
-      "#.##.##.#",
+      "#.#####.#",
       "#...X...#",
-      "#.##.##.#",
-      "...#.#...",
+      "#########",
+      "...###...",
       "....S....",
       "...###..."
     ],
@@ -2985,16 +2975,23 @@
       {
         "cells": [
           [
+            7,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "requires": [
+          "A"
+        ]
+      },
+      {
+        "cells": [
+          [
             3,
             4
-          ],
-          [
-            4,
-            3
-          ],
-          [
-            4,
-            5
           ],
           [
             5,
@@ -3008,15 +3005,15 @@
       }
     ],
     "recordings": [
-      "LLULLDLLLLLUL",
-      "RRURRDRRRRRUR"
+      "RRURRDDLLURDL",
+      "LLULDDLUURDDR"
     ],
-    "final": "LLULUUUUURRRDDD",
-    "intro": "The portal docks fold opposite corners together. Rejoin through a bridge made of light.",
+    "final": "RRURDRULDDDDRRR",
+    "intro": "Cross to the opposite docks. A lights a way off the far dock, then both signals open the core.",
     "hints": [
-      "Either portal carries you to the opposite upper island. Both upper posts power the central spans.",
-      "Record a visit to each upper post, then choose a dock and approach the core from another side.",
-      "Record LLULLDLLLLLUL, then RRURRDRRRRRUR. Walk LLULUUUUURRRDDD."
+      "Start with the lower-right portal. Your first visit to A lets the other echo leave the upper-right landing.",
+      "Circle back to A as the second echo reaches B. Approach the core from either side on that same beat.",
+      "Record RRURRDDLLURDL, then LLULDDLUURDDR. Walk RRURDRULDDDDRRR."
     ]
   }
 ]

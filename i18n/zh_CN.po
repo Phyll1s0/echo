@@ -881,8 +881,8 @@ msgstr "先录下 上上上上下上上上右左右左右左下上右左下上�
 msgid "Record UUDUUDDUDDRRUUDDU, then UUDURRUUUULLRLDUD. Finally walk UUDUUDDURRUURRRRRR."
 msgstr "先录下 上上下上上下下上下下右右上上下下上，再录下 上上下上右右上上上上左左右左下上下。最后走 上上下上上下下上右右上上右右右右右右。"
 
-msgid "Record UUDUDUDURL. Finally walk UUDURRDDRR."
-msgstr "先录下 上上下上下上下上右左。最后走 上上下上右右下下右右。"
+msgid "Record UURRDULLR. Walk UURRDURRDD."
+msgstr "先录制 UURRDULLR，最后走 UURRDURRDD。"
 
 msgid "Record UDRRUDRLUUDULR. Finally walk UDRRUDRRDDUURR."
 msgstr "先录下 上下右右上下右左上上下上左右。最后走 上下右右上下右右下下上上右右。"
@@ -980,11 +980,11 @@ msgstr "你会停在连锁后的第一个普通格。"
 msgid "Two islands, one beat apart. The matching rings connect them."
 msgstr "两座小岛，相隔一拍。同编号的断环将它们相连。"
 
-msgid "Cross the express lane while your echo reaches A. A whole current is one beat."
-msgstr "让回声前往 A，同时走上疾行道。整段疾行只占一拍。"
+msgid "Ride both currents. Each row of arrows takes one beat, however far it carries you."
+msgstr "搭乘两段水流。每段连续的箭头只用一拍，无论它把你送多远。"
 
-msgid "Meet on the lens, swap the bridge banks, then split between A and B."
-msgstr "在透镜上相会，切换桥组，再分别前往 A 和 B。"
+msgid "Record two trips through the same portal. The first echo can help the second leave the lens."
+msgstr "录制两条穿过同一传送门的路线。第一道回声可以帮第二道回声离开透镜。"
 
 msgid "Link two portal pairs in one move. Enter together, then let one echo go."
 msgstr "一步串联两对传送门。一起打开入口，再让一条回声消散。"
@@ -995,20 +995,20 @@ msgstr "同编号的断环相连。走入一端，这一拍就从另一端走出
 msgid "Use the portal to record a visit to A. Your next self can take the lower path."
 msgstr "通过传送门录下前往 A 的路线。下一轮的你可以走下方的路。"
 
-msgid "The arrows carry you to the first ordinary tile. The whole ride costs one beat."
-msgstr "箭头会把你带到第一个普通格。整段路只占一拍。"
+msgid "The first current brings you near the A gate. After the turn, a second current carries you toward the B gate."
+msgstr "第一段水流把你送到 A 门附近。拐弯后，第二段水流会带你接近 B 门。"
 
-msgid "A is only two steps away. Let your echo handle it while you use the express lane."
-msgstr "A 离起点只有两步。让回声负责 A，你来走疾行道。"
+msgid "Send your echo up the left bank to A, then across to B. On the short route the two gates are four beats apart."
+msgstr "让回声沿左岸上行到 A，再绕向 B。沿近路走，两次过门相隔四拍。"
 
-msgid "The portal lands on the lens. Arrange a meeting there after one self has raised bank b."
-msgstr "传送门出口就在透镜上。先让一个自己升起 b 桥组，再安排会合。"
+msgid "Visit the diamond above L during the first recording. Come back to L with the second traveller, then split toward A and B."
+msgstr "第一次录制时踩下 L 上方的菱形开关。返回 L 与第二道身影会合，再分头前往 A 和 B。"
 
-msgid "The first echo must revisit the diamond: b gets your second recording out; a gets you home."
-msgstr "第一条回声需要再次踩菱形：b 桥组让第二条录制通过，a 桥组让你抵达出口。"
+msgid "Raise b for the second recording. On your final trip you can switch back to a yourself. The echo remembers crossing b."
+msgstr "录制第二道回声时要升起 b。最后一轮，你可以亲自把桥切回 a，回声仍会沿录好的路线穿过 b。"
 
-msgid "Use the lower loop to arrive after the bridge swap. The short current changes your arrival beat."
-msgstr "利用下方回路，在桥组切换后抵达。短疾行道会改变你的到达拍数。"
+msgid "Try meeting on L at beat six. On the final trip, turn the switch on beat seven and step back into the portal."
+msgstr "试着让两道回声在第六拍相遇。最后一轮，你在第七拍踩下开关，再走回传送门。"
 
 msgid "A portal exit can feed into a current and then another portal. The whole chain is still one beat."
 msgstr "传送门出口可以接上疾行道，再进入另一对传送门。整条连锁仍然只算一拍。"
@@ -1022,11 +1022,11 @@ msgstr "内门需要 A 和 B，出口需要有 B、无 A：结束一条录制，
 msgid "Record DLU. Finally walk RRRR."
 msgstr "先录制 DLU，最后走 RRRR。"
 
-msgid "Record UU. Finally walk RRR."
-msgstr "先录制 UU，最后走 RRR。"
+msgid "Record UULUURR. Walk RRRRULLL."
+msgstr "先录制 UULUURR，最后走 RRRRULLL。"
 
-msgid "Record RRUDLRLULRRLLRL, then RLRLRRRRRRURLRL. Finally walk DRLRLRLRLRRRURRR."
-msgstr "先录制 RRUDLRLULRRLLRL，再录制 RLRLRRRRRRURLRL，最后走 DRLRLRLRLRRRURRR。"
+msgid "Record RRUDLRDLLUU, then DLURRRRRRRU. Walk DRRULURDRRRR."
+msgstr "先录制 RRUDLRDLLUU，再录制 DLURRRRRRRU，最后走 DRRULURDRRRR。"
 
 msgid "Record RUUURULLLRLRL, then LLLLURUDUUUDUDU. Finally walk LLLLULDDDLRLURRR."
 msgstr "先录制 RUUURULLLRLRL，再录制 LLLLURUDUUUDUDU，最后走 LLLLULDDDLRLURRR。"
@@ -1127,32 +1127,32 @@ msgstr "录制LULUULLULUURURRDRDR、RURUURRURUULULLDLDL，最后走 LULUUURUUULU
 msgid "Sugar Spiral"
 msgstr "棒棒糖"
 
-msgid "The stick splits into two ribbons. The sugar at the centre unwraps when the outer ribbon reaches A."
-msgstr "沿糖棍往上，两道糖纹在这里分开。外圈踩到 A，糖心就打开了。"
+msgid "One ribbon circles the candy. The other curls into its centre."
+msgstr "一条糖带沿外圈缠绕，另一条卷向糖心。"
 
-msgid "Follow the rim with your recording. You can trace the inner curl yourself."
-msgstr "让回声沿糖果边缘走，你沿着内侧卷纹绕向糖心。"
+msgid "The top of the rim opens the inner curl. The right edge opens the centre."
+msgstr "外圈顶端的 A 打开内圈通道，右边的 B 打开糖心。"
 
-msgid "Count from the fork. Arrive beside the centre as your echo reaches the top."
-msgstr "从分岔处开始数拍。回声登顶时，你要走到糖心旁边。"
+msgid "Trace the rim from either side. After A, your echo needs five more moves to reach B. Take the small bend inside the curl."
+msgstr "从任意一侧绕到外圈顶端。从 A 到 B 还要走五步，你可以沿内圈的小弯绕到糖心。"
 
-msgid "Record UUUUULLLLUUURURURRR. Walk UUULLULURUURURRDRDLL."
-msgstr "先录制 UUUUULLLLUUURURURRR，最后走 UUULLULURUURURRDRDLL。"
+msgid "Record UUULLUULLUUUURRURRRRDRR. Walk UUULLULURDLURUURURRDRDLL."
+msgstr "先录制 UUULLUULLUUUURRURRRRDRR，最后走 UUULLULURDLURUURURRDRDLL。"
 
 msgid "Afterglow"
 msgstr "余晖"
 
-msgid "Borrow the light of the upper star tip. Enter while it shines and cross the centre when it goes dark."
-msgstr "借一点星尖的光。亮时走进内门，熄灭后穿入星心。"
+msgid "The star opens in three beats. Read the three doors from the outside in."
+msgstr "星光只亮三拍。从星臂走向中心，依次读这三扇门。"
 
-msgid "The upper tip holds A. Record a walk that ends there."
-msgstr "A 在顶部的星尖。录下一条刚好在那里结束的路线。"
+msgid "The first door needs A, the next needs B, and the last needs A empty."
+msgstr "第一扇门要踩住 A，第二扇门要踩住 B，最后一扇门要让 A 空出来。"
 
-msgid "Take the opposite arm. Enter on the last beat of light; the echo fades as you step inside."
-msgstr "沿另一侧星芒上行。趁最后一拍星光进入内门，这一步落下时回声刚好消散。"
+msgid "Touch the top of the star, then step down to B and end the recording. Circle either side until the first door opens."
+msgstr "轻触星尖，再下移一步到 B 结束录制。你可以绕任意一侧的星臂，对准第一扇门打开的时机。"
 
-msgid "Record UULULUURURUU. Walk UURURUULULLDDR."
-msgstr "先录制 UULULUURURUU，最后走 UURURUULULLDDR。"
+msgid "Record UULULLUUUURRURUUD. Walk UURURRUUURDLURDLLLL."
+msgstr "先录制 UULULLUUUURRURUUD，最后走 UURURRUUURDLURDLLLL。"
 
 msgid "Cloudbreak"
 msgstr "云隙"
@@ -1283,17 +1283,17 @@ msgstr "在两处上角各绕一圈，让回声再次返回，点亮内侧通路
 msgid "Record LLLLUUUUUUUURDLU, then RRRRUUUUUUUULDRU. Walk LLLLUUUUUUDDRRURDR."
 msgstr "先录制 LLLLUUUUUUUURDLU，再录制 RRRRUUUUUUUULDRU，最后走 LLLLUUUUUUDDRRURDR。"
 
-msgid "The portal docks fold opposite corners together. Rejoin through a bridge made of light."
-msgstr "传送坞连接彼此对角的浮台。借一道光桥，重新回到中央。"
+msgid "Cross to the opposite docks. A lights a way off the far dock, then both signals open the core."
+msgstr "传送到对角的船坞。A 先为另一座船坞点亮出路，再与 B 一同开启核心。"
 
-msgid "Either portal carries you to the opposite upper island. Both upper posts power the central spans."
-msgstr "任一传送环都会带你到对侧的上方浮台。两个上方踏板共同控制中央的光桥。"
+msgid "Start with the lower-right portal. Your first visit to A lets the other echo leave the upper-right landing."
+msgstr "从右下方的传送门出发。第一次抵达 A 时，另一道回声就能离开右上方的落点。"
 
-msgid "Record a visit to each upper post, then choose a dock and approach the core from another side."
-msgstr "分别录下抵达两处上方踏板的路线，再选择一个传送坞，从另一侧接近核心。"
+msgid "Circle back to A as the second echo reaches B. Approach the core from either side on that same beat."
+msgstr "第二道回声抵达 B 时，第一道回声要绕回 A。你要在同一拍抵达核心左侧或右侧的桥头。"
 
-msgid "Record LLULLDLLLLLUL, then RRURRDRRRRRUR. Walk LLULUUUUURRRDDD."
-msgstr "先录制 LLULLDLLLLLUL，再录制 RRURRDRRRRRUR，最后走 LLULUUUUURRRDDD。"
+msgid "Record RRURRDDLLURDL, then LLULDDLUURDDR. Walk RRURDRULDDDDRRR."
+msgstr "先录制 RRURRDDLLURDL，再录制 LLULDDLUURDDR，最后走 RRURDRULDDDDRRR。"
 
 msgid "A projector makes its matching holographic tiles solid before your move. When its last occupant leaves, the light fades. You can step off a vanished tile; echoes finish their recorded routes."
 msgstr "投影器在你移动之前亮起，才能踏入对应的全息格。最后一个人离开，光就消失。你可以走出已经消失的格子，回声也会完成录下的路线。"

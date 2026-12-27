@@ -25,6 +25,17 @@ func _run() -> void:
 		event.set(modifier, true)
 		ui._input(event)
 		verify(ui.session.snapshot() == saved, "Modified shortcuts must not restart a room")
+	root.size = Vector2i(750,279)
+	ui.open_level(ui.room_index("35"), false, false)
+	await settle()
+	var star = ui.session.level
+	await walk(star.recordings[0])
+	await key(KEY_ENTER)
+	await walk(star.final.left(-2))
+	verify(ui.capacity_label.text.contains("→ A") and ui.capacity_label.text.contains("← B"), "Between two star gates both directions must be readable")
+	await key(KEY_LEFT)
+	verify(ui.capacity_label.text.contains("← −A") and ui.capacity_label.text.contains("→ B"), "The last star gate needs A empty")
+	root.size = Vector2i(320,568)
 	ui.show_rooms("Extra")
 	for locale in ["en", "zh_CN"]:
 		TranslationServer.set_locale(locale)

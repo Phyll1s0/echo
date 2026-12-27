@@ -384,7 +384,7 @@ func _draw_room_print(unit: float) -> void:
 		"afterglow":
 			var outline := PackedVector2Array()
 			for n in 8:
-				var radius := (4.28 if n % 2 == 0 else 1.85) * unit
+				var radius := (5.28 if n % 2 == 0 else 2.25) * unit
 				outline.append(centre + Vector2.from_angle(n * TAU / 8 - PI/2) * radius)
 			outline.append(outline[0])
 			draw_polyline(outline, Color(active, 0.34), maxf(1.2, unit * 0.027), true)

@@ -147,11 +147,11 @@ In **Chapters**, swipe vertically, use the mouse wheel, or press ↑/↓ to brow
 |  | 15 Confluence | Split around the eclipse, enter its inner chamber, then reunite both echoes on the upper lens |
 |  | 16 Totality | Record crossings on raised bridges, then replay them across folded bridges to reach separate plates |
 | V · Nocturne | 17 Hush | Open one gate with an echo, then let it fade before an empty-plate gate |
-|  | 18 Afterglow | Pass the first door by starlight and the last one after the echo fades |
+|  | 18 Afterglow | Thread three doors on either arm of the star as A lights, B lights, then A stays dark |
 |  | 19 Negative Space | Use the moth wings to supply A + B, then B without A, then A without B |
 |  | 20 Coda | Separate, meet, and disappear to satisfy three gates in sequence |
 | VI · Wonderland | 21 Ferris Wheel | Send one rider to the axle and opposite cabin while the other climbs the rim |
-|  | 22 Sugar Spiral | Take two curling ribbons from the stick to the candy centre |
+|  | 22 Sugar Spiral | Send an echo around the rim while you take the inner spiral to the candy centre |
 |  | 23 Carousel | Enter a ring, then let an outside echo reverse its exit door |
 |  | 24 Escapement | Combine a lens meeting, arrow reversal, and bridge swaps |
 | VII · Inferno | 25 Cinder Walk | Read the next sinking group and choose between crossings |
@@ -159,8 +159,8 @@ In **Chapters**, swipe vertically, use the mouse wheel, or press ↑/↓ to brow
 |  | 27 Furnace | Coordinate a remote switch, four exit doors, two plates, and the lava cycle |
 |  | 28 Damnation | Occupy both plates to enter, then let A fade while B returns |
 | VIII · Slipstream | 29 Fold | Cross between islands in one beat, then let an echo hold the distant plate |
-|  | 30 Short Circuit | Compress a long crossing into one beat to match a brief plate visit |
-|  | 31 Crossfade | Meet at a portal lens, raise b for the second recording, then restore a for the exit |
+|  | 30 Short Circuit | Ride two currents around a bend as your echo crosses from A to B |
+|  | 31 Crossfade | Meet at a portal lens, raise b for the second recording, then switch the bridge back yourself |
 |  | 32 Event Horizon | Chain two portal pairs, record a causal visit to B, then end A while B returns |
 | IX · Prism | 33 Kaleidoscope | Read the clockwise frame, fold across the inner ring, and choose either approach to the central exit |
 |  | 34 Rose Window | Split the reflections between two petals, then reunite them on the central lens |
@@ -173,7 +173,7 @@ In **Chapters**, swipe vertically, use the mouse wheel, or press ↑/↓ to brow
 | XI · Nexus | 41 Aperture | Record A to reach B, then replay B to light the central iris |
 |  | 42 Hologram | Supply B, then A, then C by revisiting earlier projectors and adjusting on the landing rows |
 |  | 43 Reactor | Enter the outer ring under one signal, then power the core with two |
-|  | 44 Warp | Fold opposite docks together and approach the projected centre from another side |
+|  | 44 Warp | Cross both portals, light the far dock, then bring both signals back together at the core |
 
 ![Chapter V · Nocturne](docs/images/room-17.png)
 
@@ -216,7 +216,9 @@ node tools/check_transport_web.cjs
 
 Set `ECHO_ROOMS=37,38,39,40,41,42,43,44` to run the browser route check on both new chapters. Design checks also prevent the old central shortcut in Binary, require earlier recordings to reach B in Satellite and Aperture, and reject the straight projector route in Hologram. When a redesigned room cannot replay an older draft, it starts a new route with an explanation; completed progress is retained. Projection-specific tests cover extinguishing beneath a player, lens power, portal landings, blocked currents, restart, undo, and reload.
 
-Use `ECHO_ROOMS=06,08,12,16` for the four newest early-room redesigns (displayed rooms 08, 10, 14, and 19). The oracle verifies a second complete plan through Interlace's lower loops, rejects a single switch visit in Tidal Shift, and freezes each device family separately to prove that Borrowed Light needs both bridge switching and arrow reversal. Negative Space rejects an early-ending A and a late-ending B; removing its empty-B condition admits the latter, demonstrating that the final handoff matters.
+Use `ECHO_ROOMS=35,34,22,27,28,44` to test the revised rooms 18, 22, 25, 30, 31 and 44. The oracle checks that a late return to A blocks Afterglow, that both signals matter in Sugar Spiral and Short Circuit, and that Warp needs both portals and a second visit to A.
+
+Use `ECHO_ROOMS=06,08,12,16` for rooms 08, 10, 14 and 19. The oracle verifies a second complete plan through Interlace's lower loops, rejects a single switch visit in Tidal Shift, and freezes each device family separately to prove that Borrowed Light needs both bridge switching and arrow reversal. Negative Space rejects an early-ending A and a late-ending B. Removing its empty-B condition admits the latter, demonstrating that the final handoff matters.
 
 Set `BROWSER_EXECUTABLE` if using a locally installed browser, and `ECHO_URL` to test a deployed build. `--touch` enables the pad in the native game for layout inspection.
 
