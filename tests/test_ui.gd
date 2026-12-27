@@ -406,7 +406,7 @@ func _run() -> void:
 	await click_named("Motion")
 	await click_named("Back")
 	await click_named("Resume")
-	verify(ui.page.find_children("*", "Button", true, false).size()==5, "The chapter opening also offers a question-mark guide")
+	verify(ui.page.find_children("*", "Button", true, false).size()==6 and button_named("Timeline") == ui.beat_label, "The opening offers a guide and the beat counter opens the timeline")
 	await click_named("Pause")
 	await click_named("Hint")
 	verify(ui.message_label.text==ui.session.level.intro, "Hint displays the English room introduction on demand")

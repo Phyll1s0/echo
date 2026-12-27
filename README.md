@@ -12,7 +12,7 @@ Chapter VIII, **Slipstream**, uses cool jade paper, broken orbits, and flowing l
 
 Each chapter has four rooms. [**05 Cloister**](https://phyll1s0.com/echo/?room=30) introduces the two-echo harmonies of Resonance. In Wonderland, [**21 Ferris Wheel**](https://phyll1s0.com/echo/?room=32) sends one rider through the axle and the other up the rim. **Chapter IX · Prism** opens with [**33 Kaleidoscope**](https://phyll1s0.com/echo/?room=31). In [**34 Rose Window**](https://phyll1s0.com/echo/?room=33), two echoes separate into the side petals, then meet at the central lens. **36 Triptych** closes the gallery.
 
-[**07 Cloudbreak**](https://phyll1s0.com/echo/?room=36) follows two cloud banks. [**18 Afterglow**](https://phyll1s0.com/echo/?room=35) draws a star around two doors that need opposite moments. [**22 Sugar Spiral**](https://phyll1s0.com/echo/?room=34) curls two candy ribbons around a shared centre.
+[**07 Cloudbreak**](https://phyll1s0.com/echo/?room=36) follows two cloud banks. In [**18 Afterglow**](https://phyll1s0.com/echo/?room=35), both arms of a star lead through a three-beat sequence of doors. [**22 Sugar Spiral**](https://phyll1s0.com/echo/?room=34) curls two candy ribbons around a shared centre.
 
 **Chapter X · Orbit** opens with [**37 Satellite**](https://phyll1s0.com/echo/?room=37). One solar wing opens the other before their signals reunite, a crescent bends around an empty sky, and paired stars exchange routes through portals. **40 Periapsis** closes the chapter with two intersecting rings and a signal that must fade at the right moment.
 
@@ -80,6 +80,8 @@ The release is deployed at `/echo/` through the existing [personal-site reposito
 | Choose a movement direction | Arrow keys, WASD, the touch direction pad, or an adjacent tile |
 | Leave an echo | Enter or **Leave an Echo** |
 | Undo one beat | Z, Backspace, or **Undo** |
+| Open or close the timeline | Select the **Beat** counter or press Space |
+| Preview a beat | Drag a track, or use Left and Right to scrub and Up and Down to change tracks |
 | Restart the room, clearing all echoes and the current route | R or Pause → **Restart Room** |
 | Edit the latest recording | Pause → **Edit Last Echo**, then undo steps or continue walking |
 | Show recorded routes / reveal a hint | T / H |
@@ -91,6 +93,16 @@ The small GitHub mark in the upper-right corner of the home screen opens this re
 Choose **English** or **Simplified Chinese** in the language row at the top of Settings. Changes apply immediately and persist after restarting. Menus, chapter and room names, hints, instructions, and completion messages all follow the selected language. Switching languages preserves the current puzzle, pending echo edits, and undo history.
 
 **Hint** starts with a nudge. **Example Route** shows separate arrows for each recording and the final walk. It highlights the next input while your route matches. After revealing the example, open Hint again to check your place. On small boards the counter also shows nearby door conditions. The question mark in **10 Tidal Shift** opens the bridge demonstration.
+
+### Change one beat
+
+Open **Timeline** to see when each echo reaches a plate, crosses a gate, takes a portal, or hits a switch. A ride through several tiles still takes one beat. Beyond your last move, the preview shows only recorded echoes. Your next move can still change what happens. Close the preview to return to the exact board you left.
+
+Select **You** to rewind your current route. Select an echo and a beat to edit that recording. After confirmation the game keeps the steps up to that beat and drops the later routes that depended on it. **Pause → Cancel Edit** restores your original plan, even after a reload, until you seal a new route or complete the room.
+
+![Both echoes reach their plates together on beat 13 in Warp](docs/images/timeline.png)
+
+The scenery responds briefly to your actions. A recording stirs the forest, a plate sends a ripple across the water, and a projector lights the edges of Nexus. Turn off **Motion** in Display to keep the scenery still.
 
 ![Settings with language, audio, display, and puzzle controls](docs/images/settings.png)
 
@@ -119,7 +131,7 @@ Click a distant plate or hover over it to highlight its linked gates. Matching m
 - Matching broken rings labelled **I** or **II** are paired portals. Enter one to appear at the other end on the same beat. Arriving at the exit does not bounce you back. Hover over or inspect a ring to highlight its partner. An overlaid lens or current sits inside the outer portal arcs.
 - **Arrow currents** carry you in their indicated directions until an ordinary tile. You cannot stop or steer halfway through. A portal exit can feed into a current and another portal; the whole chain is still one beat, and each echo advances only once. Hovering over an adjacent entry previews the path and final landing.
 - Every intermediate tile and edge must be passable before a transported move commits. Gates use occupancy and bridge/arrow state from before the input; lava uses the next beat's phase. Any obstruction cancels the whole move. Crossed devices update once at the end, and transported echoes retain the exact recorded path and device visits. Forced loops and routes ending back at the starting tile are rejected.
-- Undo restores actors, echoes, and gates. At the start of a round, it takes back the latest recording. To revise earlier recordings, undo them from newest to oldest. Before sealing an edited route, **Cancel Edit** restores the previous plan.
+- Undo restores actors, echoes, and gates. At the start of a round, it takes back the latest recording. The timeline can reopen any recording directly.
 - Campaign progress, the current round, and preferences are stored in Godot's `user://progress.json`. Saved routes are validated by replaying every step. Restarting a room keeps completed campaign progress.
 
 ## Chapters and rooms
@@ -208,10 +220,12 @@ Phone checks exercise every room at 320×568, 390×664, 844×390, 844×300, 750�
 
 ```sh
 godot --headless --path . --script tests/test_mobile.gd
+godot --headless --path . --script tests/test_timeline.gd
 # With Playwright installed and the preview server running:
 node tools/check_web.cjs
 BROWSER=webkit node tools/check_web.cjs
 node tools/check_transport_web.cjs
+node tools/check_timeline_web.cjs
 ```
 
 Set `ECHO_ROOMS=37,38,39,40,41,42,43,44` to run the browser route check on both new chapters. Design checks also prevent the old central shortcut in Binary, require earlier recordings to reach B in Satellite and Aperture, and reject the straight projector route in Hologram. When a redesigned room cannot replay an older draft, it starts a new route with an explanation; completed progress is retained. Projection-specific tests cover extinguishing beneath a player, lens power, portal landings, blocked currents, restart, undo, and reload.

@@ -1551,3 +1551,69 @@ msgstr "回声 %d 的路线与示例不同。"
 
 msgid "Leave an echo now."
 msgstr "现在可以留下回声。"
+
+msgid "Timeline"
+msgstr "时间轴"
+
+msgid "Timeline (Space)"
+msgstr "时间轴（空格）"
+
+msgid "Previous Beat"
+msgstr "上一拍"
+
+msgid "Next Beat"
+msgstr "下一拍"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "You"
+msgstr "你"
+
+msgid "Editing Echo %d removes later routes."
+msgstr "编辑回声 %d 将移除后续路线。"
+
+msgid "Rewind to %02d"
+msgstr "回到第 %02d 拍"
+
+msgid "Edit Echo %d from %02d"
+msgstr "编辑回声 %d · 从第 %02d 拍开始"
+
+msgid "Portal"
+msgstr "传送门"
+
+msgid "Gate crossed"
+msgstr "已通过门"
+
+msgid "Switch"
+msgstr "开关"
+
+msgid "Plate %s"
+msgstr "压板 %s"
+
+msgid "Lens"
+msgstr "透镜"
+
+msgid "Echo %d has faded."
+msgstr "回声 %d 已消散。"
+
+msgid "Echoes only"
+msgstr "仅预演回声"
+
+msgid "Take a step to begin your timeline."
+msgstr "走出第一步，时间轴就开始记录。"
+
+msgid "Drag a route to preview a beat."
+msgstr "拖动轨道，预览每一拍。"
+
+msgid "Editing · Pause to cancel"
+msgstr "编辑中 · 可在暂停菜单取消"
+
+msgid "Tap the beat counter to preview or edit any route."
+msgstr "轻点节拍数，即可预览或编辑任意一条路线。"
+
+msgid "Press Space to preview or edit a route on the timeline."
+msgstr "按空格键打开时间轴，预览或编辑路线。"

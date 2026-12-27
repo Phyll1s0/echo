@@ -8,6 +8,7 @@ const Mark = preload("res://scripts/mark.gd")
 const REPOSITORY_URL := "https://github.com/Phyll1s0/echo"
 const ChapterGuide = preload("res://scripts/chapter_guide.gd")
 const RouteHint = preload("res://scripts/route_hint.gd")
+const Timeline = preload("res://scripts/timeline.gd")
 const MUSIC := preload("res://assets/audio/stillwater.ogg")
 const STEPS := [preload("res://assets/audio/step.wav"), preload("res://assets/audio/step_b.wav"), preload("res://assets/audio/step_c.wav")]
 const SOUNDS := {
@@ -55,8 +56,9 @@ var music_position := 0.0
 var closing := false
 var hint_index := -1
 var route_hint
+var timeline
 var status_text := ""
-var beat_label: Label
+var beat_label: Button
 var capacity_label: Label
 var message_label: Label
 var seal_button: Button
@@ -135,6 +137,8 @@ func _adapt_layout() -> void:
 	if not is_instance_valid(page) or layout_profile == _profile(): return
 	var previous_modal := modal_kind
 	var hint_round: int = route_hint.selected_round if is_instance_valid(route_hint) else -1
+	var timeline_actor: int = timeline.actor if is_instance_valid(timeline) else 0
+	var timeline_beat: int = timeline.preview.tick() if is_instance_valid(timeline) else -1
 	var previous_guide_page := guide_page
 	var previous_guide_step: int = guide_demo.step_index if is_instance_valid(guide_demo) else 0
 	var previous_guide_playing: bool = guide_demo.playing if is_instance_valid(guide_demo) else false
@@ -147,6 +151,7 @@ func _adapt_layout() -> void:
 	room_return = return_page
 	match previous_modal:
 		"hint": _show_hint_sheet(hint_round)
+		"timeline": show_timeline(timeline_actor, timeline_beat)
 		"settings": show_settings()
 		"pause": show_pause()
 		"help": show_help()
@@ -475,7 +480,14 @@ func _show_game(introduce: bool = false) -> void:
 	var hud := HBoxContainer.new()
 	body.add_child(hud)
 	hud.alignment = BoxContainer.ALIGNMENT_CENTER
-	beat_label = text_label("", 18 if compact_ui() else 25)
+	beat_label = action("", show_timeline)
+	beat_label.accessibility_name = tr("Timeline")
+	beat_label.tooltip_text = tr("Timeline") if touch_controls else tr("Timeline (Space)")
+	beat_label.set_meta("base_px", 18 if compact_ui() else 25)
+	beat_label.custom_minimum_size.y = 32 if size.y < 360 else 42 * ui_scale()
+	for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+		beat_label.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	beat_label.draw.connect(_draw_beat_track.bind(beat_label))
 	hud.add_child(beat_label)
 	capacity_label = text_label("", 14 if compact_ui() else 18, muted)
 	hud.add_child(capacity_label)
@@ -495,6 +507,7 @@ func _show_game(introduce: bool = false) -> void:
 	playfield.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	arena.add_child(playfield)
 	playfield.add_child(board)
+	ambient.bind_board(board)
 	if compact_ui(): board.custom_minimum_size.y = 60
 	board.move_requested.connect(try_move)
 	board.inspection_changed.connect(func(message: String): status_text = message; _refresh())
@@ -735,6 +748,7 @@ func try_move(delta: Vector2i) -> void:
 		if not gate_states[i] and session.gate_open(session.gates[i]):
 			sound = "gate"
 	_play(sound)
+	ambient.on_move(before, mechanisms, gate_states)
 	board.animate_from(before, gate_states, mechanisms)
 	_save_session()
 	_refresh()
@@ -753,11 +767,13 @@ func seal_route() -> void:
 	board.cancel_animation()
 	status_text = ""
 	_play("record")
+	ambient.on_seal()
 	_save_session()
 	_refresh()
 
 func undo_move() -> void:
 	if session.undo():
+		ambient.stop_feedback()
 		board.cancel_animation()
 		status_text = ""
 		_save_session()
@@ -767,6 +783,7 @@ func restart_room() -> void:
 	open_level(level_index, false, false)
 
 func edit_last() -> void:
+	ambient.stop_feedback()
 	if not session.edit_origin.is_empty():
 		if session.cancel_edit():
 			board.cancel_animation()
@@ -782,6 +799,33 @@ func edit_last() -> void:
 
 func toggle_routes() -> void:
 	_toggle_setting("paths")
+
+func _draw_beat_track(button: Button) -> void:
+	if button.is_hovered() or button.has_focus() or button.button_pressed: return
+	var mid := Vector2(button.size.x * 0.5, button.size.y * 0.5 + button.get_theme_font_size("font_size") * 0.67)
+	var half := Vector2(button.size.x * 0.43, 0)
+	button.draw_line(mid - half, mid + half, Color(muted, 0.55), 1, true)
+	for i in range(-2, 3):
+		button.draw_circle(mid + half * (0.5 * i), 2.2 if i == 0 else 1.3, ink if i == 0 else muted, true, -1, true)
+
+func show_timeline(actor: int = 0, beat: int = -1) -> void:
+	if screen != "game" or modal != null or session.cleared(): return
+	board.cancel_animation()
+	ambient.stop_feedback()
+	_begin_modal("timeline")
+	timeline = Timeline.new()
+	modal.add_child(timeline)
+	timeline.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	timeline.close_requested.connect(_resume_game)
+	timeline.edit_requested.connect(_edit_timeline)
+	timeline.configure(self, actor, beat)
+
+func _edit_timeline(actor: int, beat: int) -> void:
+	if modal_kind != "timeline" or not session.edit_from(actor, beat): return
+	_close_modal()
+	status_text = "Editing · Pause to cancel"
+	_save_session()
+	_refresh()
 
 func next_hint() -> void:
 	# Once revealed, the worked route stays one tap away throughout this attempt.
@@ -850,6 +894,7 @@ func _close_modal() -> void:
 	modal_scroll = null
 	guide_demo = null
 	route_hint = null
+	timeline = null
 	setting_values.clear()
 	if is_instance_valid(page):
 		page.process_mode = Node.PROCESS_MODE_INHERIT
@@ -950,6 +995,7 @@ func _toggle_setting(id: String) -> void:
 			else: footfalls.stop()
 		"motion":
 			ambient.animated = store.data.motion and screen == "home"
+			if not store.data.motion: ambient.stop_feedback()
 			if is_instance_valid(mark): mark.motion = store.data.motion
 			if is_instance_valid(board): _apply_board_preferences()
 		"fullscreen":
@@ -1205,6 +1251,7 @@ func _close_chapter_guide() -> void:
 
 func show_help() -> void:
 	var back: Callable = show_settings
+	var timeline_tip := tr("Tap the beat counter to preview or edit any route." if touch_controls else "Press Space to preview or edit a route on the timeline.")
 	var silence: bool = screen == "game" and session.gates.any(func(gate): return not gate.vacant.is_empty())
 	if screen == "game" and (not session.projections.is_empty() or silence or session.lava_groups > 0 or not session.turnstiles.is_empty() or not session.switches.is_empty() or session.plates.has(Puzzle.LENS) or not session.portals.is_empty() or not session.currents.is_empty()):
 		var rules := PackedStringArray(["Choose a direction each beat. Tap Leave an Echo to record your route. Undo takes back a beat; Pause offers hints and Restart Room." if touch_controls else "Choose a direction each beat. Press Enter to leave an echo. Z undoes a beat. R restarts the room and clears all echoes."])
@@ -1227,12 +1274,13 @@ func show_help() -> void:
 		rules.append("Echoes follow their recorded routes and still trigger devices. If two actors trigger the same device on one beat, it changes once.")
 		for i in rules.size():
 			rules[i] = tr(rules[i])
+		rules[0] += " " + timeline_tip
 		_dialog("help", "How to Play", "\n\n".join(rules), [["Got It", back]])
 		return
 	if touch_controls:
-		_dialog("help", "How to Play", "Tap a direction on the pad, or an adjacent tile, to move one step. Each move advances one beat.\n\nTap Leave an Echo to record your route and return to the start. Your echo retraces your steps, then fades after its last move.\n\nA plate opens its matching gate. Guide the solid dot into the outlined square to finish.\n\nUndo takes back a step. Open Pause for hints or Restart Room.", [["Got It", back]])
+		_dialog("help", "How to Play", tr("Tap a direction on the pad, or an adjacent tile, to move one step. Each move advances one beat.\n\nTap Leave an Echo to record your route and return to the start. Your echo retraces your steps, then fades after its last move.\n\nA plate opens its matching gate. Guide the solid dot into the outlined square to finish.\n\nUndo takes back a step. Open Pause for hints or Restart Room.") + " " + timeline_tip, [["Got It", back]])
 		return
-	_dialog("help", "How to Play", "Move one tile with the arrow keys, WASD, or a click on an adjacent tile. Each move advances one beat.\n\nPress Enter to leave an echo and return to the start. It retraces your steps, then fades on the beat after its last move.\n\nA plate opens its matching gate. Cross while the gate is open. Guide the solid dot into the outlined square to finish.\n\nZ undoes a step. R restarts the room and clears all echoes.", [["Got It", back]])
+	_dialog("help", "How to Play", tr("Move one tile with the arrow keys, WASD, or a click on an adjacent tile. Each move advances one beat.\n\nPress Enter to leave an echo and return to the start. It retraces your steps, then fades on the beat after its last move.\n\nA plate opens its matching gate. Cross while the gate is open. Guide the solid dot into the outlined square to finish.\n\nZ undoes a step. R restarts the room and clears all echoes.") + " " + timeline_tip, [["Got It", back]])
 
 func show_pause() -> void:
 	if screen != "game":
@@ -1328,7 +1376,9 @@ func _input(event: InputEvent) -> void:
 	if code == KEY_F11:
 		_toggle_setting("fullscreen")
 	elif modal != null:
-		if modal_kind == "hint" and code == KEY_H:
+		if modal_kind == "timeline" and timeline.handle_key(code):
+			pass
+		elif modal_kind == "hint" and code == KEY_H:
 			if route_hint != null: _resume_game()
 			else: next_hint()
 		elif code == KEY_ESCAPE:
@@ -1357,6 +1407,7 @@ func _input(event: InputEvent) -> void:
 			KEY_R: restart_room()
 			KEY_T: toggle_routes()
 			KEY_H: next_hint()
+			KEY_SPACE: show_timeline()
 			KEY_ESCAPE: show_pause()
 			_: return
 	elif screen == "rooms" and code == KEY_ESCAPE:

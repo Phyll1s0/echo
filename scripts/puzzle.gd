@@ -199,8 +199,8 @@ func _path_triggers(step: Dictionary) -> int:
 			triggered |= _triggers(step.path[i-1], target)
 	return triggered
 
-func _state_after(at: int, step: Dictionary) -> int:
-	var triggered := _path_triggers(step)
+func _state_after(at: int, step: Dictionary = {}) -> int:
+	var triggered := 0 if step.is_empty() else _path_triggers(step)
 	for steps in echo_steps:
 		if at < steps.size(): triggered |= _path_triggers(steps[at])
 	return mechanism_state() ^ triggered
@@ -308,9 +308,30 @@ func undo() -> bool:
 func rerecord_last() -> bool:
 	if echoes.is_empty():
 		return false
+	return edit_from(echoes.size(), echoes.back().size() - 1)
+
+# Actor zero is the current draft. Tapes are numbered in recording order.
+# A later tape may depend on every earlier one, so remove the entire suffix.
+func edit_from(actor_index: int, beat: int) -> bool:
+	if actor_index < 0 or actor_index > echoes.size() or beat < 0:
+		return false
+	if actor_index == 0:
+		if beat >= tick():
+			return false
+	elif beat >= echoes[actor_index - 1].size():
+		return false
+
+	# A second cut during the same edit must still cancel to the original plan.
 	if edit_origin.is_empty():
 		edit_origin = snapshot()
-	return _unseal_last()
+	if actor_index > 0:
+		echoes.resize(actor_index)
+		echo_steps.resize(actor_index)
+		_unseal_last()
+	draft.resize(beat + 1)
+	draft_steps.resize(beat)
+	mechanism_history.resize(beat + 1)
+	return true
 
 func cancel_edit() -> bool:
 	if edit_origin.is_empty():
