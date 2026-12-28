@@ -35,6 +35,17 @@ func _initialize() -> void:
 		verify(p.cleared() and not p.seal(), "Only the current player finishes")
 		var restored = Puzzle.new(level)
 		verify(restored.restore(JSON.parse_string(JSON.stringify(p.snapshot()))) and restored.snapshot()==p.snapshot(), "Snapshot replay: "+level.id)
+	var extra_routes: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/extra_routes.json"))
+	for plan in extra_routes:
+		var branch = Puzzle.new(fixture(extra, plan.id))
+		for recording in plan.recordings:
+			walk(branch, recording)
+			verify(branch.seal(), "Record an alternate route in " + plan.id)
+		walk(branch, plan.final)
+		verify(branch.cleared(), "Alternate route reaches the exit in " + plan.id)
+		verify(branch.undo() and not branch.cleared(), "Rewind an alternate finish in " + plan.id)
+		walk(branch, plan.final.right(1))
+		verify(branch.cleared(), "Replay the last crossing in " + plan.id)
 	var switchyard: Dictionary = extra.filter(func(level): return level.id == "X04")[0]
 	var alternatives: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/switchyard_routes.json"))
 	for plan in alternatives:

@@ -395,9 +395,87 @@ class Room:
               f'recordings {[len(r)-1 for r in records]}, final {shortest} beats for these recordings.')
 
 
-def check_extra(level):
+def check_late_extra(room, alternate):
+    level = room.level
+    a, b, c = (room.pads[key] for key in "ABC")
+
+    def record(routes):
+        tapes = []
+        for route in routes:
+            tapes.append(room.replay(route, tapes))
+            assert tapes[-1][-1] != room.goal
+        return tapes
+
+    entrances = set()
+    for plan in (level, alternate):
+        tapes = record(plan["recordings"])
+        assert len(tapes) == level["max_echoes"]
+        path = room.replay(plan["final"], tapes)
+        assert path[-1] == room.goal
+        assert room.finish_options(tapes) == {path[-2]: len(plan["final"])}
+        entrances.add(path[-2])
+        if level["id"] == "X06":
+            # Leaving the second recording at C can't power the last gate.
+            assert tapes[1][13] == c
+            assert room.shortest_final([tapes[0], tapes[1][:14]]) is None
+        elif level["id"] == "X07":
+            for feature in ("freeze_turns", "freeze_lava", "disable_currents"):
+                assert Room(level, **{feature: True}).shortest_final(tapes) is None
+    assert entrances == {dest for _, dest, *_ in room.links[room.goal]}
+
+    if level["id"] == "X06":
+        assert c not in room.recording_reach()
+        assert all(c in room.recording_reach([pad]) for pad in (a, b))
+        # Currents flow into the clock. Without the portal, even opening
+        # every gate cannot get the C echo back to either weight.
+        links = Room(level, disable_portals=True).transport_links
+        reached, queue = {c}, deque([c])
+        while queue:
+            for _, dest, *_ in links[queue.popleft()]:
+                if dest not in reached:
+                    reached.add(dest)
+                    queue.append(dest)
+        assert not reached & {a, b}
+        return
+
+    relaxed = Room(dict(level, gates=[dict(g, vacant=[]) for g in level["gates"]]))
+    first, second, third = level["recordings"]
+    if level["id"] == "X07":
+        # Only the triple projection connects the rim to the crater.
+        crossing = frozenset((room.start, (5, 7)))
+        assert room.projections[(5, 7)] == {a, b, c} and not crossing & {a, b, c}
+        assert room.goal not in room.relaxed_reach(room.start, blocked_edge=crossing)
+        # Going around the switch preserves the plate visits but strands the player.
+        bypass = record(["LLLULULUUURDDDLUURDULR", second, third])
+        assert room.shortest_final(bypass) is None
+        late = record([first + "DU", second, third])
+        assert room.shortest_final(late) is None and relaxed.shortest_final(late) == 25
+        return
+
+    # Astrolabe needs two on the lens and one on C. Both portal ends
+    # are on the same side of each cut, so neither barrier can be skipped.
+    lens = room.pads["@"]
+    east, = (edge for edge, pads in room.gates.items() if pads == {lens, c})
+    before = room.relaxed_reach(room.start, blocked_edge=east)
+    assert not east & {lens, c} and set(room.portals) <= before and room.goal not in before
+    west, = room.projections
+    assert room.projections[west] == {a, b}
+    outside = room.relaxed_reach(room.start, blocked_edge=frozenset(((1, 6), west)))
+    assert set(room.portals) <= outside and c not in outside
+    # A and B have opposite grid parity. Only a portal breaks step parity.
+    assert not room.currents and sum(a) % 2 != sum(b) % 2
+    assert any(sum(p) % 2 != sum(q) % 2 for p, q in room.portals.items())
+    all_three = record([first, second, alternate["recordings"][2]])
+    assert not room.finish_options(all_three)
+    assert relaxed.finish_options(all_three).keys() == entrances
+
+
+def check_extra(level, alternate=None):
     room = Room(level)
     room.check()
+    if alternate is not None:
+        check_late_extra(room, alternate)
+        return
     legacy_id = level.get("legacy_id", level["id"])
     if legacy_id == "X01":
         # The exact one-echo searches in Room.check also freeze each device family.
@@ -531,6 +609,9 @@ if __name__ == "__main__":
             tapes.append(room.replay(letters, tapes))
         assert room.replay(plan["final"], tapes)[-1] == room.goal
     extras = json.loads((ROOT / "data/extra.json").read_text())
-    assert [r["id"] for r in extras] == ["X04", "X05"]
+    assert [r["id"] for r in extras] == ["X04", "X05", "X06", "X07", "X08"]
+    plans = json.loads((ROOT / "tests/extra_routes.json").read_text())
+    assert [p["id"] for p in plans] == ["X06", "X07", "X08"]
+    alternatives = {p["id"]: p for p in plans}
     for level in extras:
-        check_extra(level)
+        check_extra(level, alternatives.get(level["id"]))

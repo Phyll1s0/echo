@@ -5,7 +5,7 @@ signal edit_requested(actor: int, beat: int)
 
 const Board = preload("res://scripts/board.gd")
 const Preview = preload("res://scripts/timeline_preview.gd")
-const Worlds = preload("res://scripts/atmosphere.gd").WORLDS
+const Atmosphere = preload("res://scripts/atmosphere.gd")
 
 var preview: Preview
 var actor := 0
@@ -43,7 +43,7 @@ func configure(ui, selected: int, at: int) -> void:
 	_trips = [preview.draft] + preview.echoes
 	for tape in [preview.draft_steps] + preview.echo_steps:
 		_marks.append(_events(tape))
-	var colors: Dictionary = Worlds[preview.level.chapter]
+	var colors: Dictionary = Atmosphere.room_palette(preview.level)
 	_ink = ui.ink
 	_muted = ui.muted
 	_paper = colors.sky

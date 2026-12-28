@@ -1,0 +1,28 @@
+[
+  {
+    "id": "X06",
+    "recordings": [
+      "RRDDDLLLLRRRRRDLU",
+      "RDRUUUULDLURDDDLL"
+    ],
+    "final": "RDRDRUUURUUULULULL"
+  },
+  {
+    "id": "X07",
+    "recordings": [
+      "LLLULUULUURDDLUURDDLUR",
+      "RRRURUUURULDRDDLUURDLURDLUUU",
+      "RRRURURULUUULULULLRRDRDRRDLU"
+    ],
+    "final": "RRRURURUULDDDLDLLLUURURLULDRD"
+  },
+  {
+    "id": "X08",
+    "recordings": [
+      "LLULULULUUUUUURURURUUULDURDULDRUL",
+      "RRURURURUURULUUULULULULDDLD",
+      "RRURULULLLLDDLULULUULURRRRULDDRUU"
+    ],
+    "final": "LLULURURRRRDDLDRURURURUURULLLDLLLU"
+  }
+]

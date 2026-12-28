@@ -198,7 +198,8 @@ func _fresh_page(name_: String, landscape: String = "") -> void:
 	chapter_index = null
 	chapter_picker = null
 	mark = null
-	apply_palette(Atmosphere.WORLDS.get(landscape, {}).get("dark", false))
+	var colors: Dictionary = Atmosphere.room_palette(session.level) if name_ == "game" else Atmosphere.WORLDS.get(landscape, {})
+	apply_palette(colors.get("dark", false))
 	screen = name_
 	layout_profile = _profile()
 	page = Control.new()
@@ -476,9 +477,13 @@ func _show_game(introduce: bool = false) -> void:
 	pause.custom_minimum_size = Vector2(46, 44) * ui_scale()
 	pause.accessibility_name = tr("Pause")
 	pause.tooltip_text = tr("Pause (Esc)")
-	top.add_child(pause)
 	var hud := HBoxContainer.new()
-	body.add_child(hud)
+	# Keep the full height for large Extra boards on a landscape phone.
+	if session.level.chapter == EXTRA and touch_landscape() and size.y < 500:
+		top.add_child(hud)
+	else:
+		body.add_child(hud)
+	top.add_child(pause)
 	hud.alignment = BoxContainer.ALIGNMENT_CENTER
 	beat_label = action("", show_timeline)
 	beat_label.accessibility_name = tr("Timeline")
@@ -493,8 +498,7 @@ func _show_game(introduce: bool = false) -> void:
 	hud.add_child(capacity_label)
 	board = Board.new()
 	board.puzzle = session
-	if Atmosphere.WORLDS.has(session.level.chapter):
-		board.set_colors(Atmosphere.WORLDS[session.level.chapter])
+	board.set_colors(Atmosphere.room_palette(session.level))
 	board.font = regular
 	_apply_board_preferences()
 	var arena := BoxContainer.new()
@@ -574,7 +578,7 @@ func _show_room_title(underlay: Control) -> void:
 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.add_theme_constant_override("separation", roundi(10 * ui_scale()))
 	title_card.add_child(stack)
-	var color: Color = Atmosphere.WORLDS.get(session.level.chapter, {}).get("light", muted)
+	var color: Color = Atmosphere.room_palette(session.level).light
 	var reference := tr("%s   /   Room %s") % [_chapter_label(session.level.chapter), room_number(level_index)]
 	stack.add_child(text_label(reference, 19, color, HORIZONTAL_ALIGNMENT_CENTER))
 	var title_name := text_label(session.level.title, 32 if compact_ui() else 60, ink, HORIZONTAL_ALIGNMENT_CENTER)
@@ -705,6 +709,13 @@ func _refresh_gate_caption() -> void:
 		capacity_label.text = "  /  " + (tr("Gate requires %s") % condition)
 	elif adjacent.size() > 1:
 		capacity_label.text = "  /  " + "   ".join(adjacent)
+	elif session.level.chapter == EXTRA:
+		for direction in arrows:
+			var required: Array = session.projections.get(session.player() + direction, [])
+			if not required.is_empty():
+				adjacent.append(arrows[direction] + " " + " + ".join(PackedStringArray(required)))
+		if not adjacent.is_empty():
+			capacity_label.text = "  /  " + "   ".join(adjacent)
 
 func _refresh() -> void:
 	if screen != "game":

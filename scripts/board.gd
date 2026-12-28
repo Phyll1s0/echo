@@ -303,6 +303,34 @@ func _draw_room_print(unit: float) -> void:
 	var centre := center_of(Vector2i(puzzle.columns >> 1, puzzle.rows >> 1))
 	var line := Color(active, 0.27)
 	match puzzle.level.get("art", ""):
+		"pendulum":
+			var pivot := center_of(Vector2i(5, 4))
+			draw_arc(pivot, 4.13 * unit, PI * 0.90, TAU * 1.05, 96, line, 1.3, true)
+			for i in range(-5, 6):
+				var ray := Vector2.UP.rotated(i * PI / 10.0)
+				draw_line(pivot + ray * 3.73 * unit, pivot + ray * 4.08 * unit, line, 1.5, true)
+			for side in [-1, 1]:
+				var bob := pivot + Vector2(side * 2, 5) * unit
+				draw_line(pivot, bob, line, 1.4, true)
+				draw_arc(bob, 1.35 * unit, 0, TAU, 64, line, 1.2, true)
+			draw_arc(pivot, 5.5 * unit, 0.78, PI - 0.78, 80, line, 1.1, true)
+		"caldera":
+			for n in 3:
+				var contour := PackedVector2Array()
+				for i in 129:
+					var theta := i * TAU / 128.0
+					var radius := 1.56 + n * 1.35 + 0.18 * sin(theta * 5 + n) + 0.08 * cos(theta * 9)
+					contour.append(centre + Vector2.from_angle(theta) * Vector2(1.20, 0.93) * radius * unit)
+				draw_polyline(contour, Color(active, 0.24 - n * 0.045), 1.2, true)
+		"astrolabe":
+			for radius in [3.34, 5.65, 6.18]:
+				draw_arc(centre, unit * radius, 0, TAU, 128, Color(active, 0.21), 1.1, true)
+			for side in [-1, 1]:
+				_draw_ellipse(centre, Vector2(5.65, 2.35) * unit, Color(active, 0.14), PI * 0.21 * side)
+			for i in 60:
+				var ray := Vector2.from_angle(i * TAU / 60)
+				var inner := 5.72 if i % 5 == 0 else 6.0
+				draw_line(centre + ray * inner * unit, centre + ray * 6.18 * unit, line, 1.1, true)
 		"tidal_braid":
 			for x in [2,8]:
 				_draw_ellipse(center_of(Vector2i(x,4)),Vector2(2.1,2.1)*unit,Color(active,0.17))

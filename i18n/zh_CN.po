@@ -1617,3 +1617,63 @@ msgstr "轻点节拍数，即可预览或编辑任意一条路线。"
 
 msgid "Press Space to preview or edit a route on the timeline."
 msgstr "按空格键打开时间轴，预览或编辑路线。"
+
+msgid "Pendulum"
+msgstr "钟摆"
+
+msgid "Trace the outer arc from either side. Each crossing needs a different pair of lights."
+msgstr "沿左右任意一边的外弧上行。每次通过，都要点亮不同的一对压板。"
+
+msgid "One echo swings between A and B. Its first visit opens a current that can carry the other echo up to C."
+msgstr "让一道回声在 A、B 间摆动。第一次踩下压板时，另一道回声就能乘水流上行，前往 C。"
+
+msgid "For the left arc, light B and C at the first gate, then A and C at the hologram. Leave C through the portal to reunite on A and B."
+msgstr "走左弧时，先用 B 和 C 开门，再用 A 和 C 点亮投影桥。随后从 C 走进传送门，回到底部同时点亮 A 和 B。"
+
+msgid "Try A on beat 5, B on 9 and A on 13. The second echo circles back to C on 13. Give it four more beats to reach B."
+msgstr "第一道回声在第 5 拍到 A，第 9 拍到 B，第 13 拍回 A。第二道回声在第 13 拍绕回 C，再用四拍抵达 B。"
+
+msgid "Record LLDDDRRRRLLLLLDRU, then LDLUUUURDRULDDDRR. Walk LDLDLUUULUUURURURR."
+msgstr "先录制 LLDDDRRRRLLLLLDRU，再录制 LDLUUUURDRULDDDRR，最后走 LDLDLUUULUUURURURR。"
+
+msgid "Caldera"
+msgstr "火山口"
+
+msgid "Light the rim with three echoes. At the heart of the crater, only two should still be shining."
+msgstr "让三道回声点亮火山边缘。等你走到火山口中央，只留两道回声相会。"
+
+msgid "A and B open both paths to the summit. Keep circling the rim so your third echo can get back down."
+msgstr "同时踩下 A 和 B，就能接通登顶的两条路。继续沿外圈绕行，第三道回声下山时还需要接应。"
+
+msgid "Reach A and B together on beats 12, 18 and 22. On beat 18, have the third echo at C and return to the start yourself."
+msgstr "第 12、18、22 拍都要同时踩下 A 和 B。第 18 拍，让第三道回声抵达 C，你则回到起点。"
+
+msgid "Cross the lower arrow on beat 20, just as the first echo hits the switch. The side arrows now point into the currents."
+msgstr "第 20 拍，你穿过下方箭头，第一道回声同时踩下开关。两侧的箭头随即转向，通往水流。"
+
+msgid "End the first recording on A at beat 22. On beat 24, the other two echoes meet on L while A stays empty."
+msgstr "第 22 拍，在 A 上结束第一段录制。第 24 拍，另外两道回声在 L 会合，此时 A 必须空着。"
+
+msgid "Record LLLULULUUURDDDLUURDLUR, then RRRURURUUULDRDDLUURDLUUU, then LLLULULURUUURURURRRRDRDR. Walk LLLULULUURDDDRDRRRUULULRD."
+msgstr "先录制 LLLULULUUURDDDLUURDLUR，再录制 RRRURURUUULDRDDLUURDLUUU，再录制 LLLULULURUUURURURRRRDRDR，最后走 LLLULULUURDDDRDRRRUULULRD。"
+
+msgid "Astrolabe"
+msgstr "星盘"
+
+msgid "Three hands turn on one dial. Light the west crossing, open the eastern arc, then choose how to enter the centre."
+msgstr "三根指针绕着同一面星盘转动。点亮西侧的桥，打开东侧的弧门，再选择进入盘心的方向。"
+
+msgid "The bridge to C needs A and B together. Only the portal lets the two outer paths line up."
+msgstr "通往 C 的桥需要同时踩住 A 和 B。借助传送门，外圈的两条路线才能在同一拍抵达。"
+
+msgid "After opening the bridge, meet both outer echoes on L as the third arrives at C. Use the small lower ring to time your own approach."
+msgstr "点亮桥后，让外圈的两道回声在 L 会合，同时让第三道回声到达 C。你可以绕下方的小环，调整自己抵达东侧的时机。"
+
+msgid "For the upper arc, reach A and B on beat 23, meet on L on beat 27, then return to A and B on beat 33. End the third route at C on beat 27."
+msgstr "走上弧时，在第 23 拍同时踩下 A 和 B，第 27 拍在 L 会合，第 33 拍回到 A 和 B。第三道回声在第 27 拍抵达 C 后结束。"
+
+msgid "The lower arc needs A and C with B empty. End one echo at the lens and take a loop back to C."
+msgstr "走下弧时，A 和 C 要同时亮起，B 要空着。让一道回声在透镜处结束，第三道回声绕一圈回到 C。"
+
+msgid "Record LLULULULUUUUUURURURUUULDURDULDRUL, then RRURURURUURULUUULULULULDDLDURURUL, then RRURULULLLLDDLULULUULURRRRU. Walk LLULURURRRRDDLDRURURURUURULLLULLLD."
+msgstr "先录制 LLULULULUUUUUURURURUUULDURDULDRUL，再录制 RRURURURUURULUUULULULULDDLDURURUL，再录制 RRURULULLLLDDLULULUULURRRRU，最后走 LLULURURRRRDDLDRURURURUURULLLULLLD。"

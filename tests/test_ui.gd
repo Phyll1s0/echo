@@ -190,7 +190,7 @@ func test_languages() -> void:
 	verify(ui.session==live_session and ui.session.snapshot()==editing and not ui.session.edit_origin.is_empty(), "Language switching preserves the live puzzle and its edit backup")
 	verify(ui.message_label.text=="即使桥已经收起，录下的回声仍能沿原来的路线穿过。", "An existing hint changes language along with the interface")
 	verify(ui.music==live_music and (not ui.music.playing or ui.music.get_playback_position() >= music_beat), "Changing language does not restart the score")
-	for level in ui.levels:
+	for level in ui.campaign_levels + ui.extra_levels:
 		for source in [level.chapter, level.title, level.intro] + level.hints:
 			verify(not tr(source).is_empty() and tr(source)!=source, "Chinese covers room text: "+level.id)
 	await capture("settings-zh")
@@ -297,7 +297,7 @@ func test_extra() -> void:
 	await settle()
 	await click_named("Chapters")
 	await click_named("Extra")
-	verify(ui.levels.size() == 2 and ui.chapters.size() == 11, "Two independent challenges remain in Extra outside the eleven chapters")
+	verify(ui.levels.size() == 5 and ui.chapters.size() == 11, "Five independent challenges remain outside the eleven chapters")
 	for i in ui.levels.size():
 		verify(not room_card(i).disabled, "Each Extra room is open immediately")
 	await click(room_card(0).get_global_rect().get_center())

@@ -242,5 +242,417 @@
       "Each exit wants two occupied plates and one empty plate. An echo ending at L can be as useful as one returning to a plate.",
       "West / 1: L3 D U D U D U3 R3 L3 D3 U D / 2: R2 L R2 D U2 L2 U L R L R D2 R L R2 D / 3: D2 U D U D3 R L2 R L R / Exit: D2 R4 L D L U R D U R2 U2 R2 L2 D R"
     ]
+  },
+  {
+    "id": "X06",
+    "chapter": "Extra",
+    "title": "Pendulum",
+    "art": "pendulum",
+    "max_echoes": 2,
+    "rows": [
+      "###..X..###",
+      "##..###..##",
+      "#..#...#..#",
+      "#.##.C.##.#",
+      "#.#>^.^<#.#",
+      "#...###...#",
+      "##...S...##",
+      "##...#...##",
+      "##..#.#..##",
+      "#..A...B..#",
+      "##..###..##"
+    ],
+    "gates": [
+      {
+        "a": [
+          3,
+          5
+        ],
+        "b": [
+          3,
+          4
+        ],
+        "requires": [
+          "A"
+        ]
+      },
+      {
+        "a": [
+          7,
+          5
+        ],
+        "b": [
+          7,
+          4
+        ],
+        "requires": [
+          "B"
+        ]
+      },
+      {
+        "a": [
+          1,
+          5
+        ],
+        "b": [
+          1,
+          4
+        ],
+        "requires": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "a": [
+          9,
+          5
+        ],
+        "b": [
+          9,
+          4
+        ],
+        "requires": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "a": [
+          4,
+          0
+        ],
+        "b": [
+          5,
+          0
+        ],
+        "requires": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "a": [
+          6,
+          0
+        ],
+        "b": [
+          5,
+          0
+        ],
+        "requires": [
+          "A",
+          "B"
+        ]
+      }
+    ],
+    "turnstiles": [
+      [
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    ],
+    "portals": [
+      {
+        "id": "I",
+        "a": [
+          5,
+          4
+        ],
+        "b": [
+          5,
+          8
+        ]
+      }
+    ],
+    "projections": [
+      {
+        "cells": [
+          [
+            2,
+            1
+          ]
+        ],
+        "requires": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "cells": [
+          [
+            8,
+            1
+          ]
+        ],
+        "requires": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "recordings": [
+      "LLDDDRRRRLLLLLDRU",
+      "LDLUUUURDRULDDDRR"
+    ],
+    "final": "LDLDLUUULUUURURURR",
+    "intro": "Trace the outer arc from either side. Each crossing needs a different pair of lights.",
+    "hints": [
+      "One echo swings between A and B. Its first visit opens a current that can carry the other echo up to C.",
+      "For the left arc, light B and C at the first gate, then A and C at the hologram. Leave C through the portal to reunite on A and B.",
+      "Try A on beat 5, B on 9 and A on 13. The second echo circles back to C on 13. Give it four more beats to reach B.",
+      "Record LLDDDRRRRLLLLLDRU, then LDLUUUURDRULDDDRR. Walk LDLDLUUULUUURURURR."
+    ]
+  },
+  {
+    "id": "X07",
+    "title": "Caldera",
+    "chapter": "Extra",
+    "art": "caldera",
+    "max_echoes": 3,
+    "lava_groups": 4,
+    "rows": [
+      "###..C..###",
+      "##..###..##",
+      "43.#...#.@4",
+      "..#>...<#2.",
+      ".A#^#X#^#B.",
+      "!.#^1#1^#..",
+      "...#434#...",
+      "#...#.#...#",
+      "##...S...##"
+    ],
+    "gates": [
+      {
+        "a": [
+          5,
+          3
+        ],
+        "b": [
+          5,
+          4
+        ],
+        "requires": [
+          "@"
+        ],
+        "vacant": [
+          "A"
+        ]
+      }
+    ],
+    "projections": [
+      {
+        "cells": [
+          [
+            2,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        "requires": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "cells": [
+          [
+            5,
+            7
+          ]
+        ],
+        "requires": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "turnstiles": [
+      [
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    ],
+    "controlled_turnstiles": [
+      0,
+      1,
+      2
+    ],
+    "direction_switches": [
+      {
+        "at": [
+          0,
+          5
+        ],
+        "turnstiles": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "recordings": [
+      "LLLULULUUURDDDLUURDLUR",
+      "RRRURURUUULDRDDLUURDLUUU",
+      "LLLULULURUUURURURRRRDRDR"
+    ],
+    "final": "LLLULULUURDDDRDRRRUULULRD",
+    "intro": "Light the rim with three echoes. At the heart of the crater, only two should still be shining.",
+    "hints": [
+      "A and B open both paths to the summit. Keep circling the rim so your third echo can get back down.",
+      "Reach A and B together on beats 12, 18 and 22. On beat 18, have the third echo at C and return to the start yourself.",
+      "Cross the lower arrow on beat 20, just as the first echo hits the switch. The side arrows now point into the currents.",
+      "End the first recording on A at beat 22. On beat 24, the other two echoes meet on L while A stays empty.",
+      "Record LLLULULUUURDDDLUURDLUR, then RRRURURUUULDRDDLUURDLUUU, then LLLULULURUUURURURRRRDRDR. Walk LLLULULUURDDDRDRRRUULULRD."
+    ]
+  },
+  {
+    "id": "X08",
+    "chapter": "Extra",
+    "title": "Astrolabe",
+    "art": "astrolabe",
+    "max_echoes": 3,
+    "rows": [
+      "####A..B.####",
+      "###...#...###",
+      "##..#...#..##",
+      "#..##.@.##..#",
+      "#.#########.#",
+      "..#.C#....#..",
+      ".....#X##....",
+      "..#..#....#..",
+      "#.#########.#",
+      "#..#.....#..#",
+      "##...###...##",
+      "###...#...###",
+      "####..S..####"
+    ],
+    "portals": [
+      {
+        "id": "I",
+        "a": [
+          4,
+          1
+        ],
+        "b": [
+          5,
+          3
+        ]
+      }
+    ],
+    "gates": [
+      {
+        "a": [
+          11,
+          6
+        ],
+        "b": [
+          10,
+          6
+        ],
+        "requires": [
+          "@",
+          "C"
+        ]
+      },
+      {
+        "a": [
+          6,
+          5
+        ],
+        "b": [
+          6,
+          6
+        ],
+        "requires": [
+          "A",
+          "B"
+        ],
+        "vacant": [
+          "C"
+        ]
+      },
+      {
+        "a": [
+          6,
+          7
+        ],
+        "b": [
+          6,
+          6
+        ],
+        "requires": [
+          "A",
+          "C"
+        ],
+        "vacant": [
+          "B"
+        ]
+      }
+    ],
+    "projections": [
+      {
+        "cells": [
+          [
+            2,
+            6
+          ]
+        ],
+        "requires": [
+          "A",
+          "B"
+        ]
+      }
+    ],
+    "recordings": [
+      "LLULULULUUUUUURURURUUULDURDULDRUL",
+      "RRURURURUURULUUULULULULDDLDURURUL",
+      "RRURULULLLLDDLULULUULURRRRU"
+    ],
+    "final": "LLULURURRRRDDLDRURURURUURULLLULLLD",
+    "intro": "Three hands turn on one dial. Light the west crossing, open the eastern arc, then choose how to enter the centre.",
+    "hints": [
+      "The bridge to C needs A and B together. Only the portal lets the two outer paths line up.",
+      "After opening the bridge, meet both outer echoes on L as the third arrives at C. Use the small lower ring to time your own approach.",
+      "For the upper arc, reach A and B on beat 23, meet on L on beat 27, then return to A and B on beat 33. End the third route at C on beat 27.",
+      "The lower arc needs A and C with B empty. End one echo at the lens and take a loop back to C.",
+      "Record LLULULULUUUUUURURURUUULDURDULDRUL, then RRURURURUURULUUULULULULDDLDURURUL, then RRURULULLLLDDLULULUULURRRRU. Walk LLULURURRRRDDLDRURURURUURULLLULLLD."
+    ]
   }
 ]

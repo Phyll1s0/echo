@@ -4,7 +4,7 @@ Every step you take moves your past selves, too.
 
 **[Play in your browser](https://phyll1s0.com/echo/)** — on desktop or phone.
 
-ECHO is a minimalist, turn-based puzzle game built with Godot 4.6.2. Record a route, leave an echo, and work alongside your previous selves to open a way through forty-four rooms across eleven chapters, plus two optional Extra challenges, Switchyard and Paradox. There is no time pressure: the world advances only when you move.
+ECHO is a minimalist, turn-based puzzle game built with Godot 4.6.2. Record a route, leave an echo, and work alongside your previous selves through forty-four rooms across eleven chapters and five optional Extra challenges. Take your time. The world advances only when you move.
 
 Paper-white backgrounds, dark ink, and sparse dots frame the interface. The first four chapters explore pale green forests, blue seas, sandy hills, and a violet eclipse. Chapter V, **Nocturne**, shifts to black backgrounds and bright pieces. Chapter VI, **Wonderland**, adds coral-pink paper, a playable Ferris wheel with a switch at the axle, and a carousel controlled from another branch. Chapter VII, **Inferno**, pairs charcoal and ember orange with four groups of sinking lava tiles. The interface defaults to English, with Simplified Chinese available in Settings.
 
@@ -193,9 +193,21 @@ The former Extra rooms X01–X03 are now **24 Escapement**, **35 Understudy**, a
 
 [**Chapter VII · Inferno**](https://phyll1s0.com/echo/?room=22) adds four standalone entries. Furnace has four playable approaches to its central exit. Damnation offers a shorter upper crossing and a longer lower ring, with different recording plans. Its first room includes an animated lava guide.
 
-Open **Chapters → Extra** for [**X04 Switchyard**](https://phyll1s0.com/echo/?room=X04) and [**X05 Paradox**](https://phyll1s0.com/echo/?room=X05). In Switchyard, two recordings can support three distinct approaches to a central exit, each requiring a different pair of plates. Both challenges are available immediately and remember their own unfinished routes. Home → Continue resumes your campaign.
+### Extra
 
-**Paradox** is a harder follow-up built around three causal recordings. A opens the route to B; A and B together open the C chamber; two older echoes meet on L while the third visits C to admit the live player. Changing the bridge bank lets the recordings cross folded gallery bridges. Three exit doors each need two plates occupied and the remaining plate empty. Three verified plans use different recording endings, and each plan enables only its own exit, even with unlimited extra moves.
+Open **Chapters → Extra** to play any challenge immediately. Each saves its own unfinished routes. **Home → Continue** takes you back to the campaign.
+
+![Pendulum's clock face, Caldera's lava rim and Astrolabe's concentric arcs](docs/images/extra-challenges.png)
+
+The three newest challenges combine mechanics from the later chapters. Each has at least two verified solutions.
+
+- [**X06 Pendulum**](https://phyll1s0.com/echo/?room=X06) · One echo swings between two brass weights. Send the other up a current and bring it back through the portal. Which way around the clock will you go?
+- [**X07 Caldera**](https://phyll1s0.com/echo/?room=X07) · Three echoes can light a path into the crater. Time the switch so you can slip past the first arrow just as the others reverse.
+- [**X08 Astrolabe**](https://phyll1s0.com/echo/?room=X08) · Two echoes meet at a lens across the dial from the third. Once you reach the inner ring, the echo that leaves decides which exit opens.
+
+In [**X04 Switchyard**](https://phyll1s0.com/echo/?room=X04), two recordings can support three distinct approaches to a central exit, each requiring a different pair of plates.
+
+[**X05 Paradox**](https://phyll1s0.com/echo/?room=X05) builds a chain of three recordings. A opens the route to B. Together they open the C chamber. Two echoes meet on L while the third visits C to let you through. Each of the three exit doors needs two plates occupied and the remaining plate empty. Three verified plans each enable only one exit, even with unlimited extra moves.
 
 Campaign numbers follow play order. Share permanent room links from this guide. Original `?room=` links and saves still use permanent IDs. The catalog order sets the chapter menus and the next room. Room data and example solutions live in `data/levels.json` and `data/extra.json`. These routes verify that each room is solvable; players can find their own solutions. To launch a specific room during development, use `godot --path . -- --number=6`.
 
@@ -225,6 +237,7 @@ godot --headless --path . --script tests/test_timeline.gd
 node tools/check_web.cjs
 BROWSER=webkit node tools/check_web.cjs
 node tools/check_transport_web.cjs
+ECHO_ROOMS=X06,X07,X08 node tools/check_transport_web.cjs
 node tools/check_timeline_web.cjs
 ```
 

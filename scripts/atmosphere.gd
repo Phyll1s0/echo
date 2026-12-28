@@ -18,6 +18,16 @@ const WORLDS := {
 	"Nocturne": {"dark": true, "sky": Color("08090a"), "far": Color("111315"), "near": Color("171a1c"), "ink": Color("899295"), "tile": Color("171a1c"), "grid": Color("748083"), "light": Color("e3e8e8")}
 }
 
+# The Extra menu stays on neutral paper. Each late challenge has its own ink.
+const EXTRA_PALETTES := {
+	"pendulum": {"sky": Color("f6f2e9"), "tile": Color("ebe6d9"), "grid": Color("89816e"), "light": Color("805021"), "piece": Color("162f3c"), "signals": DAY_SIGNALS},
+	"caldera": {"dark": true, "sky": Color("170f16"), "tile": Color("37242b"), "grid": Color("b9897a"), "light": Color("ffb68b"), "piece": Color("fff4de"), "signals": SIGNALS},
+	"astrolabe": {"dark": true, "sky": Color("0d1928"), "tile": Color("20354a"), "grid": Color("89a7b7"), "light": Color("f3d5a1"), "piece": Color("fff4d9"), "signals": SIGNALS}
+}
+
+static func room_palette(level: Dictionary) -> Dictionary:
+	return EXTRA_PALETTES.get(level.get("art", ""), WORLDS[level.chapter])
+
 var animated := true:
 	set(value):
 		animated = value
@@ -183,6 +193,8 @@ func _margin(anchor: Vector2, radius: float) -> Rect2:
 func _draw() -> void:
 	if WORLDS.has(chapter):
 		var colors: Dictionary = WORLDS[chapter]
+		if chapter == "Extra" and is_instance_valid(_board):
+			colors = room_palette(_board.puzzle.level)
 		draw_rect(Rect2(Vector2.ZERO, size), colors.sky)
 		match chapter:
 			"Afterimage": _forest(colors)
