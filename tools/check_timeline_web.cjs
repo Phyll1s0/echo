@@ -52,17 +52,17 @@ async function check(browser, kind, mobile) {
     }
     await page.waitForTimeout(400);
   }
-  async function saved(input) {
+  async function saved(input, room = '01') {
     let data;
     for (let i = 0; i < 40; i++) {
       data = await page.evaluate(readProgress);
-      if (data?.session?.draft_inputs === input) break;
+      if (data?.session?.level_id === room && data.session.draft_inputs === input) break;
       await page.waitForTimeout(125);
     }
     assert.equal(data?.session?.draft_inputs, input, `${size} saved draft`);
-    assert.equal(data.session.level_id, '01');
-    assert.deepEqual(data.campaign_sessions['01'], data.session);
-    const mirror = await page.evaluate(() => JSON.parse(localStorage.getItem('echo.progress.v1.01')));
+    assert.equal(data.session.level_id, room);
+    assert.deepEqual(data.campaign_sessions[room], data.session);
+    const mirror = await page.evaluate(id => JSON.parse(localStorage.getItem(`echo.progress.v1.${id}`)), room);
     assert.deepEqual(mirror?.draft, data.session, 'Web mirror matches the saved file');
     return data;
   }
@@ -93,9 +93,29 @@ async function check(browser, kind, mobile) {
   await action(null, 'Escape');
   await action('cancel');
   assert.deepEqual((await saved('R')).session, original.session, 'Cancel restores the whole route');
+
+  // On phones, a tap on the prompt would also land on an earlier beat
+  // if the new timeline received the same touch.
+  const scenic = new URL(address);
+  scenic.searchParams.set('room', '02');
+  await page.goto(scenic.href, {waitUntil: 'domcontentloaded'});
+  await ready();
+  await action('up', 'ArrowUp');
+  await action('up', 'ArrowUp');
+  await action('echo', 'Enter');
+  for (let i = 0; i < 5; i++) await action('right', 'ArrowRight');
+  const blocked = await saved('RRRR', '02');
+  await action('prompt');
+  await action('prev', 'ArrowLeft');
+  await action('prev', 'ArrowLeft');
+  assert.deepEqual(await saved('RRRR', '02'), blocked, 'Preview must not change the blocked route');
+  await action('edit');
+  const rewound = await saved('RR', '02');
+  assert.deepEqual(rewound.session.echo_inputs, ['UU']);
+  assert.deepEqual(rewound.session.edit_origin, blocked.session, 'Rewind from four to two preserves the original');
   assert.deepEqual(errors, [], 'No engine or browser errors');
   await page.close();
-  console.log(`${kind} ${size}: preview, echo trim, reload and cancel verified.`);
+  console.log(`${kind} ${size}: preview, echo trim, reload, cancel and missed beat rewind verified.`);
 }
 
 (async () => {

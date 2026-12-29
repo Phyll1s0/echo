@@ -39,7 +39,7 @@ func test_edit(dimensions: Vector2i) -> void:
 	await key(KEY_ENTER)
 	await walk("R")
 	var original = ui.session.snapshot()
-	var controls := {"open":point(ui.beat_label)}
+	var controls := {"open":point(ui.beat_label), "prompt":point(ui.message_label)}
 	await click_named("Timeline")
 	var tl = ui.timeline
 	controls.next = point(tl.next)

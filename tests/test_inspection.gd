@@ -24,7 +24,7 @@ func _run() -> void:
 		await test_switch()
 	for locale in ["en", "zh_CN"]:
 		TranslationServer.set_locale(locale)
-		for dimensions in [Vector2i(1280,820), Vector2i(320,568), Vector2i(750,279)]:
+		for dimensions in [Vector2i(1280,820), Vector2i(320,568), Vector2i(390,664), Vector2i(750,279)]:
 			root.size = dimensions
 			ui.touch_controls = dimensions.x < 1280
 			ui.show_home()
@@ -61,6 +61,14 @@ func test_early_echo() -> void:
 	await capture("early-%s-%d" % [TranslationServer.get_locale(), root.size.x])
 	if root.size.x == 320:
 		await click(ui.message_label.get_global_rect().get_center())
+	elif root.size.x == 390:
+		# At this size the prompt sits directly over beat two in the preview.
+		var position: Vector2 = ui.message_label.get_global_rect().get_center()
+		await _touch_prompt(position, position + Vector2.UP * 40)
+		verify(ui.modal == null and ui.session.snapshot() == original, "Sliding off the prompt cancels the tap")
+		await _touch_prompt(position, position)
+		verify(ui.modal_kind == "timeline", "The missed beat prompt responds to touch")
+		if ui.modal_kind != "timeline": return
 	elif ui.touch_controls:
 		await click_named("Timeline")
 	else:
@@ -74,6 +82,14 @@ func test_early_echo() -> void:
 	verify(ui.message_label.text != prompt and ui.message_label.text.contains(tr("Closed")), "Do not repeat the prompt")
 	await key(KEY_LEFT)
 	verify(ui.message_label.text.is_empty(), "A move clears the inspection")
+
+func _touch_prompt(start: Vector2, end: Vector2) -> void:
+	for down in [true, false]:
+		var event := InputEventScreenTouch.new()
+		event.pressed = down
+		event.position = start if down else end
+		Input.parse_input_event(event)
+		await settle()
 
 func _gate_midpoint(board, index: int) -> Vector2:
 	var gate: Dictionary = board.puzzle.gates[index]

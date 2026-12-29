@@ -785,8 +785,10 @@ func _refresh() -> void:
 
 func _message_input(event: InputEvent) -> void:
 	if status_text not in [BEAT_PROMPT, PAD_PROMPT]: return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		message_label.accept_event()
+	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT: return
+	message_label.accept_event()
+	# Open on release so the same touch can't scrub the newly visible tracks.
+	if not event.pressed and not event.canceled and Rect2(Vector2.ZERO, message_label.size).has_point(event.position):
 		show_timeline()
 
 # Use the recorded visits, not the example solution. An echo still on its way
