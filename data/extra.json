@@ -91,8 +91,7 @@
     "intro": "Look around the exit square. Each of its three doors listens to a different pair of plates.",
     "hints": [
       "A and C open the north door. The other two doors need B, down the shaft below the lens. Who will be with you when you record that crossing?",
-      "For the west door, let both recordings meet on L. One goes down the shaft, the other returns to A. On your last trip, leave the west deck raised.",
-      "West door   /   1: \u21912 \u21908 \u21934 \u21924 \u21904 \u2193   /   2: \u21912 \u21908 \u21934 \u21924 \u21933 \u2191 \u2193   /   Exit: \u21934 \u21902 \u21912 \u21906 \u21932 \u21912 \u21922 \u21912 \u21922"
+      "For the west door, let both recordings meet on L. One goes down the shaft, the other returns to A. On your last trip, leave the west deck raised."
     ]
   },
   {
@@ -237,10 +236,9 @@
     "final": "DDRRRRLDLURDURRUURRLLDR",
     "intro": "Three recordings, three endings. Which self will you leave behind?",
     "hints": [
-      "B listens to A. The lower chamber listens to both. Your first recording must make the next two recordings possible.",
-      "Meet the two older echoes on L while the third visits C. Record the gallery crossings before changing the bridge bank.",
-      "Each exit wants two occupied plates and one empty plate. An echo ending at L can be as useful as one returning to a plate.",
-      "West / 1: L3 D U D U D U3 R3 L3 D3 U D / 2: R2 L R2 D U2 L2 U L R L R D2 R L R2 D / 3: D2 U D U D3 R L2 R L R / Exit: D2 R4 L D L U R D U R2 U2 R2 L2 D R"
+      "A opens the way to B. Together they open the lower chamber. Plan your first recording so the next two can get through.",
+      "Have the first two echoes meet on L as the third reaches C. Record the bridge crossings before you swap the bridges.",
+      "Each exit wants two occupied plates and one empty plate. An echo ending at L can be as useful as one returning to a plate."
     ]
   },
   {
@@ -406,9 +404,23 @@
     "hints": [
       "One echo swings between A and B. Its first visit opens a current that can carry the other echo up to C.",
       "For the left arc, light B and C at the first gate, then A and C at the hologram. Leave C through the portal to reunite on A and B.",
-      "Try A on beat 5, B on 9 and A on 13. The second echo circles back to C on 13. Give it four more beats to reach B.",
-      "Record LLDDDRRRRLLLLLDRU, then LDLUUUURDRULDDDRR. Walk LDLDLUUULUUURURURR."
-    ]
+      "Try A on beat 5, B on 9 and A on 13. The second echo circles back to C on 13. Give it four more beats to reach B."
+    ],
+    "entrance": "left",
+    "alternate": {
+      "entrance": "right",
+      "intro": "The right arc has the same shape. Which pair of plates opens its first gate?",
+      "hints": [
+        "One echo swings between A and B. Its first visit opens a current that can carry the other echo up to C.",
+        "Light A and C at the right gate, then B and C at the bridge. The echo on C can take the portal back to A.",
+        "Send the first echo to B on beat 5, A on 9 and B on 13. Visit C on beats 9 and 13 with the second echo, then reach A on 17."
+      ],
+      "recordings": [
+        "RRDDDLLLLRRRRRDLU",
+        "RDRUUUULDLURDDDLL"
+      ],
+      "final": "RDRDRUUURUUULULULL"
+    }
   },
   {
     "id": "X07",
@@ -538,8 +550,7 @@
       "A and B open both paths to the summit. Keep circling the rim so your third echo can get back down.",
       "Reach A and B together on beats 12, 18 and 22. On beat 18, have the third echo at C and return to the start yourself.",
       "Cross the lower arrow on beat 20, just as the first echo hits the switch. The side arrows now point into the currents.",
-      "End the first recording on A at beat 22. On beat 24, the other two echoes meet on L while A stays empty.",
-      "Record LLLULULUUURDDDLUURDLUR, then RRRURURUUULDRDDLUURDLUUU, then LLLULULURUUURURURRRRDRDR. Walk LLLULULUURDDDRDRRRUULULRD."
+      "End the first recording on A at beat 22. On beat 24, the other two echoes meet on L while A stays empty."
     ]
   },
   {
@@ -649,10 +660,25 @@
     "intro": "Three hands turn on one dial. Light the west crossing, open the eastern arc, then choose how to enter the centre.",
     "hints": [
       "The bridge to C needs A and B together. Only the portal lets the two outer paths line up.",
-      "After opening the bridge, meet both outer echoes on L as the third arrives at C. Use the small lower ring to time your own approach.",
-      "For the upper arc, reach A and B on beat 23, meet on L on beat 27, then return to A and B on beat 33. End the third route at C on beat 27.",
-      "The lower arc needs A and C with B empty. End one echo at the lens and take a loop back to C.",
-      "Record LLULULULUUUUUURURURUUULDURDULDRUL, then RRURURURUURULUUULULULULDDLDURURUL, then RRURULULLLLDDLULULUULURRRRU. Walk LLULURURRRRDDLDRURURURUURULLLULLLD."
-    ]
+      "Have the two outer echoes meet on L as the third reaches C. Use the small lower loop to time your arrival at the east gate.",
+      "For the upper arc, have the first two echoes light A and B on beat 23, meet on L on 27 and return to A and B on 33. End the third route on C at beat 27."
+    ],
+    "entrance": "above",
+    "alternate": {
+      "entrance": "below",
+      "intro": "Study the gate below the exit. After the meeting on L, which echo can afford to fade?",
+      "hints": [
+        "The bridge to C needs A and B together. Only the portal lets the two outer paths line up.",
+        "Have the two outer echoes meet on L as the third reaches C. Use the small lower loop to time your arrival at the east gate.",
+        "The lower arc needs A and C lit and B empty. End the second recording on L. Give the third echo a loop back to C.",
+        "Keep the meeting on beat 27. Let the second echo fade on 28. On beat 33 the first echo must be back on A and the third on C."
+      ],
+      "recordings": [
+        "LLULULULUUUUUURURURUUULDURDULDRUL",
+        "RRURURURUURULUUULULULULDDLD",
+        "RRURULULLLLDDLULULUULURRRRULDDRUU"
+      ],
+      "final": "LLULURURRRRDDLDRURURURUURULLLDLLLU"
+    }
   }
 ]

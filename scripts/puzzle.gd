@@ -123,6 +123,13 @@ func player() -> Vector2i:
 func cleared() -> bool:
 	return player() == goal
 
+# Use the last edge actually crossed, including the last segment of a ride.
+func entrance_side() -> String:
+	if not cleared() or draft_steps.is_empty(): return ""
+	var path: Array = draft_steps.back().path
+	var sides := {Vector2i.LEFT: "left", Vector2i.RIGHT: "right", Vector2i.UP: "above", Vector2i.DOWN: "below"}
+	return sides.get(path[-2] - goal, "")
+
 func echo_position(index: int, at_tick: int = -1) -> Variant:
 	var at := tick() if at_tick < 0 else at_tick
 	if index < 0 or index >= echoes.size() or at >= echoes[index].size():

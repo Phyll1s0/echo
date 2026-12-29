@@ -5,148 +5,79 @@ signal playback_changed
 const Puzzle = preload("res://scripts/puzzle.gd")
 const Board = preload("res://scripts/board.gd")
 const PAGES := {
-	"Orbit": [
-		{
-			"title": "Orbital Rendezvous",
-			"body": "Two routes can have different shapes and still reach their posts on the same beat. Record each journey, then cross while both signals are present.",
-			"rows": [
-				"A..S..B",
-				"###.###",
-				"###X###"
-			],
-			"gates": [
-				{
-					"a": [
-						3,
-						1
-					],
-					"b": [
-						3,
-						2
-					],
-					"requires": [
-						"A",
-						"B"
-					]
-				}
-			],
-			"recordings": [
-				"LLL",
-				"RRR"
-			],
-			"steps": [
-				[
-					"",
-					"Both wings have a recorded route."
-				],
-				[
-					"D",
-					"Take the short path toward the exit."
-				],
-				[
-					"U",
-					"One extra loop changes your arrival beat."
-				],
-				[
-					"D",
-					"Both signals arrive together. Cross next."
-				],
-				[
-					"D",
-					"The rendezvous needs to last only for the crossing."
-				]
-			]
-		}
-	],
-	"Nexus": [
-		{
-			"title": "Holographic Bridges",
-			"body": "A projector makes its matching holographic tiles solid before your move. When its last occupant leaves, the light fades. You can step off a vanished tile; echoes finish their recorded routes.",
-			"rows": [
-				"#A####",
-				"#.####",
-				"#S...X"
-			],
-			"gates": [],
-			"projections": [
-				{
-					"cells": [
-						[
-							4,
-							2
-						]
-					],
-					"requires": [
-						"A"
-					]
-				}
-			],
-			"recordings": [
-				"UU"
-			],
-			"steps": [
-				[
-					"",
-					"The broken corners are a bridge waiting for light."
-				],
-				[
-					"R",
-					"Your echo approaches the projector."
-				],
-				[
-					"R",
-					"A is occupied. The bridge becomes solid."
-				],
-				[
-					"R",
-					"Cross now. The echo fades and the light switches off beneath you."
-				],
-				[
-					"R",
-					"You can step off the vanished bridge onto solid ground."
-				]
-			]
-		}
-	],
-
+	"Orbit": [{
+		"title": "Orbital Rendezvous",
+		"body": "Your first echo visits A twice. The first visit helps you record a route to B.\nOn the last trip, you’ll need both plates lit together.",
+		"rows": ["A.S..", "##.#.", "##.#B", "##X##"],
+		"gates": [{"a": [4, 0], "b": [4, 1], "requires": ["A"]},
+			{"a": [2, 2], "b": [2, 3], "requires": ["A", "B"]}],
+		"recordings": ["LLRL"],
+		"steps": [
+			["", "One route saved. Can you reach B without help?"],
+			["R", "The gate ahead needs A. Your echo is one step away."],
+			["R", "A is lit. Cross now to record the route to B."],
+			["D", "You’re through. Your echo has stepped off A."],
+			["D", "You’re on B as your echo returns to A. Save this route."],
+			["seal", "Both echoes start over. Head for the lower gate."],
+			["D", "The first echo heads left. The second heads right."],
+			["U", "A opens the way for the second echo again."],
+			["D", "A goes dark. Will your first echo return?"],
+			["D", "A and B are both lit. Cross on your next move."],
+			["D", "That second visit to A got you through."]]
+	}],
+	"Nexus": [{
+		"title": "Holographic Bridges",
+		"body": "A projector must be lit before you step onto its bridge. If the light goes out under you, you can still step off. Echoes always follow their recorded routes.",
+		"rows": ["#A####", "#.####", "#S...X"],
+		"gates": [],
+		"projections": [{"cells": [[4, 2]], "requires": ["A"]}],
+		"recordings": ["UU"],
+		"steps": [
+			["", "The broken corners are a bridge waiting for light."],
+			["R", "Your echo approaches the projector."],
+			["R", "Your echo lit A. The bridge is solid now."],
+			["R", "The light went out under you. You can still step off."],
+			["R", "You’re back on solid ground."]]
+	}],
 	"Afterimage": [{
 		"title": "Leave an Echo",
-		"body": "Each move advances one beat. Choose Leave an Echo to save your route and return to the start.\nThe hollow ring replays your steps, then fades one beat after its route ends.",
-		"rows": ["#A###", "#.###", "#S..X"],
-		"gates": [{"a": [3, 2], "b": [4, 2], "requires": ["A"]}],
+		"body": "Each move takes one beat. Leave an Echo saves your route and sends you back to the start.\nThe hollow ring retraces your steps and fades one beat after its last move.",
+		"rows": ["A####", ".####", "S...X"],
+		"gates": [{"a": [2, 2], "b": [3, 2], "requires": ["A"]}],
 		"steps": [
 			["", "Move with the arrow keys or WASD. There is no time limit."],
-			["U", "Walk a route to the plate."], ["U", "Now save this route with Leave an Echo."],
-			["seal", "Back at the start. Your hollow echo remembers the route."],
+			["U", "One more step to reach plate A."], ["U", "You’re on A. Choose Leave an Echo."],
+			["seal", "Back at the start. The ring will follow your old route."],
 			["R", "Your move also advances the echo one step."],
-			["R", "The echo reaches A. The A gate opens."],
-			["R", "Enter the outlined square to finish."]]
+			["R", "Your echo is on A. Cross on your next move."],
+			["R", "You’re through. Your echo has faded."],
+			["R", "You’re in the outlined square. Room cleared."]]
 	}],
 	"Resonance": [{
 		"title": "Move Together",
-		"body": "Record each route separately. Each new recording resets the beat; all echoes then move together.\nA + B opens only when both plates are occupied before your move.",
+		"body": "Record one route at a time. Each recording starts the clock over. All echoes move together.\nA + B opens if both plates are lit before you move.",
 		"rows": ["A...B", "##.##", "##S..", "####X"],
 		"gates": [{"a": [4, 2], "b": [4, 3], "requires": ["A", "B"]}],
 		"recordings": ["UULL", "UURR"],
 		"steps": [["", "Two routes recorded. Both begin at the same starting tile."],
 			["R", "Both echoes advance with you."], ["L", "Backtracking takes a beat, too."],
-			["R", "One echo takes the left branch; the other takes the right."],
-			["R", "A and B are occupied together. The gate opens."],
-			["D", "Cross on your next move."]]
+			["R", "One echo turns left. The other turns right."],
+			["R", "Both plates are lit. Cross on your next move."],
+			["D", "You’re through. Both echoes have faded."]]
 	}],
 	"Flux": [{
 		"title": "Arrow Gates",
 		"body": "Cross an arrow gate in its marked direction. It reverses after the crossing.\nEchoes follow their recorded routes and can reverse arrows, too.",
 		"rows": ["S..X"], "gates": [], "turnstiles": [[[1, 0], [2, 0]]],
 		"steps": [["", "The arrow points to the right."], ["R", "Approach from the tail of the arrow."],
-			["R", "Crossing turns the arrow to the left."], ["L", "You can now cross back to the left."],
-			["R", "Each crossing reverses it again."], ["R", "Plan which direction you will need next."]]
+			["R", "Crossing turns the arrow to the left."], ["L", "You crossed back to the left. The arrow points right again."],
+			["R", "Back on the right, with the arrow facing left."], ["R", "Three crossings. The arrow now points left."]]
 	}, {
 		"title": "Bridges",
 		"body": "Step onto a diamond to swap the raised and folded bridges.\nEchoes trigger diamonds, too. Their recorded routes still cross bridges that have folded.",
 		"rows": ["S*b.X", "##a##"], "gates": [],
 		"steps": [["", "The bridge ahead is folded."], ["R", "The diamond raises one bank and folds the other."],
-			["R", "You can enter the raised bridge."], ["R", "Another visit to a diamond would swap the banks again."],
+			["R", "You’re on the bridge that just rose."], ["R", "Another visit to a diamond would swap the banks again."],
 			["R", "Watch both bridge banks when planning a route."]]
 	}],
 	"Penumbra": [{
@@ -154,9 +85,9 @@ const PAGES := {
 		"body": "L is a lens, marked by two overlapping circles. Two selves must share its tile to open an L gate.\nYou and an echo count, or two echoes while you move elsewhere.",
 		"rows": ["##@.X", "##S##"],
 		"gates": [{"a": [2, 0], "b": [3, 0], "requires": ["@"]}],
-		"steps": [["", "Look for the overlapping circles."], ["U", "One self on L leaves the gate closed."],
-			["seal", "Record that visit, then return to the lens."], ["U", "Two selves meet on L. The gate opens."],
-			["R", "Cross on the next move, while L is active."], ["R", "The meeting only needs to last for the crossing."]]
+		"steps": [["", "Look for the overlapping circles."], ["U", "You’re alone on L. The gate stays shut."],
+			["seal", "Route saved. Return to L with your echo."], ["U", "You’re both on L. Cross on your next move."],
+			["R", "You made it through as L went dark."], ["R", "One beat together was enough."]]
 	}],
 	"Wonderland": [{
 		"title": "Direction Switches",
@@ -172,38 +103,38 @@ const PAGES := {
 	}],
 	"Inferno": [{
 		"title": "Lava Cycle",
-		"body": "Four groups take turns sinking. Match the dots on tiles to the numbered cycle.\nThe triangle marks the group sinking next. Land on a safe tile; a group can rise as you step onto it.",
+		"body": "Four groups take turns sinking. Count the dots to find each tile’s group.\nThe triangle marks the next group to sink. A tile can rise just as you land.",
 		"rows": ["S2.X", "1.34"], "gates": [], "lava_groups": 4,
 		"steps": [["", "Group 2 sinks next. Take the lower route."],
 			["D", "Group 1 rises as group 2 sinks."],
 			["R", "A detour advances the cycle, too."],
-			["U", "Group 2 is safe again. You can step onto it."],
+			["U", "Group 2 was back up when you landed."],
 			["R", "The cycle repeats every four beats."],
 			["R", "Take your time. Only your moves change the lava."]]
 	}],
 	"Slipstream": [{
 		"title": "Portals",
-		"body": "Matching broken rings form a portal pair. Step into either ring to appear at the other end on the same beat.\nThe exit does not send you straight back. Echoes remember the jump, too.",
+		"body": "Step into a broken ring to jump to its match in one beat.\nYou stay there until your next move. Echoes jump, too.",
 		"rows": ["S.##.X"], "gates": [],
 		"portals": [{"id": "I", "a": [1, 0], "b": [4, 0]}],
 		"steps": [["", "The matching I rings connect these two islands."],
-			["R", "One move takes you through both ends. Beat 1."],
-			["R", "Step away from the exit ring normally."]]
+			["R", "You arrived on the far island in one beat."],
+			["R", "You stepped off the ring and reached the exit."]]
 	}, {
 		"title": "Currents",
-		"body": "Arrows carry you along until an ordinary tile. You cannot stop or steer in the middle.\nThe entire ride is one beat. A blocked gate or unsafe tile cancels the whole move.",
+		"body": "Follow the arrows to the next plain tile. You can’t turn or stop.\nThe trip takes one beat. A closed gate or a hazard cancels it.",
 		"rows": ["S.>>>.X"], "gates": [],
 		"steps": [["", "Approach the arrows."], ["R", "This ordinary step takes one beat."],
 			["R", "The whole current takes one beat, too."],
 			["R", "Your echoes advance once during a ride."]]
 	}, {
 		"title": "Chains",
-		"body": "A portal exit can feed into a current, then another portal. Follow the chain to its final landing tile.\nEvery gate along the way uses the board before your move. The chain still costs only one beat.",
+		"body": "Portals and currents can form a chain. The whole trip takes one beat.\nEach gate checks the board before you move.",
 		"rows": ["S.####", "####>.", "###X.."], "gates": [],
 		"portals": [{"id": "I", "a": [1, 0], "b": [4, 1]}, {"id": "II", "a": [5, 1], "b": [4, 2]}],
 		"steps": [["", "One move can link two portal pairs."],
 			["R", "Both jumps and the current cost one beat."],
-			["L", "You stop on the first ordinary landing tile."]]
+			["L", "One step off the ring takes you to the exit."]]
 	}],
 	"Prism": [{
 		"title": "Mirror Routes",
@@ -215,16 +146,16 @@ const PAGES := {
 			["R", "Each of you takes a different wing."],
 			["U", "Climb in step with your reflection."],
 			["U", "The echo reaches A. Your door opens."],
-			["U", "Cross before the reflection fades."]]
+			["U", "Your echo faded as you crossed the gate."]]
 	}],
 	"Nocturne": [{
 		"title": "Leave a Space",
-		"body": "A gate marked −A needs A empty before you move. An echo can step away or fade to open it.\n−L needs a completely empty lens; even one self keeps it shut.",
+		"body": "To cross −A, leave A empty before you move. An echo can step off or fade away.\nFor −L, the lens must be empty. Even one echo keeps the gate shut.",
 		"rows": ["#A###", "#S..X"],
 		"gates": [{"a": [2, 1], "b": [3, 1], "requires": ["A"]}, {"a": [3, 1], "b": [4, 1], "requires": [], "vacant": ["A"]}],
 		"recordings": ["U"],
-		"steps": [["", "This echo has a one-step route to A."], ["R", "A is occupied. A opens; −A stays closed."],
-			["R", "Cross A. On this beat, the echo fades and −A opens."], ["R", "With A empty, you can cross −A."]]
+		"steps": [["", "This echo has a one-step route to A."], ["R", "Your echo is on A. The first gate opens. The second stays shut."],
+			["R", "You crossed the first gate. Your echo faded, opening −A."], ["R", "You crossed the second gate because A was empty."]]
 	}]
 }
 

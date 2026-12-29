@@ -1,4 +1,6 @@
-/* Exercise exported transport rules through real browser input and saved state. */
+/* Exercise exported transport rules through real browser input and saved state.
+ * For X06 and X08, tests/test_entrances.gd supplies the replay button positions.
+ */
 const { chromium, webkit } = require('playwright');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -106,6 +108,41 @@ const readProgress = async () => {
     assert.equal(progress[extra ? 'completed' : 'extra_completed'][room.id],undefined,'Completion stays in its own catalog');
     await page.screenshot({path:`builds/transport-${kind}-${mobile?'phone':'desktop'}-${room.id}.png`,scale:'css'});
     console.log(`${kind} ${mobile?'touch':'keyboard'}: ${room.id} ${room.title} completed, undo and reload verified.`);
+    if(room.alternate) {
+     assert.deepEqual(progress.entrances[room.id],[room.entrance]);
+     const buttons=JSON.parse(fs.readFileSync('builds/entrance-controls.json','utf8'));
+     const p=buttons[mobile?'en-390':'en-1280'][room.id];
+     const r=await page.locator('#canvas').boundingBox();
+     if(mobile) await page.touchscreen.tap(r.x+p.x,r.y+p.y);
+     else await page.mouse.click(r.x+p.x,r.y+p.y);
+     // A click is dispatched before Godot handles the new frame. Wait for
+     // the room to reopen before sending the first key, including on WebKit.
+     const waitForStart=()=>page.waitForFunction(id=>{
+      const {draft}=JSON.parse(localStorage.getItem('echo.progress.v1.'+id));
+      return draft?.draft_inputs==='' && draft?.echo_inputs.length===0;
+     },room.id,{timeout:10000,polling:75});
+     await waitForStart();
+     for(const tape of room.alternate.recordings) {
+      for(const letter of tape) await action(letter);
+      await action('seal');
+     }
+     const attempt=await page.evaluate(id=>JSON.parse(localStorage.getItem('echo.progress.v1.'+id)),room.id);
+     assert.deepEqual(attempt.draft.echo_inputs,room.alternate.recordings,'Every recording was played exactly');
+     for(const letter of room.alternate.final) await action(letter);
+     await page.waitForFunction(async id=>(await readProgress())?.entrances[id]?.length===2,room.id,{timeout:10000,polling:125});
+     const seen=[room.entrance,room.alternate.entrance].sort();
+     const mirror=await page.evaluate(id=>JSON.parse(localStorage.getItem('echo.progress.v1.'+id)),room.id);
+     assert.deepEqual(mirror.entrances.sort(),seen,'Both approaches are in the per-room mirror');
+     assert.equal(mirror.draft,null);
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.waitForFunction(()=>!document.querySelector('#status'),null,{timeout:120000});
+     await waitForStart();
+     await page.waitForFunction(async id=>(await readProgress())?.extra_sessions[id]?.draft_inputs==='',room.id,{timeout:10000,polling:125});
+     const restored=await page.evaluate(()=>readProgress());
+     assert.deepEqual(restored.entrances[room.id].sort(),seen,'Both entrances survive a reload');
+     assert.deepEqual(restored[completed][room.id],progress[completed][room.id],'Replay does not add another win');
+     console.log(`${kind} ${room.id} both entrances saved after reload.`);
+    }
    }
    await context.close();
   }

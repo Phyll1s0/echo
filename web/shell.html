@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="theme-color" content="#fcfcfb">
-	<meta name="description" content="A quiet puzzle about moving alongside your past selves. Forty-four rooms across eleven chapters and two Extra challenges. Pair portals, ride currents, and help your future self.">
+	<meta name="description" content="Record a walk, then solve a puzzle alongside your past self. In ECHO, every move takes one beat. Play in your browser on a phone or computer.">
 	<link rel="canonical" href="https://phyll1s0.com/echo/">
 	<title>$GODOT_PROJECT_NAME</title>
 	<style>
@@ -31,7 +31,7 @@
 </head>
 <body>
 	<div id="game"><canvas id="canvas" tabindex="0" aria-label="ECHO puzzle game"></canvas></div>
-	<noscript>Enable JavaScript to play ECHO.</noscript>
+	<noscript><style>#status { display: none }</style>Enable JavaScript to play ECHO. <span lang="zh-CN">请启用 JavaScript 后再玩 ECHO。</span></noscript>
 	<div id="status" role="status" aria-live="polite">
 		<div class="loader">
 			<div class="orbit" aria-hidden="true"></div>
@@ -42,6 +42,25 @@
 			<button id="retry" type="button" hidden>Retry</button>
 		</div>
 	</div>
+	<script>
+// The runtime itself can fail to load. Translate the shell before requesting it.
+const echoShell = (() => {
+	let saved;
+	try { saved = JSON.parse(localStorage.getItem('echo.progress.v1.language')); } catch {}
+	let zh = saved === 'zh_CN' || (saved !== 'en' && /^zh\b/i.test(navigator.language));
+	const text = (en, chinese) => zh ? chinese : en;
+	function language(code) {
+		if (code) zh = code === 'zh_CN';
+		document.documentElement.lang = zh ? 'zh-CN' : 'en';
+		document.getElementById('canvas').setAttribute('aria-label', text('ECHO puzzle game', 'ECHO 解谜游戏'));
+	}
+	language();
+	document.getElementById('status-progress').setAttribute('aria-label', text('Downloading game', '正在下载游戏'));
+	document.getElementById('loading-label').textContent = text('Loading', '正在加载');
+	document.getElementById('retry').textContent = text('Retry', '重试');
+	return { text, language };
+})();
+	</script>
 	<script src="$GODOT_URL"></script>
 	<script>
 const GODOT_CONFIG = $GODOT_CONFIG;
@@ -108,6 +127,13 @@ window.echoProgress = (() => {
 		};
 	}
 
+	// Wins from older builds have no entrance. Keep the union even if an
+	// older tab writes a room record without the new optional field.
+	function entrances(a, b) {
+		const sides = new Set([a, b].filter(Array.isArray).flat());
+		return ['left', 'right', 'above', 'below'].filter(side => sides.has(side));
+	}
+
 	function read(data) {
 		const rooms = [];
 		for (let i = 0; i < localStorage.length; i++) {
@@ -122,6 +148,10 @@ window.echoProgress = (() => {
 			if (record.draft?.level_id === id) drafts[id] = record.draft;
 			else delete drafts[id];
 			if (record.done) (extra ? data.extra_completed : data.completed)[id] = record.done;
+			if (extra && Array.isArray(record.entrances)) {
+				data.entrances ??= {};
+				data.entrances[id] = entrances(data.entrances[id], record.entrances);
+			}
 			if (!extra) rooms.push({id, time: record.time});
 		}
 		if (rooms.length) {
@@ -173,12 +203,14 @@ window.echoProgress = (() => {
 		},
 		loadSave(raw) {
 			baseline = JSON.parse(raw);
-			try { read(baseline); } catch { baseline = JSON.parse(raw); return raw; }
+			try { read(baseline); } catch { baseline = JSON.parse(raw); }
+			echoShell.language(baseline.language);
 			return JSON.stringify(baseline);
 		},
 		mergeSave(raw) {
 			if (blocked) return '';
 			const data = JSON.parse(raw);
+			if (data.language !== baseline.language) echoShell.language(data.language);
 			try {
 				if (active) {
 					const next = room(data, active);
@@ -194,6 +226,8 @@ window.echoProgress = (() => {
 								return '';
 							}
 						}
+						const seen = entrances(latest?.entrances, data.entrances?.[active]);
+						if (seen.length) next.entrances = seen;
 						try {
 							localStorage.setItem(key, JSON.stringify({...next, time: Date.now()}));
 						} catch {
@@ -217,6 +251,7 @@ window.echoProgress = (() => {
 })();
 
 (function () {
+	const { text } = echoShell;
 	const overlay = document.getElementById('status');
 	const progress = document.getElementById('status-progress');
 	const label = document.getElementById('loading-label');
@@ -240,9 +275,11 @@ window.echoProgress = (() => {
 		initializing = false;
 		progress.hidden = true;
 		label.hidden = true;
-		notice.textContent = 'Unable to load the game. Check your connection and try again.';
+		notice.textContent = text('Unable to load the game. Check your connection and try again.', '游戏没能加载。检查网络后重试。');
 		notice.hidden = false;
+		retry.textContent = text('Retry', '重试');
 		retry.hidden = false;
+		retry.focus();
 		console.error(error);
 	}
 	// Godot cannot rebuild its renderer after a lost context. Offer a full restart
@@ -255,12 +292,15 @@ window.echoProgress = (() => {
 		initializing = false;
 		progress.hidden = true;
 		label.hidden = true;
-		notice.textContent = 'The graphics session stopped. Reload with reduced graphics to continue.';
+		notice.textContent = compatible
+			? text('The graphics session stopped. Reload the game to continue.', '画面中断了。请重新加载游戏。')
+			: text('The graphics session stopped. Reload with reduced graphics to continue.', '画面中断了。请降低画质后重新加载。');
 		notice.hidden = false;
-		retry.textContent = compatible ? 'Reload game' : 'Reload with reduced graphics';
+		retry.textContent = compatible ? text('Reload game', '重新加载') : text('Reload with reduced graphics', '降低画质并重新加载');
 		retry.hidden = false;
 		overlay.style.opacity = '1';
 		document.body.appendChild(overlay);
+		retry.focus();
 	}, true);
 	window.addEventListener('unhandledrejection', event => fail(event.reason));
 	if (typeof Engine === 'undefined') {
@@ -270,14 +310,15 @@ window.echoProgress = (() => {
 	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 	if (missing.length) {
 		fail(new Error(missing.join(', ')));
-		notice.textContent = 'This browser cannot run the game. Please use a current browser with WebGL 2 and WebAssembly support.';
+		notice.textContent = text('Use a browser that supports WebGL 2 and WebAssembly to play ECHO.', '请使用支持 WebGL 2 和 WebAssembly 的浏览器。');
 		return;
 	}
 	function onProgress(current, total) {
 		if (current > 0 && total > 0) {
 			progress.value = current;
 			progress.max = total;
-			label.textContent = current >= total ? 'Starting' : `Loading ${Math.floor(current / total * 100)}%`;
+			label.textContent = current >= total ? text('Starting', '正在启动')
+				: text('Loading', '正在加载') + ` ${Math.floor(current / total * 100)}%`;
 		}
 	}
 	// A fresh HTML page must not start an older cached pack after a deployment.

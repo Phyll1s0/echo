@@ -22,18 +22,18 @@ func test_desktop_hint_navigation() -> void:
 	ui.open_level(ui.room_index("X08"), false, false)
 	await settle()
 	var hints: Array = ui.session.level.hints
-	for step in hints.size() + 1:
+	for step in hints.size() + 2: # Introduction, written clues, then the route.
 		await key(KEY_H)
 	verify(ui.route_hint != null, "Desktop hints reach the example route")
 	for use_key in [false, true]:
 		await click_named("Previous")
 		await click_named("Previous")
-		verify(ui.modal_kind == "hint" and has_label(ui.modal, hints[-3]), "Previous returns to the penultimate written hint")
+		verify(ui.modal_kind == "hint" and has_label(ui.modal, hints[-2]), "Previous returns to the penultimate written hint")
 		if use_key:
 			await key(KEY_H)
 		else:
 			await click_named("Next Hint")
-		verify(ui.modal_kind == "hint" and has_label(ui.modal, hints[-2]), "The next hint replaces the visible sheet on desktop")
+		verify(ui.modal_kind == "hint" and has_label(ui.modal, hints[-1]), "The next hint replaces the visible sheet on desktop")
 		await click_named("Example Route")
 		verify(ui.route_hint != null and ui.session.tick() == 0, "Hint navigation returns to the example without moving")
 	await key(KEY_ESCAPE)
@@ -82,7 +82,7 @@ func _run() -> void:
 		ui.open_level(1, false, false)
 		await settle()
 		var before = ui.session.snapshot()
-		for step in ui.session.level.hints.size() + 1:
+		for step in ui.session.level.hints.size() + 2:
 			await key(KEY_H)
 		verify(ui.route_hint.selected_round == 0 and ui.route_hint.next_step == 0, "Example starts on the recording being made")
 		await click_named("Exit")

@@ -26,6 +26,12 @@ const CHOICES := {
 }
 const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
 const EXTRA := "Extra"
+const BEAT_PROMPT := "A lit up earlier. Press Space to see when."
+const PAD_PROMPT := "A lit up earlier. Tap Beat to see when."
+const RETRY_SIDE := {"left": "Try from the Left", "right": "Try from the Right",
+	"above": "Try from Above", "below": "Try from Below"}
+const SIDE_GOAL := {"left": "Optional · Enter from the left", "right": "Optional · Enter from the right",
+	"above": "Optional · Enter from above", "below": "Optional · Enter from below"}
 var chapters: Array[String] = []
 var campaign_levels: Array
 var extra_levels: Array
@@ -55,9 +61,13 @@ var music_fade: Tween
 var music_position := 0.0
 var closing := false
 var hint_index := -1
+var hint_plan: Dictionary
+var hint_pages: Array
+var replay_prompt := ""
 var route_hint
 var timeline
 var status_text := ""
+var offered_timeline := false
 var beat_label: Button
 var capacity_label: Label
 var message_label: Label
@@ -131,7 +141,8 @@ func _ready() -> void:
 				return
 
 func _profile() -> String:
-	return "%s:%s:%s:%s:%s:%s" % [compact_ui(), touch_controls, touch_landscape(), size.x < 360, size.y < 500, size.y < 360]
+	return str([compact_ui(), touch_controls, touch_landscape(), size.x < 360, size.y < 500, size.y < 360,
+		_guide_columns(), _small_guide(), size.y < 720])
 
 func _adapt_layout() -> void:
 	if not is_instance_valid(page) or layout_profile == _profile(): return
@@ -190,6 +201,7 @@ func _layout() -> void:
 		rescale_text(modal)
 		if is_instance_valid(modal_scroll) and modal_kind != "pause":
 			var inset := 30 if modal_kind == "hint" else 70
+			if modal_kind == "guide" and (compact_ui() or size.y < 720): inset = 26
 			modal_scroll.custom_minimum_size.y = minf(modal_scroll.get_child(0).get_combined_minimum_size().y, maxf(100, size.y - inset))
 
 func _fresh_page(name_: String, landscape: String = "") -> void:
@@ -400,19 +412,20 @@ func show_rooms(chapter: String) -> void:
 		if info.chapter != chapter:
 			continue
 		var done: bool = _completed_rooms(chapter).has(info.id)
-		var in_progress: bool = chapter != EXTRA and store.has_campaign_draft(info.id)
+		var in_progress: bool = store.has_extra_draft(info.id) if chapter == EXTRA else store.has_campaign_draft(info.id)
 		var unlocked: bool = chapter == EXTRA or done or in_progress or i == 0 or info.get("chapter_entry", false) or store.data.completed.has(levels[i-1].id) or store.data.completed.has(info.get("also_unlock_after", ""))
 		var room := list_action("%s    %s" % [room_number(i), tr(info.title)], open_level.bind(i, true))
 		room.set_meta("base_px", 18 if compact_ui() else 21)
 		room.disabled = not unlocked
 		var state := tr("Complete") if done else (tr("Locked") if not unlocked else "")
+		if in_progress and not done: state = tr("In progress")
+		if done and store.entrances(info).size() == 2: state += " · " + tr("Both entrances found")
 		room.accessibility_description = state
 		room.tooltip_text = state
 		if done:
 			_row_value(room, "✓")
 		elif in_progress:
 			_row_value(room, "○")
-			room.accessibility_description = tr("In progress")
 		index.add_child(room)
 	_layout()
 
@@ -444,7 +457,7 @@ func open_level(index: int, resume: bool = false, introduce: bool = true) -> voi
 	var needs_new_route := false
 	if resume and saved is Dictionary and saved.get("level_id") == session.level.id:
 		needs_new_route = not session.restore(saved)
-	hint_index = -1
+	_prepare_hints()
 	status_text = "This route no longer matches the room. Begin a new route." if needs_new_route else ""
 	_save_session()
 	_show_game(introduce)
@@ -530,6 +543,7 @@ func _show_game(introduce: bool = false) -> void:
 	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	message_label.custom_minimum_size.y = 20 if compact_ui() else 38 * ui_scale()
 	message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	message_label.gui_input.connect(_message_input)
 	playfield.add_child(message_label)
 	var controls := BoxContainer.new()
 	controls.vertical = touch_landscape() and size.y >= 360
@@ -693,8 +707,11 @@ func _save_session() -> void:
 	if session.cleared():
 		var completed := _completed_rooms(session.level.chapter)
 		completed[session.level.id] = {"echoes": session.echoes.size(), "beats": session.tick()}
-		if is_extra: store.data.extra_sessions.erase(session.level.id)
-		else: store.set_campaign_draft(session.level.id, {})
+		if is_extra:
+			store.data.extra_sessions.erase(session.level.id)
+			store.remember_entrance(session.level, session.entrance_side())
+		else:
+			store.set_campaign_draft(session.level.id, {})
 	elif is_extra:
 		store.data.extra_sessions[session.level.id] = session.snapshot()
 	else:
@@ -739,10 +756,18 @@ func _refresh() -> void:
 	if screen != "game":
 		return
 	beat_label.text = tr("Beat %02d") % session.tick()
+	var prompting := status_text in [BEAT_PROMPT, PAD_PROMPT]
+	if prompting: status_text = PAD_PROMPT if touch_controls else BEAT_PROMPT
+	beat_label.accessibility_description = tr(status_text) if prompting else ""
+	beat_label.queue_redraw()
+	message_label.mouse_filter = Control.MOUSE_FILTER_STOP if prompting else Control.MOUSE_FILTER_IGNORE
+	message_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if prompting else Control.CURSOR_ARROW
 	_refresh_gate_caption()
 	message_label.text = tr(status_text)
 	if status_text.is_empty() and not board.selection.is_empty():
 		message_label.text = board.inspection.describe(session, board.selection)
+	elif status_text.is_empty() and session.tick() == 0 and not replay_prompt.is_empty():
+		message_label.text = tr(replay_prompt)
 	if status_text.begins_with("Projection requires "):
 		message_label.text = tr("Projection requires %s") % status_text.trim_prefix("Projection requires ")
 	if status_text.begins_with("Gate requires "):
@@ -757,6 +782,22 @@ func _refresh() -> void:
 	board.queue_redraw()
 	if session.cleared() and board.phase >= 1.0 and modal == null:
 		show_complete()
+
+func _message_input(event: InputEvent) -> void:
+	if status_text not in [BEAT_PROMPT, PAD_PROMPT]: return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		message_label.accept_event()
+		show_timeline()
+
+# Use the recorded visits, not the example solution. An echo still on its way
+# to A has a different problem, and a blocked move must not advance the clock.
+func _missed_plate() -> bool:
+	if session.level.id != "02" or board.selected_gate < 0 or store.data.completed.has("02"):
+		return false
+	for tape in session.echoes:
+		var visit: int = tape.find(session.plates.A)
+		if visit > 0 and visit < session.tick(): return true
+	return false
 
 func try_move(delta: Vector2i) -> void:
 	if screen != "game" or modal != null or session.cleared():
@@ -773,10 +814,14 @@ func try_move(delta: Vector2i) -> void:
 	board.clear_inspection()
 	if not session.move(delta):
 		var blocked: Dictionary = session.resolve_move(delta)
+		var prompting := status_text in [BEAT_PROMPT, PAD_PROMPT]
 		status_text = blocked.reason
 		board.inspect_blocked(blocked)
 		if board.selected_gate >= 0 or board.selection.has("turn") or board.selection.has("lava"):
 			status_text = ""
+		if (prompting or not offered_timeline) and _missed_plate():
+			offered_timeline = true
+			status_text = PAD_PROMPT if touch_controls else BEAT_PROMPT
 		_refresh()
 		return
 	status_text = ""
@@ -810,7 +855,10 @@ func seal_route() -> void:
 	_refresh()
 
 func undo_move() -> void:
+	var leaving_result: bool = session.cleared() and session.level.has("alternate")
 	if session.undo():
+		# The win is permanent. Offer the same remaining side as a resumed draft.
+		if leaving_result: _prepare_hints()
 		board.clear_inspection()
 		ambient.stop_feedback()
 		board.cancel_animation()
@@ -844,12 +892,15 @@ func _draw_beat_track(button: Button) -> void:
 	if button.is_hovered() or button.has_focus() or button.button_pressed: return
 	var mid := Vector2(button.size.x * 0.5, button.size.y * 0.5 + button.get_theme_font_size("font_size") * 0.67)
 	var half := Vector2(button.size.x * 0.43, 0)
-	button.draw_line(mid - half, mid + half, Color(muted, 0.55), 1, true)
+	var prompting := status_text in [BEAT_PROMPT, PAD_PROMPT]
+	button.draw_line(mid - half, mid + half, accent if prompting else Color(muted, 0.55), 1, true)
 	for i in range(-2, 3):
-		button.draw_circle(mid + half * (0.5 * i), 2.2 if i == 0 else 1.3, ink if i == 0 else muted, true, -1, true)
+		var radius := 2.2 if i == 0 else 1.3
+		button.draw_circle(mid + half * (0.5 * i), radius * (1.5 if prompting else 1.0), ink if i == 0 else muted, true, -1, true)
 
 func show_timeline(actor: int = 0, beat: int = -1) -> void:
 	if screen != "game" or modal != null or session.cleared(): return
+	if status_text in [BEAT_PROMPT, PAD_PROMPT]: status_text = ""
 	board.cancel_animation()
 	ambient.stop_feedback()
 	_begin_modal("timeline")
@@ -868,24 +919,43 @@ func _edit_timeline(actor: int, beat: int) -> void:
 	_save_session()
 	_refresh()
 
+# The goal only changes the optional clues. All routes still count as wins.
+func _remaining_entrance() -> String:
+	var known: Array = store.entrances(session.level)
+	if known.size() != 1: return ""
+	return session.level.alternate.entrance if known[0] == session.level.entrance else session.level.entrance
+
+func _prepare_hints() -> void:
+	hint_plan = session.level
+	replay_prompt = ""
+	if session.level.has("alternate") and store.data.extra_completed.has(session.level.id):
+		var target := _remaining_entrance()
+		if target != "":
+			replay_prompt = SIDE_GOAL[target]
+			if target == session.level.alternate.entrance:
+				hint_plan = session.level.alternate
+		elif store.entrances(session.level).is_empty():
+			replay_prompt = "Two entrances. Can you find both?"
+	hint_pages = [hint_plan.intro] + hint_plan.hints
+	hint_index = -1
+
 func next_hint() -> void:
 	board.clear_inspection()
 	# Once revealed, the worked route stays one tap away throughout this attempt.
-	hint_index = mini(hint_index + 1, session.level.hints.size())
-	if modal_kind == "hint" or compact_ui() or touch_controls or hint_index == session.level.hints.size():
+	hint_index = mini(hint_index + 1, hint_pages.size())
+	if modal_kind == "hint" or compact_ui() or touch_controls or hint_index == hint_pages.size():
 		_show_hint_sheet()
 	else:
 		status_text = _hint_text()
 		_refresh()
 
 func _hint_text() -> String:
-	if hint_index > 0: return session.level.hints[hint_index - 1]
-	if touch_controls and session.level.id == "01":
+	if hint_index == 0 and touch_controls and session.level.id == "01":
 		return "Walk to A and tap Leave an Echo. Then take the path to the exit."
-	return session.level.intro
+	return hint_pages[hint_index]
 
 func _show_hint_sheet(selected_round: int = -1) -> void:
-	var example: bool = hint_index == session.level.hints.size()
+	var example: bool = hint_index == hint_pages.size()
 	var content := _panel("hint", "", 590)
 	var short_screen := size.y < 360
 	if short_screen:
@@ -904,7 +974,7 @@ func _show_hint_sheet(selected_round: int = -1) -> void:
 	if example:
 		route_hint = RouteHint.new()
 		content.add_child(route_hint)
-		route_hint.configure(session, ink, muted, accent)
+		route_hint.configure(session, hint_plan, ink, muted, accent)
 		if selected_round >= 0: route_hint.select_round(selected_round)
 	else:
 		var tip := text_label(_hint_text(), 16 if compact_ui() else 18)
@@ -920,7 +990,7 @@ func _show_hint_sheet(selected_round: int = -1) -> void:
 		navigation.add_child(action("Previous", func(): hint_index -= 1; _show_hint_sheet()))
 	navigation.add_child(spacer())
 	if not example:
-		var last: bool = hint_index + 1 == session.level.hints.size()
+		var last: bool = hint_index + 1 == hint_pages.size()
 		navigation.add_child(action("Example Route" if last else "Next Hint", next_hint))
 	content.add_child(Control.new())
 	_focus_dialog(close)
@@ -976,8 +1046,9 @@ func _panel(kind: String, title: String, width: float = 570) -> VBoxContainer:
 	modal_scroll.add_child(content)
 	content.minimum_size_changed.connect(func(): _layout.call_deferred())
 	call_deferred("_layout")
-	content.add_child(Control.new())
-	content.add_child(text_label(title, 31))
+	if kind != "guide":
+		content.add_child(Control.new())
+		content.add_child(text_label(title, 31))
 	return content
 
 func _dialog(kind: String, title: String, description: String, choices: Array) -> void:
@@ -986,13 +1057,19 @@ func _dialog(kind: String, title: String, description: String, choices: Array) -
 		var desc := text_label(description, 15 if compact_ui() else 18, muted)
 		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		content.add_child(desc)
-	var buttons := HFlowContainer.new()
-	buttons.add_theme_constant_override("h_separation", 9)
-	buttons.add_theme_constant_override("v_separation", 8)
+	var stacked := choices.size() >= 3 and size.x < 500
+	var buttons: Container = VBoxContainer.new() if stacked else HFlowContainer.new()
+	if stacked:
+		buttons.add_theme_constant_override("separation", 3)
+	else:
+		buttons.add_theme_constant_override("h_separation", 9)
+		buttons.add_theme_constant_override("v_separation", 8)
 	content.add_child(buttons)
 	for i in choices.size():
 		var choice: Array = choices[i]
-		buttons.add_child(action(choice[0], choice[1], 0, i == 0))
+		var button := action(choice[0], choice[1], 0, i == 0)
+		if stacked: button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		buttons.add_child(button)
 	content.add_child(Control.new())
 	_focus_dialog(buttons.get_child(0))
 
@@ -1228,22 +1305,44 @@ func _leave_settings() -> void:
 func _has_chapter_guide() -> bool:
 	return session != null and ChapterGuide.PAGES.has(session.level.chapter) and (session.level.get("guide", false) or level_index == 0 or levels[level_index - 1].chapter != session.level.chapter)
 
+func _guide_columns() -> bool:
+	return size.x >= 550 and size.y < 580
+
+func _small_guide() -> bool:
+	return size.x < 360 or size.y < 360 or (not _guide_columns() and size.y < 600)
+
+func _guide_action(title: String, callback: Callable, tight: bool) -> Button:
+	var button := action(title, callback)
+	if tight:
+		button.set_meta("base_px", 14 if _small_guide() else 15)
+		button.custom_minimum_size.y = 44
+		var flat := StyleBoxEmpty.new()
+		for state in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+			button.add_theme_stylebox_override(state, flat)
+	return button
+
 func show_chapter_guide(index: int = -1) -> void:
 	if screen != "game" or not _has_chapter_guide(): return
 	if index < 0: index = int(session.level.get("guide_page", 0))
 	guide_page = clampi(index, 0, ChapterGuide.PAGES[session.level.chapter].size() - 1)
 	var info: Dictionary = ChapterGuide.PAGES[session.level.chapter][guide_page]
-	var content := _panel("guide", "", 620)
-	# An unframed sheet, with the same quiet text controls as the rest of ECHO.
-	var style := box(surface, Color.TRANSPARENT, 18 if compact_ui() else 32)
+	var columns := _guide_columns()
+	var tight := compact_ui() or size.y < 720
+	var small := _small_guide()
+	var content := _panel("guide", "", 900 if columns else 620)
+	var style := box(surface, Color.TRANSPARENT, 12 if small else (18 if tight else 32))
 	style.set_border_width_all(0)
 	modal_panel.add_theme_stylebox_override("panel", style)
-	var placeholder := content.get_child(1)
-	content.remove_child(placeholder)
-	placeholder.queue_free()
+	if tight: content.add_theme_constant_override("separation", 4 if small else 8)
+	else: content.add_child(Control.new())
 	var header := HBoxContainer.new()
 	content.add_child(header)
-	header.add_child(text_label(_chapter_label(session.level.chapter), 14, muted))
+	var heading := text_label(info.title, (19 if small else 22) if tight else 32)
+	if tight:
+		header.add_child(heading)
+	else:
+		header.add_child(text_label(_chapter_label(session.level.chapter), 14, muted))
+		content.add_child(heading)
 	header.add_child(spacer())
 	var close := action("×", _close_chapter_guide)
 	close.custom_minimum_size = Vector2(44, 44)
@@ -1251,36 +1350,52 @@ func show_chapter_guide(index: int = -1) -> void:
 	close.accessibility_name = tr("Close Guide")
 	close.tooltip_text = tr("Close Guide")
 	header.add_child(close)
-	var heading := text_label(info.title, 25 if compact_ui() else 32)
-	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(heading)
-	var explanation := text_label(info.body, 16 if compact_ui() else 18, muted)
+	# On a short screen, keep the board in sight while stepping through the captions.
+	var instructions := content
+	var stage: Container = content
+	if columns:
+		stage = HBoxContainer.new()
+		content.add_child(stage)
+		instructions = VBoxContainer.new()
+		instructions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		instructions.add_theme_constant_override("separation", 4 if small else 8)
+		instructions.alignment = BoxContainer.ALIGNMENT_CENTER
+		stage.add_child(instructions)
+	var explanation := text_label(info.body, (14 if small else 16) if tight else 18, muted)
+	if tight: explanation.text = explanation.text.replace("\n", " ")
 	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(explanation)
+	instructions.add_child(explanation)
 	if ChapterGuide.PAGES[session.level.chapter].size() > 1:
 		var tabs := HBoxContainer.new()
-		content.add_child(tabs)
+		if tight: tabs.add_theme_constant_override("separation", 4)
+		instructions.add_child(tabs)
 		for i in ChapterGuide.PAGES[session.level.chapter].size():
-			var tab := action(ChapterGuide.PAGES[session.level.chapter][i].title, show_chapter_guide.bind(i))
+			var tab := _guide_action(ChapterGuide.PAGES[session.level.chapter][i].title, show_chapter_guide.bind(i), tight)
+			if tight: tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			tab.toggle_mode = true
 			tab.set_pressed_no_signal(i == guide_page)
 			tab.add_theme_color_override("font_color", muted)
 			tabs.add_child(tab)
 	guide_demo = ChapterGuide.new()
-	content.add_child(guide_demo)
+	stage.add_child(guide_demo)
 	guide_demo.configure(info, regular, Atmosphere.WORLDS[session.level.chapter], store.data.motion, touch_controls)
-	guide_demo.board.custom_minimum_size.y = (150 if size.x < 360 else 180) * ui_scale()
+	if tight:
+		guide_demo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		guide_demo.add_theme_constant_override("separation", 2 if small else 6)
+		guide_demo.caption.set_meta("base_px", 14 if small else 15)
+		guide_demo.caption.custom_minimum_size.y = 48 if small else 54
+	guide_demo.board.custom_minimum_size.y = 145 if small else 180 * ui_scale()
 	guide_demo.caption.add_theme_color_override("font_color", ink)
 	var controls := HBoxContainer.new()
-	content.add_child(controls)
-	var playback := action("", guide_demo.toggle_playback)
+	instructions.add_child(controls)
+	var playback := _guide_action("", guide_demo.toggle_playback, tight)
 	controls.add_child(playback)
 	controls.add_child(spacer())
-	controls.add_child(action("Next Step", guide_demo.next_step))
+	controls.add_child(_guide_action("Next Step", guide_demo.next_step, tight))
 	guide_demo.playback_changed.connect(func():
 		playback.text = tr("Pause Demo" if guide_demo.playing else "Play Demo"))
 	guide_demo.playback_changed.emit()
-	content.add_child(Control.new())
+	if not tight: content.add_child(Control.new())
 	_focus_dialog(close)
 	_layout()
 
@@ -1293,18 +1408,18 @@ func _close_chapter_guide() -> void:
 
 func show_help() -> void:
 	var back: Callable = show_settings
-	var timeline_tip := tr("Tap the beat counter to preview or edit routes. Tap a gate to mark its open beats." if touch_controls else "Space opens the timeline. Click a gate to mark its open beats, or press I to cycle through mechanisms.")
+	var timeline_tip := tr("Tap the beat counter to preview or edit routes. Tap a gate to mark when its plates are ready. Check the arrow on one-way gates." if touch_controls else "Space opens the timeline. Click a gate to mark when its plates are ready. Check the arrow on one-way gates. Press I to inspect each device.")
 	var silence: bool = screen == "game" and session.gates.any(func(gate): return not gate.vacant.is_empty())
 	if screen == "game" and (not session.projections.is_empty() or silence or session.lava_groups > 0 or not session.turnstiles.is_empty() or not session.switches.is_empty() or session.plates.has(Puzzle.LENS) or not session.portals.is_empty() or not session.currents.is_empty()):
-		var rules := PackedStringArray(["Choose a direction each beat. Tap Leave an Echo to record your route. Undo takes back a beat; Pause offers hints and Restart Room." if touch_controls else "Choose a direction each beat. Press Enter to leave an echo. Z undoes a beat. R restarts the room and clears all echoes."])
+		var rules := PackedStringArray(["Each move takes one beat. Tap Leave an Echo to record your route. Undo takes back a beat. Pause to see hints or restart." if touch_controls else "Each move takes one beat. Press Enter to leave an echo. Z undoes a beat. R restarts the room and clears all echoes."])
 		if not session.portals.is_empty() or not session.currents.is_empty():
 			rules.append("Matching portal rings connect distant tiles. Arrows carry you to an ordinary tile. A whole chain is one beat; if any part is blocked, the move is cancelled. Echoes remember the complete route.")
 		if not session.projections.is_empty():
-			rules.append("A projector makes its matching holographic tiles solid before your move. When its last occupant leaves, the light fades. You can step off a vanished tile; echoes finish their recorded routes.")
+			rules.append("A projector must be lit before you step onto its bridge. If the light goes out under you, you can still step off. Echoes always follow their recorded routes.")
 		if session.lava_groups > 0:
-			rules.append("Lava advances one group per move. Match the dots on tiles to the cycle above the board. The triangle marks the group sinking next; choose a tile that is safe when you land. Invalid moves cost no beat.")
+			rules.append("Lava advances one group per move. Count the dots on each tile to find its group. The triangle marks the group that sinks next. A blocked move costs no beat.")
 		if silence:
-			rules.append("A gate marked −A needs A empty before you move. −L needs an empty lens; even one echo keeps it shut. A fading echo can open the way.")
+			rules.append("Before you move, −A needs A to be empty. An echo can step off or fade away. For −L, even one echo on the lens keeps the gate shut.")
 		if session.plates.has(Puzzle.LENS):
 			rules.append("L is a lens. Two selves on its tile open the L gate for the next move. Two echoes count, even when you are elsewhere.")
 		if session.turnstiles.size() > session.controlled_turnstiles.size():
@@ -1320,9 +1435,9 @@ func show_help() -> void:
 		_dialog("help", "How to Play", "\n\n".join(rules), [["Got It", back]])
 		return
 	if touch_controls:
-		_dialog("help", "How to Play", tr("Tap a direction on the pad, or an adjacent tile, to move one step. Each move advances one beat.\n\nTap Leave an Echo to record your route and return to the start. Your echo retraces your steps, then fades after its last move.\n\nA plate opens its matching gate. Guide the solid dot into the outlined square to finish.\n\nUndo takes back a step. Open Pause for hints or Restart Room.") + " " + timeline_tip, [["Got It", back]])
+		_dialog("help", "How to Play", tr("Tap the pad or a neighbouring tile. Each move takes one beat. A blocked move costs nothing.\n\nTap Leave an Echo to save your route and return to the start. Your echo stays for its last step and fades on the next beat.\n\nStand on a plate to open its gate. Guide the solid dot into the outlined square.\n\nUndo takes back a move. Pause to see hints or restart the room.") + " " + timeline_tip, [["Got It", back]])
 		return
-	_dialog("help", "How to Play", tr("Move one tile with the arrow keys, WASD, or a click on an adjacent tile. Each move advances one beat.\n\nPress Enter to leave an echo and return to the start. It retraces your steps, then fades on the beat after its last move.\n\nA plate opens its matching gate. Cross while the gate is open. Guide the solid dot into the outlined square to finish.\n\nZ undoes a step. R restarts the room and clears all echoes.") + " " + timeline_tip, [["Got It", back]])
+	_dialog("help", "How to Play", tr("Use the arrow keys or WASD, or click a neighbouring tile. Each move takes one beat. A blocked move costs nothing.\n\nPress Enter to leave an echo and return to the start. Your echo follows your route. It stays for its last step and fades on the next beat.\n\nStand on a plate to open its gate. Guide the solid dot into the outlined square.\n\nZ undoes a move. R restarts the room and clears all echoes.") + " " + timeline_tip, [["Got It", back]])
 
 func show_pause() -> void:
 	if screen != "game":
@@ -1365,6 +1480,10 @@ func show_pause() -> void:
 	var pause_caption := text_label(tr("Room %s   /   %s") % [room_number(level_index), tr(session.level.title)], 16, muted)
 	pause_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(pause_caption)
+	if not replay_prompt.is_empty():
+		var goal := text_label(replay_prompt, 15, muted)
+		goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(goal)
 	content.add_child(text_label("Paused", 34))
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 2)
@@ -1404,7 +1523,16 @@ func show_complete() -> void:
 			advance = show_chapters
 	elif at_boundary:
 		next_label = "Next Chapter"
-	_dialog("complete", title, tr("Beats  %d    ·    Echoes  %d") % [session.tick(), session.echoes.size()], [[next_label, advance], ["Undo", func(): _close_modal(); undo_move()]])
+	var summary := tr("Beats  %d    ·    Echoes  %d") % [session.tick(), session.echoes.size()]
+	var choices := [[next_label, advance]]
+	var target := _remaining_entrance()
+	if not target.is_empty():
+		summary += "\n" + tr("Can you reach the exit from the other side?")
+		choices.append([RETRY_SIDE[target], restart_room])
+	elif store.entrances(session.level).size() == 2:
+		summary += "\n" + tr("Both entrances found")
+	choices.append(["Undo", func(): _close_modal(); undo_move()])
+	_dialog("complete", title, summary, choices)
 
 
 func _input(event: InputEvent) -> void:
@@ -1431,7 +1559,7 @@ func _input(event: InputEvent) -> void:
 			elif modal_kind == "hint": _resume_game()
 			elif modal_kind == "guide": _close_chapter_guide()
 			else: _close_modal()
-		elif code == KEY_Z and modal_kind == "complete":
+		elif code in [KEY_Z, KEY_BACKSPACE] and modal_kind == "complete":
 			_close_modal()
 			undo_move()
 		elif code == KEY_R and modal_kind in ["pause", "complete"]:

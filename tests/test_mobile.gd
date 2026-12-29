@@ -6,6 +6,22 @@ func point(control: Control) -> Dictionary:
 	var center := control.get_global_rect().get_center()
 	return {"x": center.x, "y": center.y}
 
+func test_finish_again() -> void:
+	# With motion off, a direction press can bring up the result before
+	# the finger lifts. Undo must leave that same direction ready to use.
+	ui.open_level(0, false, false)
+	await settle()
+	await walk("UU")
+	await key(KEY_ENTER)
+	await walk("RRR")
+	var arrow: Button = ui.direction_pad.buttons[Vector2i.RIGHT]
+	for attempt in 2:
+		await click(arrow.get_global_rect().get_center())
+		verify(ui.modal_kind == "complete" and ui.session.cleared(), "The first tap after undo can finish again")
+		if not ui.session.cleared(): break
+		await click_named("Undo")
+		verify(ui.session.tick() == 3 and not arrow.is_pressed(), "The result releases the pad even when it opens during a press")
+
 func _run() -> void:
 	root.min_size = Vector2i(1, 1)
 	ui = preload("res://scenes/main.tscn").instantiate()
@@ -85,6 +101,7 @@ func _run() -> void:
 		ui.open_level(ui.room_index("17"),false,false)
 		await settle()
 		await capture("mobile-"+key_)
+	await test_finish_again()
 	ui.touch_controls = false
 	root.size = Vector2i(1280,820)
 	for i in 8: await process_frame

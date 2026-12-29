@@ -4,7 +4,7 @@ var path := "user://progress.json"
 const DEFAULT_MUSIC_VOLUME := 36
 const LEGACY_ROOMS := {"X01": "18", "X02": "19", "X03": "20"}
 const OPTION_MAX := {"volume": 100, "music_volume": 100, "move_speed": 2, "room_titles": 3, "path_weight": 2}
-var data := {"version": 1, "language": "en", "completed": {}, "session": {}, "campaign_sessions": {}, "campaign_order": [], "extra_completed": {}, "extra_sessions": {}, "sound": true, "motion": true, "paths": false, "fullscreen": false,
+var data := {"version": 1, "language": "en", "completed": {}, "session": {}, "campaign_sessions": {}, "campaign_order": [], "extra_completed": {}, "extra_sessions": {}, "entrances": {}, "sound": true, "motion": true, "paths": false, "fullscreen": false,
 	"volume": 100, "music_volume": DEFAULT_MUSIC_VOLUME, "step_sounds": true, "move_speed": 1, "room_titles": 2, "path_weight": 1}
 var last_error := ""
 var _web_progress: JavaScriptObject
@@ -28,7 +28,7 @@ func _apply_save(parsed: Variant) -> void:
 		return
 	if parsed.get("language") in ["en", "zh_CN"]:
 		data.language = parsed.language
-	for key in ["completed", "session", "campaign_sessions", "extra_completed", "extra_sessions"]:
+	for key in ["completed", "session", "campaign_sessions", "extra_completed", "extra_sessions", "entrances"]:
 		if parsed.get(key) is Dictionary:
 			data[key] = parsed[key]
 	data.campaign_order.clear()
@@ -74,6 +74,22 @@ func _has_moves(draft: Dictionary) -> bool:
 
 func has_campaign_draft(id: String) -> bool:
 	return _has_moves(campaign_draft(id))
+
+func has_extra_draft(id: String) -> bool:
+	var draft = data.extra_sessions.get(id)
+	return draft is Dictionary and draft.get("level_id") == id and _has_moves(draft)
+
+# A pre-0.28 win has no recorded entrance. Never infer one from its beat count.
+func entrances(level: Dictionary) -> Array:
+	var saved = data.entrances.get(level.id)
+	if not level.has("alternate") or not saved is Array: return []
+	return [level.entrance, level.alternate.entrance].filter(func(side): return side in saved)
+
+func remember_entrance(level: Dictionary, side: String) -> void:
+	if not level.has("alternate") or side not in [level.entrance, level.alternate.entrance]: return
+	var known := entrances(level)
+	if side not in known: known.append(side)
+	data.entrances[level.id] = known
 
 func set_campaign_draft(id: String, draft: Dictionary) -> void:
 	data.campaign_order.erase(id)

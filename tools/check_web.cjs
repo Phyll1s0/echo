@@ -34,7 +34,21 @@ function observe(page){
  page.on('dialog',async dialog=>{errors.push(dialog.message());await dialog.dismiss()});
 }
 async function ready(page){await page.waitForFunction(()=>!document.querySelector('#status'),null,{timeout:120000});await page.waitForTimeout(700);await page.evaluate(`window.readProgress=${readProgress}`)}
-async function saved(page,test){await page.waitForFunction(test,null,{timeout:10000});}
+async function saved(page,test){await page.waitForFunction(test,null,{timeout:10000,polling:125});}
+async function checkShell(){
+ // Before Godot boots the shell can only consult browser and saved preferences.
+ for(const [locale,language,code] of [['zh-CN',null,'zh-CN'],['en-US','zh_CN','zh-CN'],['zh-CN','en','en']]){
+  const failure=await browser.newPage({locale});
+  if(language)await failure.addInitScript(value=>localStorage.setItem('echo.progress.v1.language',JSON.stringify(value)),language);
+  await failure.route('**/index.js*',route=>route.abort());
+  await failure.goto(url);
+  assert.equal(await failure.locator('html').getAttribute('lang'),code);
+  assert.equal(await failure.locator('#retry').isVisible(),true);
+  assert.equal(await failure.locator('#retry').textContent(),code==='en'?'Retry':'重试');
+  assert.match(await failure.locator('#status-notice').textContent(),code==='en'?/connection/:/网络/);
+  await failure.close();
+ }
+}
 const page=await browser.newPage({viewport:{width:390,height:664},deviceScaleFactor:3,isMobile:true,hasTouch:true});observe(page);
 let size='390x664';
 async function tap(name){const p=geometry[size][name];assert.ok(p,name);const r=await page.locator('#canvas').boundingBox();await page.touchscreen.tap(r.x+p.x,r.y+p.y);await page.waitForTimeout(180)}
@@ -160,11 +174,39 @@ try{
   await page.screenshot({path:`builds/web-${kind}-inferno-${room.id}.png`,scale:'css'});
   for(const tape of room.recordings){for(const direction of tape)await tap(arrows[direction]);await tap('echo')}
   for(const direction of room.final)await tap(arrows[direction]);
-  await page.waitForFunction(async id=>(await readProgress())?.completed?.[id]!=null,room.id,{timeout:10000});
+  await page.waitForFunction(async id=>(await readProgress())?.completed?.[id]!=null,room.id,{timeout:10000,polling:125});
   const progress=await page.evaluate(()=>readProgress());
   assert.equal(progress.completed[room.id]?.echoes,room.max_echoes);
  }
 
+ // With motion disabled the result opens on touch-down, before touch-up.
+ // Repeating the last move after Undo must not take two taps.
+ await page.evaluate(()=>localStorage.setItem('echo.progress.v1.motion','false'));
+ const firstRoom=new URL(url);firstRoom.searchParams.set('room','01');
+ await page.goto(firstRoom.href);await ready(page);
+ for(const direction of ['up','up','echo','right','right','right','right'])await tap(direction);
+ const wonAgain=()=>saved(page,()=>{
+  const record=JSON.parse(localStorage.getItem('echo.progress.v1.01'));
+  return record?.done?.beats===4 && record.draft===null;
+ });
+ await wonAgain();
+ await page.keyboard.press('Backspace');
+ await saved(page,()=>JSON.parse(localStorage.getItem('echo.progress.v1.01'))?.draft?.draft_inputs==='RRR');
+ await tap('right');await wonAgain();
+ // Renderer recovery keeps both the shared room and the actual save.
+ const lastRoom=new URL(page.url()).searchParams.get('room');
+ const previousWins=(await page.evaluate(readProgress)).completed;
+ const loseGraphics=()=>document.getElementById('canvas').dispatchEvent(new Event('webglcontextlost',{cancelable:true}));
+ await page.evaluate(loseGraphics);
+ assert.equal(await page.locator('#retry').textContent(),'降低画质并重新加载');
+ await page.locator('#retry').click();
+ await page.waitForURL(address=>address.searchParams.get('render')==='compat');
+ await ready(page);
+ assert.equal(new URL(page.url()).searchParams.get('room'),lastRoom);
+ assert.deepEqual((await page.evaluate(readProgress)).completed,previousWins);
+ assert.equal(await page.evaluate(()=>canvas.width),390);
+ await page.evaluate(loseGraphics);
+ assert.equal(await page.locator('#retry').textContent(),'重新加载');
  await page.close();
  // Separate browser profile, real desktop input, no pad, and same puzzle rules.
  const desktop=await browser.newPage({viewport:{width:1280,height:820},deviceScaleFactor:1});observe(desktop);
@@ -177,11 +219,12 @@ try{
   await desktop.keyboard.press(key);await desktop.waitForTimeout(150);
  }
  await saved(desktop,async()=> (await readProgress())?.completed?.['01']?.beats===4);
+ const old=new URL(url);old.searchParams.set('number','22');
+ await desktop.goto(old.href);await ready(desktop);
+ assert.equal(new URL(desktop.url()).searchParams.get('room'),'19','Old numbered link still opens Understudy');
+ assert.equal(new URL(desktop.url()).searchParams.has('number'),false);
  await desktop.close();
- const failure=await browser.newPage();
- await failure.route('**/index.js',route=>route.abort());await failure.goto(url);
- assert.equal(await failure.locator('#retry').isVisible(),true);
- await failure.close();
+ await checkShell();
  assert.deepEqual(errors,[]);
  console.log(`${kind}: phone/desktop input, Extra, Wonderland and Inferno completion, campaign resume, undo, rotation, safe areas, Chinese, persistent progress, loader recovery passed.`);
 }finally{await browser.close()}

@@ -407,13 +407,22 @@ def check_late_extra(room, alternate):
         return tapes
 
     entrances = set()
-    for plan in (level, alternate):
+    if level["id"] == "X07":
+        assert "alternate" not in level  # Both known routes use the same last edge.
+        second = alternate
+    else:
+        second = level["alternate"]
+        assert all(second[k] == alternate[k] for k in ("recordings", "final"))
+    for plan in (level, second):
         tapes = record(plan["recordings"])
         assert len(tapes) == level["max_echoes"]
         path = room.replay(plan["final"], tapes)
         assert path[-1] == room.goal
         assert room.finish_options(tapes) == {path[-2]: len(plan["final"])}
         entrances.add(path[-2])
+        if "alternate" in level:
+            dx, dy = DIR[{"above": "U", "below": "D", "left": "L", "right": "R"}[plan["entrance"]]]
+            assert path[-2] == (room.goal[0] + dx, room.goal[1] + dy)
         if level["id"] == "X06":
             # Leaving the second recording at C can't power the last gate.
             assert tapes[1][13] == c
@@ -572,6 +581,7 @@ def check_extra(level, alternate=None):
 if __name__ == "__main__":
     levels = json.loads((ROOT / "data/levels.json").read_text())
     by_id = {r["id"]: r for r in levels}
+    assert [r["id"] for r in levels if r["chapter"] == "Prism"] == ["31", "19", "33", "20"]
     assert len(by_id) == len(levels) and set(by_id) == {f'{n:02d}' for n in range(1, len(levels)+1)}
     from itertools import groupby
     chapters = [(name, list(rooms)) for name, rooms in groupby(levels, key=lambda r: r["chapter"])]

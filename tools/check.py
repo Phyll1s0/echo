@@ -26,6 +26,7 @@ def run(command, marker=None):
 
 
 run([sys.executable, "tools/verify_levels.py"], "X08 Astrolabe")
+run([sys.executable, "tools/verify_copy.py"], "ECHO copy:")
 run([godot, "--headless", "--editor", "--import", "--path", "."])
 run([godot, "--headless", "--path", ".", "--script", "tests/test_rules.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_transport.gd"], "0 failures.")
@@ -33,6 +34,7 @@ run([godot, "--headless", "--path", ".", "--script", "tests/test_projections.gd"
 run([godot, "--headless", "--path", ".", "--script", "tests/test_redesign.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_hints.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_progress.gd"], "0 failures.")
+run([godot, "--headless", "--path", ".", "--script", "tests/test_entrances.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_timeline_rules.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_atmosphere.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_timeline.gd"], "0 failures.")

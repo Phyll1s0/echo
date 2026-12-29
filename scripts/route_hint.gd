@@ -17,12 +17,12 @@ var _ink: Color
 var _muted: Color
 var _accent: Color
 
-func configure(session: Puzzle, ink: Color, muted: Color, accent: Color) -> void:
+func configure(session: Puzzle, example: Dictionary, ink: Color, muted: Color, accent: Color) -> void:
 	_ink = ink
 	_muted = muted
 	_accent = accent
-	_routes.assign(session.level.recordings)
-	_routes.append(session.level.final)
+	_routes.assign(example.recordings)
+	_routes.append(example.final)
 	var plan := session.snapshot()
 	_recorded.assign(plan.echo_inputs)
 	_draft = plan.draft_inputs

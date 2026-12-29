@@ -27,8 +27,7 @@
     "intro": "Walk to A and press Enter to leave an echo. Then take the path to the exit.",
     "hints": [
       "Your echo retraces one step each time you move.",
-      "Step onto A and leave an echo. Take the other path in the next round.",
-      "Record ↑ ↑, then leave the echo. Reach the exit with → → → →."
+      "Step onto A and leave an echo. Take the other path in the next round."
     ],
     "recordings": [
       "UU"
@@ -61,11 +60,10 @@
         ]
       }
     ],
-    "intro": "Your echo fades after its last move. Time its arrival at A to match yours at the gate.",
+    "intro": "An echo stays for its last step and fades on the next beat. Will yours still be on A when you reach the gate?",
     "hints": [
-      "The short path reaches A in two moves. The gate is four moves from the start.",
-      "Take the upper loop to reach A two beats later. A wider loop can match a detour below.",
-      "Record ↑ → ↑ ←. Leave the echo, then take five steps right."
+      "The shortest path to A takes two moves. It takes four to reach the gate.",
+      "Take the upper loop to reach A two beats later. A wider loop can match a detour below."
     ],
     "recordings": [
       "URUL"
@@ -117,8 +115,7 @@
     "intro": "Two leaves repeat one signal. Let the echo circle its leaf while you cross the other.",
     "hints": [
       "Both doors need A. A recording that ends on its first visit leaves the far door closed.",
-      "The small square beside A returns to the plate four beats later. Match that return to the far leaf tip.",
-      "Record UUUUURDLU. Walk UUUURRRRRR."
+      "The small square beside A returns to the plate four beats later. Match that return to the far leaf tip."
     ],
     "recordings": [
       "UUUUURDLU"
@@ -171,8 +168,7 @@
     "intro": "Two side buds feed one flower. Open the stem with A, then time the upper loop for B.",
     "hints": [
       "A opens the central stem. B opens the flower tip; the outer branches cannot bypass either door.",
-      "After the echo leaves A, it still has to cross the lower branch and reach B. Use a circuit inside the flower to meet it.",
-      "Record UULLLUDRRRRRRUU. Walk UULLRRUUULDRRULU."
+      "After the echo leaves A, it still has to cross the lower branch and reach B. Use a circuit inside the flower to meet it."
     ],
     "recordings": [
       "UULLLUDRRRRRRUU"
@@ -247,8 +243,7 @@
     "intro": "Two mirrored courtyards. Give your echoes the two outer posts.",
     "hints": [
       "A and B open every approach to the exit. Choose a route through either courtyard.",
-      "A short detour lets both recordings arrive before you cross.",
-      "Record LLLL, then RRRR. Finally walk UDUUU."
+      "A short detour lets both recordings arrive before you cross."
     ]
   },
   {
@@ -297,8 +292,7 @@
     "intro": "Two curling waves share a narrow crest. One voice admits you; both voices lift the last door.",
     "hints": [
       "The lower door needs A. The upper door needs A and B, so A must be visited again.",
-      "Let the left echo loop through its curl and return to A while the right echo reaches B. The small lower bay gives you a route to the first door.",
-      "Record ULLUULLRULD, then ULDRURRUURR. Walk ULDLURRUUUUU."
+      "Let the left echo loop through its curl and return to A while the right echo reaches B. The small lower bay gives you a route to the first door."
     ],
     "recordings": [
       "ULLUULLRULD",
@@ -346,8 +340,7 @@
     "intro": "Two clouds meet across a narrow gap. Send an echo over the high crest and walk the low shelf yourself.",
     "hints": [
       "The plate sits at the tip of the upper cloud. Look for its gate along the low crossing.",
-      "Use the small loop beside the start to line up the two arrivals.",
-      "Record URURURRRRDR. Walk URDDRRRRURRRURUR."
+      "Use the small loop beside the start to line up the two arrivals."
     ]
   },
   {
@@ -398,8 +391,7 @@
     "intro": "Two eddies share one channel. Let the first echo open the far crest before they light the exit together.",
     "hints": [
       "B sits beyond the A door. The last crossing needs B and C together.",
-      "Pass A on your way to C. Record the other tide with that echo present; either lower loop can adjust your approach to the central channel.",
-      "Record UUUULLULU, then UUUURRURU. Walk UUUULRUUUU."
+      "Pass A on your way to C. Record the other tide with that echo present; either lower loop can adjust your approach to the central channel."
     ],
     "recordings": [
       "UUUULLULU",
@@ -466,8 +458,7 @@
     "intro": "Cross the arrow once to turn it around.",
     "hints": [
       "The lower path needs A first and B second. The upper path reaches B first.",
-      "Record a trip past B to A, then come back through the reversed arrow.",
-      "Echo  ↑ ↑ → → → ← ←     Exit  eight steps right."
+      "Record a trip past B to A, then come back through the reversed arrow."
     ],
     "chapter_entry": true
   },
@@ -497,8 +488,7 @@
     "intro": "The sandglass has two banks. Turn the switch as your other self passes the narrow waist, then restore the lower fan.",
     "hints": [
       "The narrow waist needs b. Every route into the lower bowl crosses a, so one switch visit is not enough.",
-      "Circle the small square beside the diamond. Its second pulse should arrive after the waist crossing and before the lower fan.",
-      "Record RDRRRULD. Walk RDRDRDDLDDDR."
+      "Circle the small square beside the diamond. Its second pulse should arrive after the waist crossing and before the lower fan."
     ],
     "art": "sandglass"
   },
@@ -549,8 +539,7 @@
     "intro": "Two routes share one turnstile. A recorded echo always follows its original path.",
     "hints": [
       "The lower lane takes two beats longer to reach the arrow. Give that lane to the echo.",
-      "Cross, step back, then cross again. When both of you land on the diamond together, it switches only once.",
-      "Echo  ↓ → → ↑ ↑ ↓ ↑ ↑ ← ←     Exit  → → ↑ ↓ ↑ ↑ ← ← ← ↑ ↑."
+      "Cross, step back, then cross again. When both of you land on the diamond together, it switches only once."
     ]
   },
   {
@@ -616,8 +605,7 @@
     "intro": "One echo opens the bridge. The next swaps it back. Both must finish at the exit plates.",
     "hints": [
       "The left diamond opens both folded bridges. A lets the second echo reach the right diamond.",
-      "Send echo one through the arrow, back to A, then to C. Send echo two over the right bridge and through the A gate to B.",
-      "Echo 1  ←←←↑↑↑↓→←↓↓←     Echo 2  →→→→↑↑↑↑↑←←↓     Exit  ←←←↑↑→→→↑↑↑←↑."
+      "Send echo one through the arrow, back to A, then to C. Send echo two over the right bridge and through the A gate to B."
     ]
   },
   {
@@ -654,8 +642,7 @@
     "intro": "Find L, the lens. Two selves on its tile open the marked gate.",
     "hints": [
       "Meet at L on the same beat. The inner paths match, and so do the two outer arcs.",
-      "End one recording on L. Come up the other arm and meet it there.",
-      "Echo  ← ↑ ↑ →     Exit  → ↑ ↑ ← ↑ ↑"
+      "End one recording on L. Come up the other arm and meet it there."
     ],
     "chapter_entry": true
   },
@@ -698,8 +685,7 @@
     "intro": "Two sides of a lantern meet at L. Turn the arrow on the way in, then send the echo back to switch the wick.",
     "hints": [
       "The left switch raises b. Crossing its arrow toward L opens the way back; the return visit raises a.",
-      "Record the left frame, ending one step beyond the lens on the switch. Approach from the right yourself: meet at L, then climb while the echo goes back.",
-      "Record LLULUUUURURRL. Walk RRURUUUULULLUUU."
+      "Record the left frame, ending one step beyond the lens on the switch. Approach from the right yourself: meet at L, then climb while the echo goes back."
     ],
     "art": "lantern",
     "turnstiles": [
@@ -768,8 +754,7 @@
     "intro": "Two arcs approach an eclipse. Meet the separate posts first, then bring both reflections to the upper lens.",
     "hints": [
       "A and B open the inner chamber together. Its exit needs two echoes on L; a single reflection is not enough.",
-      "Send the echoes around opposite sides of the ring. While they move inward toward L, take the small loop inside the eclipse.",
-      "Record LLULUUUURURRU, then RRURUUUULULLU. Walk LDRRULUUULDRUU."
+      "Send the echoes around opposite sides of the ring. While they move inward toward L, take the small loop inside the eclipse."
     ],
     "art": "eclipse_ring"
   },
@@ -823,8 +808,7 @@
     "intro": "A recorded crossing survives even when the bridge beneath it folds.",
     "hints": [
       "Record on the original bank. Both echoes must reach L, then return to their separate plates.",
-      "In the last round, flip the bank on your way to the lens gate. Your echoes can cross the folded bridges on the way back.",
-      "Echo 1  ↑ ↑ ← ← ← ↓ ↓ ↑ ↑ → →     Echo 2  ↓ ↓ ← ← ← ↑ ↑ ↓ ↓ → →     Exit  → → ↓ ↓ ↓ → → ↑ ↑ ↑ → →"
+      "In the last round, flip the bank on your way to the lens gate. Your echoes can cross the folded bridges on the way back."
     ]
   },
   {
@@ -867,11 +851,10 @@
         ]
       }
     ],
-    "intro": "A opens one gate. An empty A opens the next. Let your echo finish its part.",
+    "intro": "A opens the first gate. What happens to the second when your echo fades?",
     "hints": [
-      "A minus sign marks an empty-plate gate. It checks the board before your move.",
-      "End the recording on A. The echo opens the first gate, then fades before you reach the second.",
-      "Echo  ↑ ↑     Exit  five steps right."
+      "A minus sign means the plate must be empty before you cross.",
+      "End the recording on A. The echo opens the first gate, then fades before you reach the second."
     ],
     "recordings": [
       "UU"
@@ -987,8 +970,7 @@
     "intro": "The star opens in three beats. Read the three doors from the outside in.",
     "hints": [
       "The first door needs A, the next needs B, and the last needs A empty.",
-      "Touch the top of the star, then step down to B and end the recording. Circle either side until the first door opens.",
-      "Record UULULLUUUURRURUUD. Walk UURURRUUURDLURDLLLL."
+      "End the recording one step below the tip, on B. A clears as soon as your echo steps down. Either arm of the star leads to the gates."
     ]
   },
   {
@@ -1058,8 +1040,7 @@
     "intro": "A moth opens its wings in three movements: both lights, only B, then only A.",
     "hints": [
       "The body asks for A + B, then B without A, then A without B. Ending A early will not open the last door.",
-      "Use a four-step circle in the left wing and a two-step return in the right. B should finish before A comes back.",
-      "Record UULLLUUUURDLU, then UURRRUUUUDU. Walk UULDLURRUUUUUU."
+      "Use a four-step circle in the left wing and a two-step return in the right. B should finish before A comes back."
     ],
     "recordings": [
       "UULLLUUUURDLU",
@@ -1131,8 +1112,7 @@
     "intro": "Separate, meet, disappear. Three gates need three different moments.",
     "hints": [
       "The first gate needs A and B. The second needs two selves on L. The final gate needs L completely empty.",
-      "Let both recordings end together on L. Cross the L gate on their last beat; after they fade, the last gate opens.",
-      "Echo 1  ← ← ↑ ↑ → →     Echo 2  → → ↑ ↑ ← ←     Exit  ↓ ↓ → → → ↓ ↓ ↓ ↓"
+      "End both recordings on L. Once the echoes meet, cross on your next move. The last gate opens when L is empty."
     ],
     "recordings": [
       "LLUURR",
@@ -1231,8 +1211,7 @@
     "intro": "One rider works the axle. The other takes a cabin to the crown.",
     "hints": [
       "The switch at the hub turns both upper doors inward. Each side of the crown needs the opposite cabin occupied.",
-      "Send your echo through the hub and out to A. Take the right rim yourself. The mirror route works too.",
-      "Record UDUDUUUULLLUL. Ride RURRUUUUUULLUL."
+      "Send your echo through the hub and out to A. Take the right rim yourself. The mirror route works too."
     ]
   },
   {
@@ -1290,8 +1269,7 @@
     "intro": "One ribbon circles the candy. The other curls into its centre.",
     "hints": [
       "The top of the rim opens the inner curl. The right edge opens the centre.",
-      "Trace the rim from either side. After A, your echo needs five more moves to reach B. Take the small bend inside the curl.",
-      "Record UUULLUULLUUUURRURRRRDRR. Walk UUULLULURDLURUURURRDRDLL."
+      "Trace the rim from either side. After A, your echo needs five more moves to reach B. Take the small bend inside the curl."
     ]
   },
   {
@@ -1381,8 +1359,7 @@
     "intro": "The arrow switches control both doors. Passing through a door does not change its direction.",
     "hints": [
       "The two doors face opposite ways. Someone outside the carousel must change them after you enter.",
-      "Meet both echoes on L to enter. Then send one back to the arrow switch before they reach A and B. You can loop inside while they travel.",
-      "Record UUUDDRRUUDDDD, then UUUDDRRUULLRR. Finally walk UUDDRRRRURRDRR."
+      "Have both echoes meet on L so you can enter. Loop inside while one returns to the switch. Finish with one echo on A and the other on B."
     ],
     "chapter_entry": true,
     "guide": true
@@ -1446,8 +1423,7 @@
     "intro": "The bridges read like a score. Decide what the switch must do before you leave the lens.",
     "hints": [
       "Read the three decks from L to the exit. The first and third rise together; the middle one needs the opposite bank.",
-      "Send the recording to the switch before the meeting. After you meet, it must tap the switch twice more and finish on A.",
-      "1: ↑2 ←2 →2 ←2 → ← ↑2   /   Exit: ↑2 ←2 →4 ↑2 →2 ↓"
+      "Send the recording to the switch before the meeting. After you meet, it must tap the switch twice more and finish on A."
     ],
     "legacy_id": "X01",
     "chapter_entry": true
@@ -1499,8 +1475,7 @@
     "intro": "Watch the triangle. It marks the group that will sink when you take your next step.",
     "hints": [
       "A tile can rise as you step onto it. Plan for the next group, rather than avoiding every tile that is submerged now.",
-      "The lower crossing and the upper loop reach the exit on different beats. Let your echo visit A at the beat before you cross a gate.",
-      "Record UURRDULLR. Walk UURRDURRDD."
+      "The lower crossing and the upper loop reach the exit on different beats. Let your echo visit A at the beat before you cross a gate."
     ]
   },
   {
@@ -1565,8 +1540,7 @@
     "intro": "The lens meeting and the return to A must both fit the lava cycle.",
     "hints": [
       "After meeting on L, the echo still needs a safe route back to A.",
-      "The loop beyond L buys time for your echo. Choose the upper or lower exit gate to match its arrival at A.",
-      "Record UDRRUDRLUUDULR. Finally walk UDRRUDRRDDUURR."
+      "The loop beyond L buys time for your echo. Choose the upper or lower exit gate to match its arrival at A."
     ]
   },
   {
@@ -1737,9 +1711,8 @@
     "chapter_entry": true,
     "intro": "One switch controls the entrance and all four exit doors. The lava cycle controls which approach is safe.",
     "hints": [
-      "The exit doors close when the entrance opens. Arrange another switch visit after you enter.",
-      "Let the two echoes meet on L, then send them to A and B. One of them must operate the arrow switch along the way.",
-      "Record UUDDDDDUUUUU, then UUDRRDRLUDDD. Finally walk UUDRRDRRUDUDR."
+      "Opening the entrance shuts all four exits. Who can flip the switch again as you go in?",
+      "Send the first echo to the switch twice. Meet the second echo on L. Once you’re inside, have the echoes head to A and B."
     ]
   },
   {
@@ -1797,8 +1770,7 @@
     "intro": "First occupy A and B together. Later, keep B occupied while A is empty.",
     "hints": [
       "The A echo can end its route after the entrance opens. The B echo needs a later return.",
-      "The inner ring offers two routes. Count the lava phases as well as the beats until A fades and B returns.",
-      "Record UUDUUDDUDDRRUUDDU, then UUDURRUUUULLRLDUD. Finally walk UUDUUDDURRUURRRRRR."
+      "The inner ring offers two routes. Count the lava phases as well as the beats until A fades and B returns."
     ],
     "chapter_entry": true
   },
@@ -1849,8 +1821,7 @@
     "final": "RRRR",
     "hints": [
       "The matching broken rings are connected. Enter either end to leave the other on the same beat.",
-      "Use the portal to record a visit to A. Your next self can take the lower path.",
-      "Record DLU. Finally walk RRRR."
+      "Use the portal to record a visit to A. Your next self can take the lower path."
     ],
     "intro": "Two islands, one beat apart. The matching rings connect them.",
     "guide": true,
@@ -1903,8 +1874,7 @@
     "final": "RRRRULLL",
     "hints": [
       "The first current brings you near the A gate. After the turn, a second current carries you toward the B gate.",
-      "Send your echo up the left bank to A, then across to B. On the short route the two gates are four beats apart.",
-      "Record UULUURR. Walk RRRRULLL."
+      "Send your echo up the left bank to A, then across to B. On the short route the two gates are four beats apart."
     ],
     "intro": "Ride both currents. Each row of arrows takes one beat, however far it carries you.",
     "guide": true,
@@ -1975,8 +1945,7 @@
     "hints": [
       "Visit the diamond above L during the first recording. Come back to L with the second traveller, then split toward A and B.",
       "Raise b for the second recording. On your final trip you can switch back to a yourself. The echo remembers crossing b.",
-      "Try meeting on L at beat six. On the final trip, turn the switch on beat seven and step back into the portal.",
-      "Record RRUDLRDLLUU, then DLURRRRRRRU. Walk DRRULURDRRRR."
+      "Try meeting on L at beat six. On the final trip, turn the switch on beat seven and step back into the portal."
     ],
     "intro": "Record two trips through the same portal. The first echo can help the second leave the lens."
   },
@@ -2072,8 +2041,7 @@
     "hints": [
       "A portal exit can feed into a current and then another portal. The whole chain is still one beat.",
       "Record A first. Its first visit admits the B recording; its later visit admits you.",
-      "The inner gate needs A and B. The exit needs B without A: end one recording, and bring the other back.",
-      "Record RUUURULLLRLRL, then LLLLURUDUUUDUDU. Finally walk LLLLULDDDLRLURRR."
+      "The inner gate needs A and B. The exit needs B without A: end one recording, and bring the other back."
     ],
     "intro": "Link two portal pairs in one move. Enter together, then let one echo go.",
     "guide": true,
@@ -2151,13 +2119,83 @@
     "intro": "A clockwise frame, two folded rings, and an exit at the centre.",
     "hints": [
       "A opens the east approach. B opens the west. Either plan can finish this room.",
-      "Try both the flowing outer frame and the quiet inner ring. Their travel times are different.",
-      "Record LUURDD. Finally walk LURRRR."
+      "Try both the flowing outer frame and the quiet inner ring. Their travel times are different."
     ],
     "recordings": [
       "LUURDD"
     ],
     "final": "LURRRR"
+  },
+  {
+    "id": "19",
+    "title": "Understudy",
+    "chapter": "Prism",
+    "max_echoes": 2,
+    "rows": [
+      "#######X",
+      "###b.B#a",
+      "###a###.",
+      "#A*@###a",
+      "###.###.",
+      "###S...b"
+    ],
+    "gates": [
+      {
+        "a": [
+          3,
+          3
+        ],
+        "b": [
+          3,
+          2
+        ],
+        "requires": [
+          "@"
+        ]
+      },
+      {
+        "a": [
+          7,
+          3
+        ],
+        "b": [
+          7,
+          2
+        ],
+        "requires": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "a": [
+          7,
+          1
+        ],
+        "b": [
+          7,
+          0
+        ],
+        "requires": [
+          "B"
+        ],
+        "vacant": [
+          "A"
+        ]
+      }
+    ],
+    "recordings": [
+      "UULLRL",
+      "UUUURRLR"
+    ],
+    "final": "RRRRUUUUU",
+    "intro": "You need a recording that reaches B. Who can open the lens gate for you on that trip?",
+    "hints": [
+      "Meet your first echo on L as you record the second route. When you step onto the first bridge, let the echo raise the next one.",
+      "Have your first echo hit the switch twice and finish on A. Give the second time to return to B after the first fades."
+    ],
+    "legacy_id": "X02",
+    "chapter_entry": true
   },
   {
     "id": "33",
@@ -2243,81 +2281,8 @@
     "intro": "A rose window in four petals. Open the upper pane, then bring two reflections into its lens.",
     "hints": [
       "Split the echoes between A and B to enter the upper petal. The last door opens when both echoes meet on the lens.",
-      "Give the recordings mirror routes of equal length. You can take either side of the upper petal.",
-      "Record LULUULLULUURURRDRDR, then RURUURRURUULULLDLDL. Walk LULUUURUUULUUDUDURUR."
+      "Give the recordings mirror routes of equal length. You can take either side of the upper petal."
     ]
-  },
-  {
-    "id": "19",
-    "title": "Understudy",
-    "chapter": "Prism",
-    "max_echoes": 2,
-    "rows": [
-      "#######X",
-      "###b.B#a",
-      "###a###.",
-      "#A*@###a",
-      "###.###.",
-      "###S...b"
-    ],
-    "gates": [
-      {
-        "a": [
-          3,
-          3
-        ],
-        "b": [
-          3,
-          2
-        ],
-        "requires": [
-          "@"
-        ]
-      },
-      {
-        "a": [
-          7,
-          3
-        ],
-        "b": [
-          7,
-          2
-        ],
-        "requires": [
-          "A",
-          "B"
-        ]
-      },
-      {
-        "a": [
-          7,
-          1
-        ],
-        "b": [
-          7,
-          0
-        ],
-        "requires": [
-          "B"
-        ],
-        "vacant": [
-          "A"
-        ]
-      }
-    ],
-    "recordings": [
-      "UULLRL",
-      "UUUURRLR"
-    ],
-    "final": "RRRRUUUUU",
-    "intro": "Someone must reach B in a recording. Start by working out who could let them through the lens gate.",
-    "hints": [
-      "During the second recording, meet the first echo on L. As you enter the raised deck, that echo can change the bank for the next step.",
-      "The exit passage needs two visits to the switch, then quiet. Let the first echo end on A while the second is still able to return to B.",
-      "1: ↑2 ←2 → ←   /   2: ↑4 →2 ← →   /   Exit: →4 ↑5"
-    ],
-    "legacy_id": "X02",
-    "chapter_entry": true
   },
   {
     "id": "20",
@@ -2419,11 +2384,10 @@
       "DDLLDDLDURUDLD"
     ],
     "final": "DDRRDDRRRUUUUUR",
-    "intro": "Three recordings share the last crossing. Look for the room that can only be recorded after two others exist.",
+    "intro": "One of the three routes needs two echoes to open the way. Which one should you record last?",
     "hints": [
       "Trace both outside paths from their plates to L and back. Record those return trips while the upper bridges are raised.",
-      "The third echo must visit C twice. Between visits, send it back to the vault switch to raise the final bridge while the other two return to their plates.",
-      "1: ←3 ↑2 →3 ←3 ↓2   /   2: →3 ↑2 ←3 →3 ↓2   /   3: ↓2 ←2 ↓2 ← ↓ ↑ → ↑ ↓ ← ↓   /   Exit: ↓2 →2 ↓2 →3 ↑5 →"
+      "Your third echo needs to reach C twice. Between visits, send it back to the switch to raise the last bridge as the other two return to their plates."
     ],
     "legacy_id": "X03",
     "chapter_entry": true
@@ -2479,11 +2443,10 @@
       "UUULLULDRRRRRRR"
     ],
     "final": "UUULLUULDDRRRUUU",
-    "intro": "The second wing opens only when the first sends a signal. Record the handoff, then bring both signals back together.",
+    "intro": "One wing opens the other. Can the same echo help you twice?",
     "hints": [
       "The A door controls entry to the right solar wing. Your B recording needs an earlier A echo.",
-      "Visit A twice: once to admit the B recording, then again for the final rendezvous. Use the panel loop to time its return.",
-      "Record UUULLUULDLURDLU, then UUULLULDRRRRRRR. Walk UUULLUULDDRRRUUU."
+      "Visit A twice. First let the second recording through, then return as it reaches B. Use the loop in the panel to time your return."
     ]
   },
   {
@@ -2552,8 +2515,7 @@
     "intro": "The outer moon sends two signals in sequence. Open the inner crossing, then light the far tip.",
     "hints": [
       "A opens both entrances to the inner curve. B controls the lower tip; the outer pocket has no path to the exit.",
-      "Let the echo leave A for B after you enter the inner curve. One circuit around the lower pocket brings B back at the right moment.",
-      "Record LDLLLLLDLDDDDRDLURD. Walk LDLULLDRDLDDDDDDRRRR."
+      "Let the echo leave A for B after you enter the inner curve. One circuit around the lower pocket brings B back at the right moment."
     ]
   },
   {
@@ -2634,8 +2596,7 @@
     "intro": "Two isolated stars feed a shared exit. Only their paired portals can carry a recording between the orbits.",
     "hints": [
       "The central shortcut is gone. Both approaches to the exit need A and B; find which portal exit leads toward each post.",
-      "A portal landing does not bounce you back. Walk off the ring before entering it again to choose your next orbit.",
-      "Record LULLLLDUUU, then LULLLLDDDU. Walk LULLLLLLLLLU."
+      "A portal landing does not bounce you back. Walk off the ring before entering it again to choose your next orbit."
     ]
   },
   {
@@ -2696,8 +2657,7 @@
     "intro": "Meet at the near side of the rings. Then let one signal disappear.",
     "hints": [
       "The first door needs A and B. The last needs B with A empty.",
-      "End the A route at its plate. Give B one later return so it can outlast A.",
-      "Record LLUULLLUUU, then RRUURRRUUUUD. Walk UULLDDRRUUUUU."
+      "End the A route at its plate. Give B one later return so it can outlast A."
     ]
   },
   {
@@ -2760,11 +2720,10 @@
       "UULLUULUURRRUURR"
     ],
     "final": "UULLUULULURDLDRRRR",
-    "intro": "One recording powers the upper blade. A second crosses that light to become the projector for the central iris.",
+    "intro": "Your first echo lights the upper bridge. Cross it on your second recording and step on B to light the way to the centre.",
     "hints": [
       "A powers the two approaches to B. B powers every entrance to the core. You cannot record the B route first.",
-      "Record A, then use that echo to reach B. On the final round, the B echo remembers its crossing even after A has faded.",
-      "Record UULLUULUULDRUL, then UULLUULUURRRUURR. Walk UULLUULULURDLDRRRR."
+      "Record the crossing while A is lit. Your second echo will retrace it even if the light goes out."
     ]
   },
   {
@@ -2852,8 +2811,7 @@
     "intro": "The projector order and the crossing order disagree. Rewrite the echo route so the right light arrives first.",
     "hints": [
       "The bridges ask for B, then A, then C. Walking straight past A, B, and C cannot open them in that order.",
-      "Reach B first, return to A, then head toward C. Use the solid landing rows to adjust your own arrival beat.",
-      "Record LLUUUUDDUUUU. Walk RRUULRUUUULRUU."
+      "Walk past A to B, double back to A, then head for C. Use the landings between bridges to time your crossings."
     ]
   },
   {
@@ -2924,8 +2882,7 @@
     "intro": "A powers the outer span. A and B together project the path into the core.",
     "hints": [
       "Give each echo a path around the outside. Visit A again while you are already inside the first ring.",
-      "A short circuit around each upper corner can bring both echoes back for the inner span.",
-      "Record LLLLUUUUUUUURDLU, then RRRRUUUUUUUULDRU. Walk LLLLUUUUUUDDRRURDR."
+      "A short circuit around each upper corner can bring both echoes back for the inner span."
     ]
   },
   {
@@ -3012,8 +2969,7 @@
     "intro": "Cross to the opposite docks. A lights a way off the far dock, then both signals open the core.",
     "hints": [
       "Start with the lower-right portal. Your first visit to A lets the other echo leave the upper-right landing.",
-      "Circle back to A as the second echo reaches B. Approach the core from either side on that same beat.",
-      "Record RRURRDDLLURDL, then LLULDDLUURDDR. Walk RRURDRULDDDDRRR."
+      "Circle back to A as the second echo reaches B. Approach the core from either side on that same beat."
     ]
   }
 ]

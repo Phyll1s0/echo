@@ -22,9 +22,58 @@ func _run() -> void:
 		ui.show_rooms("Extra")
 		await test_projection()
 		await test_switch()
+	for locale in ["en", "zh_CN"]:
+		TranslationServer.set_locale(locale)
+		for dimensions in [Vector2i(1280,820), Vector2i(320,568), Vector2i(750,279)]:
+			root.size = dimensions
+			ui.touch_controls = dimensions.x < 1280
+			ui.show_home()
+			await settle()
+			await test_early_echo()
 	DirAccess.remove_absolute(path)
 	print("ECHO inspection: %d checks; %d failures." % [checks, failures])
 	quit(1 if failures else 0)
+
+func test_early_echo() -> void:
+	ui.offered_timeline = false
+	ui.open_level(ui.room_index("02"), false, false)
+	await walk("RRRR")
+	await key(KEY_RIGHT)
+	verify(not ui.offered_timeline, "No nudge without an echo")
+	ui.restart_room()
+	await walk("RLRLUU")
+	await key(KEY_ENTER)
+	await walk("RRRR")
+	await key(KEY_RIGHT)
+	verify(not ui.offered_timeline, "A future visit to A does not count")
+	ui.restart_room()
+	await walk("UU")
+	await key(KEY_ENTER)
+	await walk("RRRR")
+	var bounds: Rect2 = ui.board.get_global_rect()
+	original = ui.session.snapshot()
+	save_text = FileAccess.get_file_as_string(path)
+	await key(KEY_RIGHT)
+	var prompt: String = tr(ui.PAD_PROMPT if ui.touch_controls else ui.BEAT_PROMPT)
+	verify(ui.message_label.text == prompt and ui.beat_label.accessibility_description == prompt, "Missed gate offers timeline on the current input device")
+	verify(ui.board.get_global_rect() == bounds, "A prompt fits the reserved space without moving the board")
+	verify(ui.session.tick() == 4 and ui.board.selected_gate == 0, "Blocked input pins the gate at beat four")
+	await capture("early-%s-%d" % [TranslationServer.get_locale(), root.size.x])
+	if root.size.x == 320:
+		await click(ui.message_label.get_global_rect().get_center())
+	elif ui.touch_controls:
+		await click_named("Timeline")
+	else:
+		await key(KEY_SPACE)
+	verify(ui.timeline.board.selected_gate == 0 and ui.timeline._open_beats == [2] and ui.timeline.preview.tick() == 4, "The missed beat is visible without moving the cursor")
+	ui.timeline.step(-2)
+	verify(ui.timeline.preview.plate_on("A") and ui.timeline.caption.text.contains(tr("Open")), "Stepping back reveals the occupied plate")
+	await _end_preview()
+	verify(ui.board.selected_gate == 0 and ui.beat_label.accessibility_description.is_empty(), "Returning restores the gate inspection")
+	await key(KEY_RIGHT)
+	verify(ui.message_label.text != prompt and ui.message_label.text.contains(tr("Closed")), "Do not repeat the prompt")
+	await key(KEY_LEFT)
+	verify(ui.message_label.text.is_empty(), "A move clears the inspection")
 
 func _gate_midpoint(board, index: int) -> Vector2:
 	var gate: Dictionary = board.puzzle.gates[index]

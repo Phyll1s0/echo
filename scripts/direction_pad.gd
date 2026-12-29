@@ -6,6 +6,9 @@ var rim := Color("405c6128")
 var buttons: Dictionary = {}
 
 func _ready() -> void:
+	# A result can open on touch-down. The overlay blocks new taps, but the
+	# pad must still receive the matching release when the page is paused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for direction in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 		var button := Button.new()

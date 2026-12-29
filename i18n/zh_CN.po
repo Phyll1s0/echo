@@ -1,6 +1,6 @@
 # Simplified Chinese. English source strings remain the fallback.
 msgid ""
-msgstr "Project-Id-Version: ECHO 0.7.0\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: ECHO 0.28.0\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Settings"
 msgstr "设置"
@@ -96,7 +96,7 @@ msgid "%s active · %s empty"
 msgstr "点亮 %s，%s 留空"
 
 msgid "Gate requires %s"
-msgstr "需要同时踩住 %s。"
+msgstr "踩住 %s 才能过门。"
 
 msgid "Could not load the rooms."
 msgstr "无法载入关卡。"
@@ -227,9 +227,6 @@ msgstr "下一章"
 msgid "Beats  %d    ·    Echoes  %d"
 msgstr "拍数  %d    ·    回声  %d"
 
-msgid "Move one tile per beat. Press Enter to leave an echo. Z undoes a beat. R restarts the room and clears all echoes."
-msgstr "每走一格，时间前进一拍。按 Enter 留下回声，按 Z 撤销一拍，按 R 重开本关并清空所有回声。"
-
 msgid "L is a lens. Two selves on its tile open the L gate for the next move. Two echoes count, even when you are elsewhere."
 msgstr "L 是透镜。两个自己同时站在上面，下一步就能通过 L 门。即使你在别处，两个回声也能开启它。"
 
@@ -242,8 +239,8 @@ msgstr "踩上菱形开关，两组桥交替展开、收起。脚下的桥收起
 msgid "Echoes follow their recorded routes and still trigger devices. If two actors trigger the same device on one beat, it changes once."
 msgstr "回声始终沿录制路线行动，并触发机关。同一拍有两人触发同一个机关，它只变化一次。"
 
-msgid "Move one tile with the arrow keys, WASD, or a click on an adjacent tile. Each move advances one beat.\n\nPress Enter to leave an echo and return to the start. It retraces your steps, then fades on the beat after its last move.\n\nA plate opens its matching gate. Cross while the gate is open. Guide the solid dot into the outlined square to finish.\n\nZ undoes a step. R restarts the room and clears all echoes."
-msgstr "用方向键、WASD，或点击相邻格来移动。每走一格，时间前进一拍。\n\n按 Enter 留下回声，并回到起点。回声会重走你的路线，在最后一步的下一拍消散。\n\n压板会开启对应的门，趁门开着时通过。让实心圆点走进方框出口，即可完成关卡。\n\n按 Z 撤销一步，按 R 重开本关并清空所有回声。"
+msgid "Use the arrow keys or WASD, or click a neighbouring tile. Each move takes one beat. A blocked move costs nothing.\n\nPress Enter to leave an echo and return to the start. Your echo follows your route. It stays for its last step and fades on the next beat.\n\nStand on a plate to open its gate. Guide the solid dot into the outlined square.\n\nZ undoes a move. R restarts the room and clears all echoes."
+msgstr "用方向键、WASD 或点击相邻格移动。每次成功移动算一拍，受阻不消耗拍数。\n\n按 Enter 留下回声，回到起点。回声会重走你的路线，走完最后一步的下一拍才消散。\n\n踩住压板就能打开对应的门。让实心圆点走进空心方框即可过关。\n\n按 Z 撤销一步，按 R 重开本关并清空所有回声。"
 
 msgid "First Trace"
 msgstr "初迹"
@@ -257,83 +254,29 @@ msgstr "你每走一步，回声也会沿着过去的路线走一步。"
 msgid "Step onto A and leave an echo. Take the other path in the next round."
 msgstr "站上 A 后留下回声，下一轮沿另一条路前进。"
 
-msgid "Record ↑ ↑, then leave the echo. Reach the exit with → → → →."
-msgstr "录制 ↑ ↑，然后留下回声。再用 → → → → 到达出口。"
-
 msgid "Scenic Route"
 msgstr "迂回"
 
-msgid "Your echo fades after its last move. Time its arrival at A to match yours at the gate."
-msgstr "回声走完路线后会消散。让它到达 A 的时刻，与你到达门前的时刻一致。"
+msgid "An echo stays for its last step and fades on the next beat. Will yours still be on A when you reach the gate?"
+msgstr "回声走完最后一步，下一拍才消散。你到门前时，它还在 A 上吗？"
 
-msgid "The short path reaches A in two moves. The gate is four moves from the start."
-msgstr "最短路线只需两步就能到 A，但你需要四步才能到门前。"
+msgid "The shortest path to A takes two moves. It takes four to reach the gate."
+msgstr "到 A 最快只要两步，到门前却要四步。"
 
 msgid "Take the upper loop to reach A two beats later. A wider loop can match a detour below."
 msgstr "沿上方绕行，让回声晚两拍到达 A。你若走下方支路，回声也要绕得更远。"
 
-msgid "Record ↑ → ↑ ←. Leave the echo, then take five steps right."
-msgstr "录制 ↑ → ↑ ←，留下回声，再向右走五步。"
-
 msgid "Refrain"
 msgstr "复奏"
-
-msgid "Both gates open when someone steps on A. Your echo can visit A twice."
-msgstr "有人踩住 A 时，两扇门都会打开。你的回声可以两次经过 A。"
-
-msgid "The gates close as soon as A is empty."
-msgstr "A 上一旦无人，门就会关闭。"
-
-msgid "After opening the first gate, have your echo step off A and back onto it."
-msgstr "打开第一扇门后，让回声离开 A，再走回 A。"
-
-msgid "Record ↑ ↑ ↓ ↑. Leave the echo, then take five steps right."
-msgstr "录制 ↑ ↑ ↓ ↑，留下回声，再向右走五步。"
 
 msgid "Relay Line"
 msgstr "接力"
 
-msgid "One echo can open both gates. Send it past A on the way to B."
-msgstr "一个回声也能打开两扇门。让它先经过 A，再走向 B。"
-
-msgid "Select a distant plate to see its gate. A opens the first gate and B opens the second."
-msgstr "点击远处的压板可查看对应的门。A 开启第一扇，B 开启第二扇。"
-
-msgid "The upper passage connects A to B."
-msgstr "上方的通道连着 A 和 B。"
-
-msgid "Record ↑ ↑ → → → →. Leave the echo, then take seven steps right."
-msgstr "录制 ↑ ↑ → → → →，留下回声，再向右走七步。"
-
 msgid "Two Voices"
 msgstr "双声"
 
-msgid "Use two echoes to reach A and B on the same beat."
-msgstr "让两个回声在同一拍分别到达 A 和 B。"
-
-msgid "One echo must be on A and one on B, with you at the gate."
-msgstr "一个回声站在 A，一个站在 B，而你要站在门前。"
-
-msgid "Both echoes reach their plates on beat four. Find a four-step path to the gate."
-msgstr "两个回声都在第四拍到达压板。你也需要一条四步到达门前的路线。"
-
-msgid "Echo 1  ← ← ↑ ↑     Echo 2  → → ↑ ↑     Exit  ← ↑ ↑ → ↑"
-msgstr "回声 1  ← ← ↑ ↑     回声 2  → → ↑ ↑     出口  ← ↑ ↑ → ↑"
-
 msgid "Interlace"
 msgstr "交织"
-
-msgid "Let the first echo open a path for the second. Then use both to reach the exit."
-msgstr "让第一个回声为第二个开路，再借助两者走向出口。"
-
-msgid "A opens the passage to B. The exit gate needs both B and C."
-msgstr "A 开启通往 B 的路。出口的门需要同时踩住 B 和 C。"
-
-msgid "Send the first echo through A to C. The second can then pass the gate and reach B."
-msgstr "让第一个回声经过 A 到达 C，第二个就能穿过门，到达 B。"
-
-msgid "Echo 1  ← ← ↑ ↑ ↑ ↑     Echo 2  → → ↑ ↑ ↑ ↑     Exit  ← ↑ → ↑ ↑ ↑ ↑"
-msgstr "回声 1  ← ← ↑ ↑ ↑ ↑     回声 2  → → ↑ ↑ ↑ ↑     出口  ← ↑ → ↑ ↑ ↑ ↑"
 
 msgid "Turnabout"
 msgstr "回转"
@@ -347,23 +290,8 @@ msgstr "下方路线需要先踩 A，再踩 B，但上方路线先经过 B。"
 msgid "Record a trip past B to A, then come back through the reversed arrow."
 msgstr "录下经过 B 到达 A 的路线，再穿过已经反向的门返回。"
 
-msgid "Echo  ↑ ↑ → → → ← ←     Exit  eight steps right."
-msgstr "回声  ↑ ↑ → → → ← ←     出口  向右八步。"
-
 msgid "Tidal Shift"
 msgstr "潮汐"
-
-msgid "Step on the diamond to swap the two bridges. The change lasts until the next visit."
-msgstr "踩上菱形开关，两组桥就会交换状态，直到下次踩中开关。"
-
-msgid "Your first crossing needs the folded bridge. Your second crossing needs the other bank."
-msgstr "第一次过桥需要展开当前收起的桥，第二次需要另一组桥。"
-
-msgid "Return to the diamond as your other self reaches the stone between the bridges."
-msgstr "当另一个自己走到两座桥之间的石台时，让回声再次踩中菱形。"
-
-msgid "Echo  ↑ ↑ ↓ ↑     Exit  six steps right."
-msgstr "回声  ↑ ↑ ↓ ↑     出口  向右六步。"
 
 msgid "Crosscurrent"
 msgstr "错流"
@@ -377,9 +305,6 @@ msgstr "下方路线到达箭头门需要多走两拍，把这条路留给回声
 msgid "Cross, step back, then cross again. When both of you land on the diamond together, it switches only once."
 msgstr "穿过门，退一步，再次穿过。你和回声同拍踏上菱形时，开关只切换一次。"
 
-msgid "Echo  ↓ → → ↑ ↑ ↓ ↑ ↑ ← ←     Exit  → → ↑ ↓ ↑ ↑ ← ← ← ↑ ↑."
-msgstr "回声  ↓ → → ↑ ↑ ↓ ↑ ↑ ← ←     出口  → → ↑ ↓ ↑ ↑ ← ← ← ↑ ↑"
-
 msgid "Counterpoint"
 msgstr "对位"
 
@@ -391,9 +316,6 @@ msgstr "左侧菱形会展开两座收起的桥。A 让第二个回声到达右�
 
 msgid "Send echo one through the arrow, back to A, then to C. Send echo two over the right bridge and through the A gate to B."
 msgstr "第一个回声穿过箭头门，返回 A，再去 C。第二个穿过右侧桥和 A 门，走到 B。"
-
-msgid "Echo 1  ←←←↑↑↑↓→←↓↓←     Echo 2  →→→→↑↑↑↑↑←←↓     Exit  ←←←↑↑→→→↑↑↑←↑."
-msgstr "回声 1  ←←←↑↑↑↓→←↓↓←     回声 2  →→→→↑↑↑↑↑←←↓     出口  ←←←↑↑→→→↑↑↑←↑"
 
 msgid "First Contact"
 msgstr "初遇"
@@ -407,38 +329,11 @@ msgstr "在同一拍到达 L。两侧的内圈一样长，两侧的外圈也是�
 msgid "End one recording on L. Come up the other arm and meet it there."
 msgstr "让一段录制停在 L，然后从另一侧走来，与它在此相遇。"
 
-msgid "Echo  ← ↑ ↑ →     Exit  → ↑ ↑ ← ↑ ↑"
-msgstr "回声  ← ↑ ↑ →     出口  → ↑ ↑ ← ↑ ↑"
-
 msgid "Borrowed Light"
 msgstr "借光"
 
-msgid "After you meet at L, the two bridges need opposite banks on consecutive beats."
-msgstr "在 L 相遇后，接连两拍需要不同组的桥展开。"
-
-msgid "The bridge touching L must be raised as you leave the lens."
-msgstr "离开透镜时，紧挨着 L 的桥必须展开。"
-
-msgid "Let your echo take one more step after the meeting. While you step onto the first bridge, it can reach the switch."
-msgstr "相遇后让回声再走一步。你踏上第一座桥时，它就能踩中开关。"
-
-msgid "Echo  → ↑ ↑ ← ←     Exit  → ↑ ↑ ← ↑ ↑ ↑"
-msgstr "回声  → ↑ ↑ ← ←     出口  → ↑ ↑ ← ↑ ↑ ↑"
-
 msgid "Confluence"
 msgstr "合流"
-
-msgid "The first gate needs two different places. The last needs the same place twice."
-msgstr "第一扇门需要两人分处两地，最后一扇需要两人同处一格。"
-
-msgid "At the elbow in the lower passage, look at where both echoes must be."
-msgstr "走到下方通道的拐角时，想想两个回声分别应该在哪里。"
-
-msgid "Send an echo to each plate. After that beat, have both paths turn inward to the lens."
-msgstr "让两个回声各去一块压板，随后都向内转弯，走向透镜。"
-
-msgid "Echo 1  ← ← ↑ ↑ → →     Echo 2  → → ↑ ↑ ← ←     Exit  ↓ ↓ → → → ↓ ↓"
-msgstr "回声 1  ← ← ↑ ↑ → →     回声 2  → → ↑ ↑ ← ←     出口  ↓ ↓ → → → ↓ ↓"
 
 msgid "Totality"
 msgstr "全食"
@@ -451,9 +346,6 @@ msgstr "在桥的初始状态下录制。两个回声都要到达 L，再各自�
 
 msgid "In the last round, flip the bank on your way to the lens gate. Your echoes can cross the folded bridges on the way back."
 msgstr "最后一轮，在走向 L 门的途中切换桥。回声返回时，依然能穿过收起的桥。"
-
-msgid "Echo 1  ↑ ↑ ← ← ← ↓ ↓ ↑ ↑ → →     Echo 2  ↓ ↓ ← ← ← ↑ ↑ ↓ ↓ → →     Exit  → → ↓ ↓ ↓ → → ↑ ↑ ↑ → →"
-msgstr "回声 1  ↑ ↑ ← ← ← ↓ ↓ ↑ ↑ → →     回声 2  ↓ ↓ ← ← ← ↑ ↑ ↓ ↓ → →     出口  → → ↓ ↓ ↓ → → ↑ ↑ ↑ → →"
 
 msgid "Nocturne"
 msgstr "夜曲"
@@ -468,34 +360,19 @@ msgid "Coda"
 msgstr "尾声"
 
 msgid "Gate needs empty %s"
-msgstr "需要让 %s 上空无一人。"
+msgstr "让 %s 空出来。"
 
-msgid "A gate marked −A needs A empty before you move. −L needs an empty lens; even one echo keeps it shut. A fading echo can open the way."
-msgstr "标有 −A 的门，需要在移动前让 A 空置。−L 需要透镜上空无一人，留下一个回声也无法通过。回声消散后，路才会打开。"
+msgid "Before you move, −A needs A to be empty. An echo can step off or fade away. For −L, even one echo on the lens keeps the gate shut."
+msgstr "过 −A 门前，A 要空着。回声可以走开，也可以消散。要过 −L 门，透镜上连一道回声也不能留。"
 
-msgid "A opens one gate. An empty A opens the next. Let your echo finish its part."
-msgstr "A 开启第一扇门，空置的 A 开启下一扇。让回声完成它的任务。"
+msgid "A opens the first gate. What happens to the second when your echo fades?"
+msgstr "踩住 A 能打开第一扇门。回声消散后，第二扇门会怎样？"
 
-msgid "A minus sign marks an empty-plate gate. It checks the board before your move."
-msgstr "减号表示空置门。它会在你移动之前，检查对应压板是否空着。"
+msgid "A minus sign means the plate must be empty before you cross."
+msgstr "减号表示过门前，对应的压板要空着。"
 
 msgid "End the recording on A. The echo opens the first gate, then fades before you reach the second."
 msgstr "让录制停在 A。回声开启第一扇门，在你到达第二扇门前消散。"
-
-msgid "Echo  ↑ ↑     Exit  five steps right."
-msgstr "回声  ↑ ↑     出口  向右五步。"
-
-msgid "Together at first. Then only B. Give one echo a shorter ending."
-msgstr "先同时踩住两处，再只留下 B。让一个回声更早结束。"
-
-msgid "The first gate needs both plates. The last needs B occupied and A empty."
-msgstr "第一扇门需要同时踩住两块压板。最后一扇需要 B 有人、A 空置。"
-
-msgid "Let the A recording end on beat four. Have the B recording leave its plate and return on beat six."
-msgstr "让 A 的录制在第四拍结束。B 的录制离开压板一步，再在第六拍返回。"
-
-msgid "Echo 1  ← ← ↑ ↑     Echo 2  → → ↑ ↑ ↓ ↑     Exit  ← → ↑ ↑ ↑ ↑ ↑"
-msgstr "回声 1  ← ← ↑ ↑     回声 2  → → ↑ ↑ ↓ ↑     出口  ← → ↑ ↑ ↑ ↑ ↑"
 
 msgid "Separate, meet, disappear. Three gates need three different moments."
 msgstr "分开，相遇，消散。三扇门，需要三个不同的时刻。"
@@ -503,11 +380,8 @@ msgstr "分开，相遇，消散。三扇门，需要三个不同的时刻。"
 msgid "The first gate needs A and B. The second needs two selves on L. The final gate needs L completely empty."
 msgstr "第一扇门需要 A 和 B，第二扇需要两个自己在 L 相遇，最后一扇需要 L 完全空置。"
 
-msgid "Let both recordings end together on L. Cross the L gate on their last beat; after they fade, the last gate opens."
-msgstr "让两段录制同时在 L 结束。在它们的最后一拍穿过 L 门，消散后再通过最后一扇门。"
-
-msgid "Echo 1  ← ← ↑ ↑ → →     Echo 2  → → ↑ ↑ ← ←     Exit  ↓ ↓ → → → ↓ ↓ ↓ ↓"
-msgstr "回声 1  ← ← ↑ ↑ → →     回声 2  → → ↑ ↑ ← ←     出口  ↓ ↓ → → → ↓ ↓ ↓ ↓"
+msgid "End both recordings on L. Once the echoes meet, cross on your next move. The last gate opens when L is empty."
+msgstr "让两道回声都在 L 结束路线。它们相遇后，下一步你就能穿门。等 L 空了，再过最后一扇门。"
 
 msgid "Move up"
 msgstr "向上移动"
@@ -524,11 +398,8 @@ msgstr "向右移动"
 msgid "Echo"
 msgstr "回声"
 
-msgid "Tap a direction to move one tile per beat. Tap Leave an Echo to record your route. Undo takes back a beat; Pause offers hints and Restart Room."
-msgstr "点方向盘，每步移动一格。点“留下回声”记录路线；“撤销”退回一步，暂停菜单中可以查看提示或重开关卡。"
-
-msgid "Tap a direction on the pad, or an adjacent tile, to move one step. Each move advances one beat.\n\nTap Leave an Echo to record your route and return to the start. Your echo retraces your steps, then fades after its last move.\n\nA plate opens its matching gate. Guide the solid dot into the outlined square to finish.\n\nUndo takes back a step. Open Pause for hints or Restart Room."
-msgstr "点方向盘或相邻格子，每次移动一步。世界只在你移动时前进一步。\n\n点“留下回声”记录路线并回到起点。回声会重走这条路线，并在最后一步之后消散。\n\n踏板可以开启对应的门。让实心棋子走到空心方框中即可过关。\n\n“撤销”退回一步。暂停菜单中可以查看提示或重开关卡。"
+msgid "Tap the pad or a neighbouring tile. Each move takes one beat. A blocked move costs nothing.\n\nTap Leave an Echo to save your route and return to the start. Your echo stays for its last step and fades on the next beat.\n\nStand on a plate to open its gate. Guide the solid dot into the outlined square.\n\nUndo takes back a move. Pause to see hints or restart the room."
+msgstr "点方向键或相邻格移动。每次成功移动算一拍，受阻不消耗拍数。\n\n点「留下回声」录下路线，回到起点。回声会重走你的路线，走完最后一步的下一拍才消散。\n\n踩住压板就能打开对应的门。让实心圆点走进空心方框即可过关。\n\n点「撤销」退回一步。暂停后可以查看提示或重开本关。"
 
 msgid "Extra"
 msgstr "额外挑战"
@@ -545,53 +416,41 @@ msgstr "从 L 往出口数，第一座桥和第三座桥同时升起，中间那
 msgid "Send the recording to the switch before the meeting. After you meet, it must tap the switch twice more and finish on A."
 msgstr "让回声先踩一次开关，再回来和你会合。分开以后，它还要踩两次开关，最后抵达 A。"
 
-msgid "1: ↑2 ←2 →2 ←2 → ← ↑2   /   Exit: ↑2 ←2 →4 ↑2 →2 ↓"
-msgstr "1: ↑2 ←2 →2 ←2 → ← ↑2   /   出口： ↑2 ←2 →4 ↑2 →2 ↓"
-
 msgid "Understudy"
 msgstr "替身"
 
-msgid "Someone must reach B in a recording. Start by working out who could let them through the lens gate."
-msgstr "得有人在录制时抵达 B。先想想，谁能替它打开透镜门？"
+msgid "You need a recording that reaches B. Who can open the lens gate for you on that trip?"
+msgstr "得先录下一条到 B 的路线。这一趟，谁能替你打开透镜门？"
 
-msgid "During the second recording, meet the first echo on L. As you enter the raised deck, that echo can change the bank for the next step."
-msgstr "录第二段时，和第一段回声在 L 上会合。你踏上第一座桥的同时，让它切换桥面，接上下一步。"
+msgid "Meet your first echo on L as you record the second route. When you step onto the first bridge, let the echo raise the next one."
+msgstr "录第二段时，和第一道回声在 L 会合。你踏上第一座桥时，让它升起下一座桥。"
 
-msgid "The exit passage needs two visits to the switch, then quiet. Let the first echo end on A while the second is still able to return to B."
-msgstr "出口这一路需要切换两次桥面。让第一段回声停录在 A，给第二段留出再次回到 B 的时间。"
-
-msgid "1: ↑2 ←2 → ←   /   2: ↑4 →2 ← →   /   Exit: →4 ↑5"
-msgstr "1: ↑2 ←2 → ←   /   2: ↑4 →2 ← →   /   出口： →4 ↑5"
+msgid "Have your first echo hit the switch twice and finish on A. Give the second time to return to B after the first fades."
+msgstr "让第一道回声踩两次开关，最后停在 A。等它消散，第二道回声再回到 B。"
 
 msgid "Triptych"
 msgstr "三联画"
 
-msgid "Three recordings share the last crossing. Look for the room that can only be recorded after two others exist."
-msgstr "第三段回声要去哪里？找找那条必须先有两段录制才能走进的侧廊。"
+msgid "One of the three routes needs two echoes to open the way. Which one should you record last?"
+msgstr "有一条路要靠两道回声才能打开。你得把哪条路线留到最后录？"
 
 msgid "Trace both outside paths from their plates to L and back. Record those return trips while the upper bridges are raised."
-msgstr "从两块踏板沿外侧走到 L，再原路折返。趁上方的桥还升着，把两个来回都录下来。"
+msgstr "从两块压板沿外侧走到 L，再原路折返。趁上方的桥还升着，把两个来回都录下来。"
 
-msgid "The third echo must visit C twice. Between visits, send it back to the vault switch to raise the final bridge while the other two return to their plates."
-msgstr "第三段回声要两次抵达 C。中途折返回侧廊的开关，让最后一座桥升起来。此时，前两段回声也该踏上各自的踏板了。"
-
-msgid "1: ←3 ↑2 →3 ←3 ↓2   /   2: →3 ↑2 ←3 →3 ↓2   /   3: ↓2 ←2 ↓2 ← ↓ ↑ → ↑ ↓ ← ↓   /   Exit: ↓2 →2 ↓2 →3 ↑5 →"
-msgstr "1: ←3 ↑2 →3 ←3 ↓2   /   2: →3 ↑2 ←3 →3 ↓2   /   3: ↓2 ←2 ↓2 ← ↓ ↑ → ↑ ↓ ← ↓   /   出口： ↓2 →2 ↓2 →3 ↑5 →"
+msgid "Your third echo needs to reach C twice. Between visits, send it back to the switch to raise the last bridge as the other two return to their plates."
+msgstr "让第三道回声两次抵达 C，中途折回开关升起最后一座桥。这时前两道回声也该回到各自的压板了。"
 
 msgid "Switchyard"
 msgstr "道岔"
 
 msgid "Look around the exit square. Each of its three doors listens to a different pair of plates."
-msgstr "先绕着终点看一圈。三面各有一扇门，听的是三种不同的踏板组合。"
+msgstr "看看出口周围的三扇门。每扇门都需要点亮不同的一对压板。"
 
 msgid "A and C open the north door. The other two doors need B, down the shaft below the lens. Who will be with you when you record that crossing?"
 msgstr "北门听 A 和 C，另两扇门都要用到透镜下方的 B。录下穿过透镜门的那一步时，谁会和你一起站在 L 上？"
 
 msgid "For the west door, let both recordings meet on L. One goes down the shaft, the other returns to A. On your last trip, leave the west deck raised."
 msgstr "可以试试西门。让两段录制在 L 会合，一段下井，另一段回到 A。最后一趟，给自己留一座升起的西桥。"
-
-msgid "West door   /   1: ↑2 ←8 ↓4 →4 ←4 ↓   /   2: ↑2 ←8 ↓4 →4 ↓3 ↑ ↓   /   Exit: ↓4 ←2 ↑2 ←6 ↓2 ↑2 →2 ↑2 →2"
-msgstr "西门   /   1: ↑2 ←8 ↓4 →4 ←4 ↓   /   2: ↑2 ←8 ↓4 →4 ↓3 ↑ ↓   /   出口： ↓4 ←2 ↑2 ←6 ↓2 ↑2 →2 ↑2 →2"
 
 msgid "Chapter Guide"
 msgstr "章节指引"
@@ -608,38 +467,38 @@ msgstr "暂停演示"
 msgid "Play Demo"
 msgstr "播放演示"
 
-msgid "Each move advances one beat. Choose Leave an Echo to save your route and return to the start.\nThe hollow ring replays your steps, then fades one beat after its route ends."
-msgstr "每走一步，时间前进一拍。选择「留下回声」，录下路线并回到起点。\n空心圆环会重走这条路线，在最后一步的下一拍消失。"
+msgid "Each move takes one beat. Leave an Echo saves your route and sends you back to the start.\nThe hollow ring retraces your steps and fades one beat after its last move."
+msgstr "每次成功移动算一拍。选择「留下回声」录下路线，回到起点。\n空心圆环会重走你的路线，走完最后一步，下一拍才消散。"
 
 msgid "Move with the arrow keys or WASD. There is no time limit."
 msgstr "用方向键或 WASD 移动。没有时间限制。"
 
 msgid "Tap a direction on the pad. There is no time limit."
-msgstr "点击方向盘上的方向移动。没有时间限制。"
+msgstr "点方向键移动。没有时间限制。"
 
-msgid "Walk a route to the plate."
-msgstr "先走到踏板上。"
+msgid "One more step to reach plate A."
+msgstr "再走一步就到压板 A 了。"
 
-msgid "Now save this route with Leave an Echo."
-msgstr "选择「留下回声」，录下刚才的路线。"
+msgid "You’re on A. Choose Leave an Echo."
+msgstr "你踩住了 A。现在选「留下回声」。"
 
-msgid "Back at the start. Your hollow echo remembers the route."
-msgstr "回到起点，空心回声记住了刚才的路线。"
+msgid "Back at the start. The ring will follow your old route."
+msgstr "回到起点。空心圆环会重走刚才的路线。"
 
 msgid "Your move also advances the echo one step."
 msgstr "你走一步，回声也沿原路走一步。"
 
-msgid "The echo reaches A. The A gate opens."
-msgstr "回声到达 A，A 门打开。"
+msgid "Your echo is on A. Cross on your next move."
+msgstr "回声踩住了 A，下一步就能过门。"
 
-msgid "Enter the outlined square to finish."
-msgstr "走进空心方框，即可完成关卡。"
+msgid "You’re through. Your echo has faded."
+msgstr "你穿过了门，回声也消散了。"
 
 msgid "Move Together"
 msgstr "一起行动"
 
-msgid "Record each route separately. Each new recording resets the beat; all echoes then move together.\nA + B opens only when both plates are occupied before your move."
-msgstr "分别录下每条路线。每次留下回声都会重置时间，随后所有回声一起行动。\n移动前，A 和 B 都有人占据，A + B 门才会打开。"
+msgid "Record one route at a time. Each recording starts the clock over. All echoes move together.\nA + B opens if both plates are lit before you move."
+msgstr "一次录一条路线。每次录完都回到第 0 拍，所有回声一起出发。\n移动前，A 和 B 两块压板要同时亮起，A + B 门才会打开。"
 
 msgid "Two routes recorded. Both begin at the same starting tile."
 msgstr "已录好两条路线，都从同一起点出发。"
@@ -650,14 +509,14 @@ msgstr "两个回声跟随你的步伐一起前进。"
 msgid "Backtracking takes a beat, too."
 msgstr "往回走，也会消耗一拍。"
 
-msgid "One echo takes the left branch; the other takes the right."
-msgstr "一个回声走左边，另一个走右边。"
+msgid "One echo turns left. The other turns right."
+msgstr "一道回声向左，另一道向右。"
 
-msgid "A and B are occupied together. The gate opens."
-msgstr "A 和 B 同时有人，门打开了。"
+msgid "Both plates are lit. Cross on your next move."
+msgstr "两块压板都亮了，下一步就能过门。"
 
-msgid "Cross on your next move."
-msgstr "下一步就可以穿过。"
+msgid "You’re through. Both echoes have faded."
+msgstr "你穿过了门，两道回声都消散了。"
 
 msgid "Arrow Gates"
 msgstr "变向门"
@@ -674,14 +533,14 @@ msgstr "从箭头尾端靠近。"
 msgid "Crossing turns the arrow to the left."
 msgstr "穿过后，箭头转向左边。"
 
-msgid "You can now cross back to the left."
-msgstr "现在可以向左穿回去了。"
+msgid "You crossed back to the left. The arrow points right again."
+msgstr "你往左穿了回来，箭头又朝右了。"
 
-msgid "Each crossing reverses it again."
-msgstr "每次穿过，箭头都会再次反转。"
+msgid "Back on the right, with the arrow facing left."
+msgstr "你回到了右边，箭头又朝左了。"
 
-msgid "Plan which direction you will need next."
-msgstr "想想下次经过时，需要哪个方向。"
+msgid "Three crossings. The arrow now points left."
+msgstr "你穿了三次门。现在箭头朝左。"
 
 msgid "Bridges"
 msgstr "升降桥"
@@ -695,8 +554,8 @@ msgstr "前方的桥处于收起状态。"
 msgid "The diamond raises one bank and folds the other."
 msgstr "菱形开关让一组桥升起，另一组收起。"
 
-msgid "You can enter the raised bridge."
-msgstr "现在可以踏上升起的桥。"
+msgid "You’re on the bridge that just rose."
+msgstr "你踏上了刚升起的桥。"
 
 msgid "Another visit to a diamond would swap the banks again."
 msgstr "再次踩上菱形开关，两组桥会再次交换。"
@@ -713,38 +572,38 @@ msgstr "两个重叠的圆圈代表透镜 L。两个自己站在同一块透镜�
 msgid "Look for the overlapping circles."
 msgstr "找到两个重叠的圆圈。"
 
-msgid "One self on L leaves the gate closed."
-msgstr "只有一个自己站在 L 上，门不会打开。"
+msgid "You’re alone on L. The gate stays shut."
+msgstr "只有你在 L 上，门还关着。"
 
-msgid "Record that visit, then return to the lens."
-msgstr "录下这次到访，再走回透镜。"
+msgid "Route saved. Return to L with your echo."
+msgstr "路线已录好。和回声一起回到 L。"
 
-msgid "Two selves meet on L. The gate opens."
-msgstr "两个自己在 L 上相遇，门打开了。"
+msgid "You’re both on L. Cross on your next move."
+msgstr "你们在 L 上相遇了，下一步就能过门。"
 
-msgid "Cross on the next move, while L is active."
-msgstr "趁 L 已激活，在下一步穿过门。"
+msgid "You made it through as L went dark."
+msgstr "你刚穿过门，L 就熄灭了。"
 
-msgid "The meeting only needs to last for the crossing."
-msgstr "只需在穿门前的那一拍相遇。"
+msgid "One beat together was enough."
+msgstr "只要有一拍在一起就够了。"
 
 msgid "Leave a Space"
 msgstr "留出空位"
 
-msgid "A gate marked −A needs A empty before you move. An echo can step away or fade to open it.\n−L needs a completely empty lens; even one self keeps it shut."
-msgstr "标记 −A 的门，需要移动前 A 上没有人。让回声离开或消失，就能打开它。\n−L 需要透镜完全空着，哪怕只剩一个自己，门也不会打开。"
+msgid "To cross −A, leave A empty before you move. An echo can step off or fade away.\nFor −L, the lens must be empty. Even one echo keeps the gate shut."
+msgstr "过 −A 门前，A 要空着。回声可以走开，也可以消散。\n要过 −L 门，透镜上连一道回声也不能留。"
 
 msgid "This echo has a one-step route to A."
 msgstr "这个回声的路线只有一步，终点在 A。"
 
-msgid "A is occupied. A opens; −A stays closed."
-msgstr "A 上有人，A 门打开，−A 门关闭。"
+msgid "Your echo is on A. The first gate opens. The second stays shut."
+msgstr "回声踩住了 A。第一扇门开了，第二扇还关着。"
 
-msgid "Cross A. On this beat, the echo fades and −A opens."
-msgstr "穿过 A 门。这一拍回声消失，−A 门打开。"
+msgid "You crossed the first gate. Your echo faded, opening −A."
+msgstr "你穿过第一扇门，回声消散了，−A 门随之打开。"
 
-msgid "With A empty, you can cross −A."
-msgstr "A 已空出，可以穿过 −A 门。"
+msgid "You crossed the second gate because A was empty."
+msgstr "A 空了，你也穿过了第二扇门。"
 
 msgid "Wonderland"
 msgstr "乐园"
@@ -782,11 +641,8 @@ msgstr "箭头开关同时控制两扇门，穿过门不会改变它的方向。
 msgid "The two doors face opposite ways. Someone outside the carousel must change them after you enter."
 msgstr "两扇门的朝向相反。你进入旋转木马之后，需要外面的自己再切换一次方向。"
 
-msgid "Meet both echoes on L to enter. Then send one back to the arrow switch before they reach A and B. You can loop inside while they travel."
-msgstr "让两个回声在 L 相遇，帮你进入。再让其中一个回到箭头开关，最后分别到达 A 和 B。你可以在内部环道上绕行配合。"
-
-msgid "Record UUUDDRRUUDDDD, then UUUDDRRUULLRR. Finally walk UUDDRRRRURRDRR."
-msgstr "先录下 上上上下下右右上上下下下下，再录下 上上上下下右右上上左左右右。最后走 上上下下右右右右上右右下右右。"
+msgid "Have both echoes meet on L so you can enter. Loop inside while one returns to the switch. Finish with one echo on A and the other on B."
+msgstr "让两道回声在 L 相遇，帮你进门。你在里面绕一圈，让其中一道回声折回开关。最后让它们分别去 A 和 B。"
 
 msgid "Inferno"
 msgstr "地狱"
@@ -809,8 +665,8 @@ msgstr "这一组会在下一拍沉入岩浆。"
 msgid "Lava Cycle"
 msgstr "岩浆轮转"
 
-msgid "Four groups take turns sinking. Match the dots on tiles to the numbered cycle.\nThe triangle marks the group sinking next. Land on a safe tile; a group can rise as you step onto it."
-msgstr "四组地面轮流沉没，格子上的圆点数量对应上方的组号。\n三角形标出下一拍沉没的一组。选择落脚时安全的格子，刚才沉没的地面也可能在你踏上时升起。"
+msgid "Four groups take turns sinking. Count the dots to find each tile’s group.\nThe triangle marks the next group to sink. A tile can rise just as you land."
+msgstr "四组地面轮流沉没，格子上的圆点数对应组号。\n三角形标出下一拍沉没的一组。刚才沉下去的格子，落脚时也可能已经升起来了。"
 
 msgid "Group 2 sinks next. Take the lower route."
 msgstr "下一拍第 2 组沉没，先走下面的路。"
@@ -821,8 +677,8 @@ msgstr "第 1 组恢复，第 2 组同时沉没。"
 msgid "A detour advances the cycle, too."
 msgstr "绕路也会让岩浆前进一拍。"
 
-msgid "Group 2 is safe again. You can step onto it."
-msgstr "第 2 组已经恢复，现在可以踏上去。"
+msgid "Group 2 was back up when you landed."
+msgstr "你落脚时，第 2 组已经升起来了。"
 
 msgid "The cycle repeats every four beats."
 msgstr "每四拍，轮转回到同一组。"
@@ -830,8 +686,8 @@ msgstr "每四拍，轮转回到同一组。"
 msgid "Take your time. Only your moves change the lava."
 msgstr "慢慢规划，只有移动才会改变岩浆。"
 
-msgid "Lava advances one group per move. Match the dots on tiles to the cycle above the board. The triangle marks the group sinking next; choose a tile that is safe when you land. Invalid moves cost no beat."
-msgstr "每走一步，岩浆轮换一组。格子上的圆点数量对应棋盘上方的组号，三角形标出下一拍沉没的一组。选择落脚时安全的格子，无效移动不会消耗步数。"
+msgid "Lava advances one group per move. Count the dots on each tile to find its group. The triangle marks the group that sinks next. A blocked move costs no beat."
+msgstr "每走一步，岩浆轮换一组。格子上的圆点数对应组号，三角形标出下一拍沉没的一组。移动受阻不消耗拍数。"
 
 msgid "Watch the triangle. It marks the group that will sink when you take your next step."
 msgstr "留意三角形，它标出你下一步移动时会沉没的一组。"
@@ -854,11 +710,11 @@ msgstr "L 后面的环路可以为回声争取时间，选择从上方或下方�
 msgid "One switch controls the entrance and all four exit doors. The lava cycle controls which approach is safe."
 msgstr "一个开关同时控制入口和四扇出口门，岩浆的轮转决定哪条路此时安全。"
 
-msgid "The exit doors close when the entrance opens. Arrange another switch visit after you enter."
-msgstr "入口打开时，出口门会关闭。安排在你进入之后，再踩一次开关。"
+msgid "Opening the entrance shuts all four exits. Who can flip the switch again as you go in?"
+msgstr "入口打开时，四扇出口门都会关上。你进门的那一步，谁能再踩一次开关？"
 
-msgid "Let the two echoes meet on L, then send them to A and B. One of them must operate the arrow switch along the way."
-msgstr "让两个回声在 L 相遇，再分别走向 A 和 B。其中一个需要途中操作箭头开关。"
+msgid "Send the first echo to the switch twice. Meet the second echo on L. Once you’re inside, have the echoes head to A and B."
+msgstr "让第一道回声去踩两次开关。你和第二道回声在 L 会合，进门后再让它们分别去 A 和 B。"
 
 msgid "First occupy A and B together. Later, keep B occupied while A is empty."
 msgstr "先同时占据 A 和 B，随后需要 A 空着，而 B 仍有人。"
@@ -869,44 +725,20 @@ msgstr "A 上的回声可以在入口打开后结束路线，B 上的回声则�
 msgid "The inner ring offers two routes. Count the lava phases as well as the beats until A fades and B returns."
 msgstr "内环有两条走法，除了岩浆轮转，还要算好 A 上回声消失和 B 上回声返回的时间。"
 
-msgid "Record UUDUDUDURL. Finally walk UUDURRRRDD."
-msgstr "先录下 上上下上下上下上右左。最后走 上上下上右右右右下下。"
-
-msgid "Record UDRRRLDUUULLRL. Finally walk UDRRRRDDUDRRUU."
-msgstr "先录下 上下右右右左下上上上左左右左。最后走 上下右右右右下下上下右右上上。"
-
-msgid "Record UUDDDDDUUUUU, then UUDRRDRLUDDD. Finally walk UUDRRDRRUDUDR."
-msgstr "先录下 上上下下下下下上上上上上，再录下 上上下右右下右左上下下下。最后走 上上下右右下右右上下上下右。"
-
-msgid "Record UUUUDUUURLRLRLDURLDU, then UUUUDUDDRRDDUUDDUUDDU. Finally walk UUUUDURRUDRRDDUDRRRUUR."
-msgstr "先录下 上上上上下上上上右左右左右左下上右左下上，再录下 上上上上下上下下右右下下上上下下上上下下上。最后走 上上上上下上右右上下右右下下上下右右右上上右。"
-
-msgid "Record UUDUUDDUDDRRUUDDU, then UUDURRUUUULLRLDUD. Finally walk UUDUUDDURRUURRRRRR."
-msgstr "先录下 上上下上上下下上下下右右上上下下上，再录下 上上下上右右上上上上左左右左下上下。最后走 上上下上上下下上右右上上右右右右右右。"
-
-msgid "Record UURRDULLR. Walk UURRDURRDD."
-msgstr "先录制 UURRDULLR，最后走 UURRDURRDD。"
-
-msgid "Record UDRRUDRLUUDULR. Finally walk UDRRUDRRDDUURR."
-msgstr "先录下 上下右右上下右左上上下上左右。最后走 上下右右上下右右下下上上右右。"
-
 msgid "Paradox"
 msgstr "悖论"
 
 msgid "Three recordings, three endings. Which self will you leave behind?"
 msgstr "三段回声，三种结局。你会让哪一个自己退场？"
 
-msgid "B listens to A. The lower chamber listens to both. Your first recording must make the next two recordings possible."
-msgstr "B 的门听从 A，下方房间的门需要 A 和 B。第一段回声需要为之后两段录制创造条件。"
+msgid "A opens the way to B. Together they open the lower chamber. Plan your first recording so the next two can get through."
+msgstr "A 能打开通往 B 的门。点亮 A 和 B，才能进下方的房间。想想第一道回声要怎样为后两次录制开路。"
 
-msgid "Meet the two older echoes on L while the third visits C. Record the gallery crossings before changing the bridge bank."
-msgstr "让前两个回声在 L 相遇，同时让第三个到达 C。先录下高台上的过桥路线，再改变两组桥的状态。"
+msgid "Have the first two echoes meet on L as the third reaches C. Record the bridge crossings before you swap the bridges."
+msgstr "让前两道回声在 L 相遇，同时让第三道到达 C。先录好过桥的路线，再切换两组桥。"
 
 msgid "Each exit wants two occupied plates and one empty plate. An echo ending at L can be as useful as one returning to a plate."
-msgstr "每扇出口都需要两块踏板有人，另一块空着。让回声在 L 结束，有时和让它返回踏板一样有用。"
-
-msgid "West / 1: L3 D U D U D U3 R3 L3 D3 U D / 2: R2 L R2 D U2 L2 U L R L R D2 R L R2 D / 3: D2 U D U D3 R L2 R L R / Exit: D2 R4 L D L U R D U R2 U2 R2 L2 D R"
-msgstr "西门 / 1：左3 下 上 下 上 下 上3 右3 左3 下3 上 下 / 2：右2 左 右2 下 上2 左2 上 左 右 左 右 下2 右 左 右2 下 / 3：下2 上 下 上 下3 右 左2 右 左 右 / 出口：下2 右4 左 下 左 上 右 下 上 右2 上2 右2 左2 下 右"
+msgstr "每扇出口都需要点亮两块压板，另一块留空。让回声在 L 结束，有时和让它回到压板一样有用。"
 
 msgid "Open the ECHO repository"
 msgstr "打开 ECHO 的 GitHub 仓库"
@@ -941,19 +773,19 @@ msgstr "这段疾行道形成了循环。"
 msgid "The route returns to its starting tile."
 msgstr "这条路线会回到原地。"
 
-msgid "Matching broken rings form a portal pair. Step into either ring to appear at the other end on the same beat.\nThe exit does not send you straight back. Echoes remember the jump, too."
-msgstr "相同编号的断环组成一对传送门。走入一端，这一拍就会从另一端出现。\n出口不会立即把你传回来。回声也会记住这次传送。"
+msgid "Step into a broken ring to jump to its match in one beat.\nYou stay there until your next move. Echoes jump, too."
+msgstr "走进断环，这一拍就会出现在同编号的另一端。\n你会停在那里，直到下一步。回声也会传送。"
 
 msgid "The matching I rings connect these two islands."
 msgstr "编号 I 的两个断环连接着这两座小岛。"
 
-msgid "One move takes you through both ends. Beat 1."
-msgstr "移动一次，穿过两端。现在是第 1 拍。"
+msgid "You arrived on the far island in one beat."
+msgstr "只用一拍，你就到了对面的小岛。"
 
-msgid "Step away from the exit ring normally."
-msgstr "下一步可以正常走出出口环。"
+msgid "You stepped off the ring and reached the exit."
+msgstr "你走出了传送环，到了出口。"
 
-msgid "Arrows carry you along until an ordinary tile. You cannot stop or steer in the middle.\nThe entire ride is one beat. A blocked gate or unsafe tile cancels the whole move."
+msgid "Follow the arrows to the next plain tile. You can’t turn or stop.\nThe trip takes one beat. A closed gate or a hazard cancels it."
 msgstr "箭头会一直带你前进，直到普通格。途中不能停下或转向。\n整段只算一拍。途中有关闭的门或危险格，这一步就会取消。"
 
 msgid "Approach the arrows."
@@ -968,8 +800,8 @@ msgstr "走完整段疾行道，也只占一拍。"
 msgid "Your echoes advance once during a ride."
 msgstr "疾行期间，每条回声也只前进一步。"
 
-msgid "A portal exit can feed into a current, then another portal. Follow the chain to its final landing tile.\nEvery gate along the way uses the board before your move. The chain still costs only one beat."
-msgstr "传送门出口可以连接疾行道，再进入另一对传送门。顺着连锁找到最终落点。\n沿途所有门都按移动前的状态判定，整条连锁仍然只占一拍。"
+msgid "Portals and currents can form a chain. The whole trip takes one beat.\nEach gate checks the board before you move."
+msgstr "传送门和疾行道可以连在一起，走完全程只算一拍。\n能否通过沿途的门，取决于出发前的棋盘。"
 
 msgid "One move can link two portal pairs."
 msgstr "一次移动可以串联两对传送门。"
@@ -977,14 +809,14 @@ msgstr "一次移动可以串联两对传送门。"
 msgid "Both jumps and the current cost one beat."
 msgstr "两次传送加一段疾行，总共只占一拍。"
 
-msgid "You stop on the first ordinary landing tile."
-msgstr "你会停在连锁后的第一个普通格。"
+msgid "One step off the ring takes you to the exit."
+msgstr "你从传送环走了一步，到了出口。"
 
 msgid "Two islands, one beat apart. The matching rings connect them."
 msgstr "两座小岛，相隔一拍。同编号的断环将它们相连。"
 
 msgid "Ride both currents. Each row of arrows takes one beat, however far it carries you."
-msgstr "搭乘两段水流。每段连续的箭头只用一拍，无论它把你送多远。"
+msgstr "搭乘两段疾行道。无论箭头把你送多远，每段都只用一拍。"
 
 msgid "Record two trips through the same portal. The first echo can help the second leave the lens."
 msgstr "录制两条穿过同一传送门的路线。第一道回声可以帮第二道回声离开透镜。"
@@ -999,7 +831,7 @@ msgid "Use the portal to record a visit to A. Your next self can take the lower 
 msgstr "通过传送门录下前往 A 的路线。下一轮的你可以走下方的路。"
 
 msgid "The first current brings you near the A gate. After the turn, a second current carries you toward the B gate."
-msgstr "第一段水流把你送到 A 门附近。拐弯后，第二段水流会带你接近 B 门。"
+msgstr "第一段疾行道把你送到 A 门附近。拐弯后，第二段疾行道会带你接近 B 门。"
 
 msgid "Send your echo up the left bank to A, then across to B. On the short route the two gates are four beats apart."
 msgstr "让回声沿左岸上行到 A，再绕向 B。沿近路走，两次过门相隔四拍。"
@@ -1022,23 +854,11 @@ msgstr "先录制 A。它第一次到访时放行 B 的录制，之后再次到�
 msgid "The inner gate needs A and B. The exit needs B without A: end one recording, and bring the other back."
 msgstr "内门需要 A 和 B，出口需要有 B、无 A：结束一条录制，让另一条再次返回。"
 
-msgid "Record DLU. Finally walk RRRR."
-msgstr "先录制 DLU，最后走 RRRR。"
+msgid "Each move takes one beat. Tap Leave an Echo to record your route. Undo takes back a beat. Pause to see hints or restart."
+msgstr "每次成功移动算一拍。点「留下回声」录下路线，点「撤销」退回一拍。暂停后可以查看提示或重开本关。"
 
-msgid "Record UULUURR. Walk RRRRULLL."
-msgstr "先录制 UULUURR，最后走 RRRRULLL。"
-
-msgid "Record RRUDLRDLLUU, then DLURRRRRRRU. Walk DRRULURDRRRR."
-msgstr "先录制 RRUDLRDLLUU，再录制 DLURRRRRRRU，最后走 DRRULURDRRRR。"
-
-msgid "Record RUUURULLLRLRL, then LLLLURUDUUUDUDU. Finally walk LLLLULDDDLRLURRR."
-msgstr "先录制 RUUURULLLRLRL，再录制 LLLLURUDUUUDUDU，最后走 LLLLULDDDLRLURRR。"
-
-msgid "Choose a direction each beat. Tap Leave an Echo to record your route. Undo takes back a beat; Pause offers hints and Restart Room."
-msgstr "每拍选择一个方向。点击“留下回声”录制路线；“撤销”退回一拍；暂停中可查看提示或重开关卡。"
-
-msgid "Choose a direction each beat. Press Enter to leave an echo. Z undoes a beat. R restarts the room and clears all echoes."
-msgstr "每拍选择一个方向。Enter 留下回声，Z 撤销一拍，R 重开关卡并清除所有回声。"
+msgid "Each move takes one beat. Press Enter to leave an echo. Z undoes a beat. R restarts the room and clears all echoes."
+msgstr "每次成功移动算一拍。按 Enter 留下回声，按 Z 撤销一拍，按 R 重开本关并清空所有回声。"
 
 msgid "Matching portal rings connect distant tiles. Arrows carry you to an ordinary tile. A whole chain is one beat; if any part is blocked, the move is cancelled. Echoes remember the complete route."
 msgstr "同编号的传送环连接远处的格子，箭头会把你带到普通格。整条连锁只算一拍；任何一处受阻，整步取消。回声会记住完整路线。"
@@ -1058,9 +878,6 @@ msgstr "A 和 B 同时占用时，出口的三扇门都会打开。可以选择�
 msgid "A short detour lets both recordings arrive before you cross."
 msgstr "绕行一小段，让两条回声先到，再穿过出口。"
 
-msgid "Record LLLL, then RRRR. Finally walk UDUUU."
-msgstr "先录制 LLLL，再录制 RRRR，最后走 UDUUU。"
-
 msgid "A clockwise frame, two folded rings, and an exit at the centre."
 msgstr "顺时针的外框，两条折叠的环路，出口就在正中。"
 
@@ -1070,9 +887,6 @@ msgstr "A 打开东侧入口，B 打开西侧入口。两种方案都可以通�
 msgid "Try both the flowing outer frame and the quiet inner ring. Their travel times are different."
 msgstr "试试疾行的外框和安静的内环，它们需要的拍数不同。"
 
-msgid "Record LUURDD. Finally walk LURRRR."
-msgstr "先录制 LUURDD，最后走 LURRRR。"
-
 msgid "Prism"
 msgstr "棱镜"
 
@@ -1080,7 +894,7 @@ msgid "Mirror Routes"
 msgstr "镜像路线"
 
 msgid "An echo holds one wing while you climb the other. Look for the plate that opens the door across the mirror."
-msgstr "让回声守住一翼，你从另一翼攀登。找一找，哪块踏板能打开镜子另一端的门？"
+msgstr "让回声守住一翼，你从另一翼攀登。找一找，哪块压板能打开镜子另一端的门？"
 
 msgid "An echo will climb the left wing. Take the right."
 msgstr "回声会沿左翼上行。你走右翼。"
@@ -1094,8 +908,8 @@ msgstr "和倒影一起向上走。"
 msgid "The echo reaches A. Your door opens."
 msgstr "回声站上了 A，你这侧的门开了。"
 
-msgid "Cross before the reflection fades."
-msgstr "趁倒影还在，跨过门。"
+msgid "Your echo faded as you crossed the gate."
+msgstr "你穿过门的这一拍，回声刚好消散。"
 
 msgid "Ferris Wheel"
 msgstr "摩天轮"
@@ -1109,9 +923,6 @@ msgstr "轮轴的开关能转动顶部的两扇单向门。要从一侧登顶，
 msgid "Send your echo through the hub and out to A. Take the right rim yourself. The mirror route works too."
 msgstr "让回声穿过轮轴去 A，你从右边绕轮缘上行。左右对调也能登顶。"
 
-msgid "Record UDUDUUUULLLUL. Ride RURRUUUUUULLUL."
-msgstr "录制UDUDUUUULLLUL，最后走 RURRUUUUUULLUL。"
-
 msgid "Rose Window"
 msgstr "玫瑰花窗"
 
@@ -1123,9 +934,6 @@ msgstr "两道回声分站 A 和 B，你就能进入上方的花瓣。最后一�
 
 msgid "Give the recordings mirror routes of equal length. You can take either side of the upper petal."
 msgstr "让两道回声走一对等长的镜像路线。你走上方花瓣的左边或右边都可以。"
-
-msgid "Record LULUULLULUURURRDRDR, then RURUURRURUULULLDLDL. Walk LULUUURUUULUUDUDURUR."
-msgstr "录制LULUULLULUURURRDRDR、RURUURRURUULULLDLDL，最后走 LULUUURUUULUUDUDURUR。"
 
 msgid "Sugar Spiral"
 msgstr "棒棒糖"
@@ -1139,9 +947,6 @@ msgstr "外圈顶端的 A 打开内圈通道，右边的 B 打开糖心。"
 msgid "Trace the rim from either side. After A, your echo needs five more moves to reach B. Take the small bend inside the curl."
 msgstr "从任意一侧绕到外圈顶端。从 A 到 B 还要走五步，你可以沿内圈的小弯绕到糖心。"
 
-msgid "Record UUULLUULLUUUURRURRRRDRR. Walk UUULLULURDLURUURURRDRDLL."
-msgstr "先录制 UUULLUULLUUUURRURRRRDRR，最后走 UUULLULURDLURUURURRDRDLL。"
-
 msgid "Afterglow"
 msgstr "余晖"
 
@@ -1151,11 +956,8 @@ msgstr "星光只亮三拍。从星臂走向中心，依次读这三扇门。"
 msgid "The first door needs A, the next needs B, and the last needs A empty."
 msgstr "第一扇门要踩住 A，第二扇门要踩住 B，最后一扇门要让 A 空出来。"
 
-msgid "Touch the top of the star, then step down to B and end the recording. Circle either side until the first door opens."
-msgstr "轻触星尖，再下移一步到 B 结束录制。你可以绕任意一侧的星臂，对准第一扇门打开的时机。"
-
-msgid "Record UULULLUUUURRURUUD. Walk UURURRUUURDLURDLLLL."
-msgstr "先录制 UULULLUUUURRURUUD，最后走 UURURRUUURDLURDLLLL。"
+msgid "End the recording one step below the tip, on B. A clears as soon as your echo steps down. Either arm of the star leads to the gates."
+msgstr "让回声从星尖退一步，在 B 上结束。它走下来时，A 就空了。你可以沿星星的任意一侧去过门。"
 
 msgid "Cloudbreak"
 msgstr "云隙"
@@ -1164,13 +966,10 @@ msgid "Two clouds meet across a narrow gap. Send an echo over the high crest and
 msgstr "两朵云隔着一道小缝。让回声走高高的云顶，你沿低处的云边走。"
 
 msgid "The plate sits at the tip of the upper cloud. Look for its gate along the low crossing."
-msgstr "踏板就在大云伸出的尖端，它控制着下方云隙处的门。"
+msgstr "压板就在大云伸出的尖端，它控制着下方云隙处的门。"
 
 msgid "Use the small loop beside the start to line up the two arrivals."
-msgstr "借起点旁边的小圈绕一步，让两边同时抵达。"
-
-msgid "Record URURURRRRDR. Walk URDDRRRRURRRURUR."
-msgstr "先录制 URURURRRRDR，最后走 URDDRRRRURRRURUR。"
+msgstr "绕一圈起点旁的小环路，让你到门前时，回声刚好踩上 A。"
 
 msgid "Orbit"
 msgstr "轨道"
@@ -1202,42 +1001,6 @@ msgstr "反应堆"
 msgid "Warp"
 msgstr "跃迁"
 
-msgid "Two solar wings, one rendezvous. Their shapes match; their routes need not."
-msgstr "两翼太阳帆，一次会合。形状相映，路线各有不同。"
-
-msgid "A is near the top of one wing. B sits halfway down the other. Match the arrival beats."
-msgstr "A 在一翼上端，B 在另一翼中部。让两条路线在同一拍抵达。"
-
-msgid "A small circuit inside a solar panel gives the shorter journey more time."
-msgstr "在太阳帆内部绕一小圈，就能延长较短的那段旅程。"
-
-msgid "Record UUULLUULDDLUU, then UUURRUURDDDRU. Walk UUULLULDRRRUUU."
-msgstr "先录制 UUULLUULDDLUU，再录制 UUURRUURDDDRU，最后走 UUULLULDRRRUUU。"
-
-msgid "Follow the silver crescent. One echo reaches its dark edge while you round the inner curve."
-msgstr "沿着银色弦月，让回声抵达暗面，你绕过内侧的弧线。"
-
-msgid "The plate is on the outer edge; the exit lies at the lower tip. The crescent offers two paths around its hollow."
-msgstr "踏板在外缘，出口在下端。弦月的空心旁有两条路线。"
-
-msgid "Use the wider upper crescent to delay the echo before it reaches A."
-msgstr "利用较宽的上端绕行一圈，让回声晚一点踩到 A。"
-
-msgid "Record LDLULDDLULLDLDD. Walk LDLLDLDDDDDDRRRR."
-msgstr "先录制 LDLULDDLULLDLDD，最后走 LDLLDLDDDDDDRRRR。"
-
-msgid "Two stars share one lens. Fold each orbit through the opposite star."
-msgstr "两颗恒星共享一枚透镜。让每条轨道折向另一颗星。"
-
-msgid "Both recorded routes must meet on L while you approach the upper exit."
-msgstr "两条录制路线需要在 L 上会合，此时你应接近上方出口。"
-
-msgid "Each portal switches stars. Follow the rings beyond the jump to return to the lens."
-msgstr "每次传送都会换到另一颗星。跳跃之后继续沿环绕行，回到透镜。"
-
-msgid "Record URRRRRDDDDLLLLDDL, then ULLLLLDDDDRRRRDDR. Walk UUUUULDDDDRUUULURU."
-msgstr "先录制 URRRRRDDDDLLLLDDL，再录制 ULLLLLDDDDRRRRDDR，最后走 UUUUULDDDDRUUULURU。"
-
 msgid "Meet at the near side of the rings. Then let one signal disappear."
 msgstr "在双环的近侧会合，再让其中一道信号消失。"
 
@@ -1245,34 +1008,7 @@ msgid "The first door needs A and B. The last needs B with A empty."
 msgstr "第一道门需要 A 与 B 同时占用，最后一道门需要 B 占用、A 空出。"
 
 msgid "End the A route at its plate. Give B one later return so it can outlast A."
-msgstr "让 A 路线在踏板处结束，B 路线再多一次返回，撑过 A 消失的那一拍。"
-
-msgid "Record LLUULLLUUU, then RRUURRRUUUUD. Walk UULLDDRRUUUUU."
-msgstr "先录制 LLUULLLUUU，再录制 RRUURRRUUUUD，最后走 UULLDDRRUUUUU。"
-
-msgid "A remote projector makes the iris solid. Send your echo along one blade and take another."
-msgstr "远处的投影器会让光圈凝实。让回声沿一片扇叶走，你走另一片。"
-
-msgid "The broken cyan corners mark a projected tile. A must be occupied before you step onto it."
-msgstr "青色断角标出投影格。踏上之前，A 必须已经有人。"
-
-msgid "If the light goes out beneath you, step off onto a solid tile. You do not need to keep it lit after crossing."
-msgstr "脚下的光消失后，可以走到实心格上。跨过去之后就能让投影熄灭。"
-
-msgid "Record UULLUULLUU. Walk UURRRRUULLLL."
-msgstr "先录制 UULLUULLUU，最后走 UURRRRUULLLL。"
-
-msgid "Three projectors, three crossings. Walk in step across the empty corridor."
-msgstr "三个投影器，三段通路。跟着回声的脚步，跨过悬空走廊。"
-
-msgid "The left corridor carries A, B, and C. Their projections cross the right corridor."
-msgstr "左侧走廊依次经过 A、B、C，对应右侧的三条投影带。"
-
-msgid "Keep both journeys in step. A whole row needs the same projector, so changing columns will not skip it."
-msgstr "让两侧逐拍同步。一整排都需要同一个投影器，换列也要经过它。"
-
-msgid "Record LLUUUUUU. Walk RRUUUUUUUU."
-msgstr "先录制 LLUUUUUU，最后走 RRUUUUUUUU。"
+msgstr "让第一道回声停在 A。让第二道回声多绕一圈，等第一道消散后再回到 B。"
 
 msgid "A powers the outer span. A and B together project the path into the core."
 msgstr "A 点亮外侧通路，A 与 B 一同投影通向核心的路。"
@@ -1283,9 +1019,6 @@ msgstr "让两道回声沿外缘走。在你进入内环之后，再次踩到 A�
 msgid "A short circuit around each upper corner can bring both echoes back for the inner span."
 msgstr "在两处上角各绕一圈，让回声再次返回，点亮内侧通路。"
 
-msgid "Record LLLLUUUUUUUURDLU, then RRRRUUUUUUUULDRU. Walk LLLLUUUUUUDDRRURDR."
-msgstr "先录制 LLLLUUUUUUUURDLU，再录制 RRRRUUUUUUUULDRU，最后走 LLLLUUUUUUDDRRURDR。"
-
 msgid "Cross to the opposite docks. A lights a way off the far dock, then both signals open the core."
 msgstr "传送到对角的船坞。A 先为另一座船坞点亮出路，再与 B 一同开启核心。"
 
@@ -1295,32 +1028,29 @@ msgstr "从右下方的传送门出发。第一次抵达 A 时，另一道回声
 msgid "Circle back to A as the second echo reaches B. Approach the core from either side on that same beat."
 msgstr "第二道回声抵达 B 时，第一道回声要绕回 A。你要在同一拍抵达核心左侧或右侧的桥头。"
 
-msgid "Record RRURRDDLLURDL, then LLULDDLUURDDR. Walk RRURDRULDDDDRRR."
-msgstr "先录制 RRURRDDLLURDL，再录制 LLULDDLUURDDR，最后走 RRURDRULDDDDRRR。"
-
-msgid "A projector makes its matching holographic tiles solid before your move. When its last occupant leaves, the light fades. You can step off a vanished tile; echoes finish their recorded routes."
-msgstr "投影器在你移动之前亮起，才能踏入对应的全息格。最后一个人离开，光就消失。你可以走出已经消失的格子，回声也会完成录下的路线。"
+msgid "A projector must be lit before you step onto its bridge. If the light goes out under you, you can still step off. Echoes always follow their recorded routes."
+msgstr "走上光桥前，要先点亮对应的投影器。如果脚下的光熄灭了，你仍能走出去。回声始终会沿录下的路线走。"
 
 msgid "Orbital Rendezvous"
 msgstr "轨道会合"
 
-msgid "Two routes can have different shapes and still reach their posts on the same beat. Record each journey, then cross while both signals are present."
-msgstr "两条路线的形状可以不同，但需要在同一拍抵达。分别录下行程，再趁两道信号同时存在时穿过门。"
+msgid "Your first echo visits A twice. The first visit helps you record a route to B.\nOn the last trip, you’ll need both plates lit together."
+msgstr "第一道回声会两次踩到 A。第一次帮你录下通往 B 的路线。\n最后一趟，你需要两块压板同时亮起。"
 
-msgid "Both wings have a recorded route."
-msgstr "两翼各有一条录制好的路线。"
+msgid "One route saved. Can you reach B without help?"
+msgstr "已录好一条路线。只靠自己能到 B 吗？"
 
-msgid "Take the short path toward the exit."
-msgstr "沿短路接近出口。"
+msgid "The gate ahead needs A. Your echo is one step away."
+msgstr "前面的门需要 A。回声还差一步。"
 
-msgid "One extra loop changes your arrival beat."
-msgstr "多绕一下，就会改变抵达的拍数。"
+msgid "A is lit. Cross now to record the route to B."
+msgstr "A 亮了。下一步过门，录下去 B 的路。"
 
-msgid "Both signals arrive together. Cross next."
-msgstr "两道信号同时抵达，下一步穿过门。"
+msgid "You’re through. Your echo has stepped off A."
+msgstr "你穿过了门。回声也离开了 A。"
 
-msgid "The rendezvous needs to last only for the crossing."
-msgstr "只需在跨过门的那一刻会合。"
+msgid "You’re on B as your echo returns to A. Save this route."
+msgstr "你到了 B，回声也回到了 A。录下这条路线吧。"
 
 msgid "Holographic Bridges"
 msgstr "全息桥"
@@ -1331,29 +1061,26 @@ msgstr "断角是一座等待点亮的桥。"
 msgid "Your echo approaches the projector."
 msgstr "回声正在接近投影器。"
 
-msgid "A is occupied. The bridge becomes solid."
-msgstr "A 已占用，桥变成了实心。"
+msgid "Your echo lit A. The bridge is solid now."
+msgstr "回声点亮了 A，光桥接通了。"
 
-msgid "Cross now. The echo fades and the light switches off beneath you."
-msgstr "这一步跨过来。回声消散，脚下的光随之熄灭。"
+msgid "The light went out under you. You can still step off."
+msgstr "脚下的光熄灭了，你还能走出去。"
 
-msgid "You can step off the vanished bridge onto solid ground."
-msgstr "你可以从消失的桥上走到实心地面。"
+msgid "You’re back on solid ground."
+msgstr "你走回了实地。"
 
 msgid "Projection requires %s"
 msgstr "投影需要 %s"
 
-msgid "The second wing opens only when the first sends a signal. Record the handoff, then bring both signals back together."
-msgstr "第二翼要等第一翼发出信号才会打开。先录下交接，再让两道信号重新会合。"
+msgid "One wing opens the other. Can the same echo help you twice?"
+msgstr "一侧的太阳帆能打开另一侧的门。同一道回声能帮你两次吗？"
 
 msgid "The A door controls entry to the right solar wing. Your B recording needs an earlier A echo."
 msgstr "A 门控制右翼入口。录制 B 路线之前，需要已有的 A 回声。"
 
-msgid "Visit A twice: once to admit the B recording, then again for the final rendezvous. Use the panel loop to time its return."
-msgstr "两次踩到 A：第一次让 B 路线进入右翼，第二次参加最后的会合。用太阳帆内部的小圈调整返回时机。"
-
-msgid "Record UUULLUULDLURDLU, then UUULLULDRRRRRRR. Walk UUULLUULDDRRRUUU."
-msgstr "先录制 UUULLUULDLURDLU，再录制 UUULLULDRRRRRRR，最后走 UUULLUULDDRRRUUU。"
+msgid "Visit A twice. First let the second recording through, then return as it reaches B. Use the loop in the panel to time your return."
+msgstr "让第一道回声踩两次 A。第一次让你录出第二条路线，第二次要和另一道回声到达 B 的时间对上。可以在太阳帆里绕一圈。"
 
 msgid "The outer moon sends two signals in sequence. Open the inner crossing, then light the far tip."
 msgstr "月亮外缘依次发出两道信号。先打开内侧通道，再点亮远端月尖。"
@@ -1364,32 +1091,23 @@ msgstr "A 打开内弧的两个入口，B 控制下方月尖。外缘的小口�
 msgid "Let the echo leave A for B after you enter the inner curve. One circuit around the lower pocket brings B back at the right moment."
 msgstr "进入内弧后，让回声离开 A 去往 B。在下方口袋绕一圈，B 就能在你抵达时再次亮起。"
 
-msgid "Record LDLLLLLDLDDDDRDLURD. Walk LDLULLDRDLDDDDDDRRRR."
-msgstr "先录制 LDLLLLLDLDDDDRDLURD，最后走 LDLULLDRDLDDDDDDRRRR。"
-
 msgid "Two isolated stars feed a shared exit. Only their paired portals can carry a recording between the orbits."
 msgstr "两颗分离的恒星共同点亮出口。录制路线必须借成对的传送环，才能跨越轨道。"
 
 msgid "The central shortcut is gone. Both approaches to the exit need A and B; find which portal exit leads toward each post."
-msgstr "中央没有捷径。出口两侧都需要 A 与 B，先找出每个传送出口分别通向哪处踏板。"
+msgstr "中央没有捷径。出口两侧都需要 A 与 B，先找出每个传送出口分别通向哪处压板。"
 
 msgid "A portal landing does not bounce you back. Walk off the ring before entering it again to choose your next orbit."
 msgstr "到达传送出口不会立刻传回。先走出传送环，再次进入它，才能选择下一段轨道。"
 
-msgid "Record LULLLLDUUU, then LULLLLDDDU. Walk LULLLLLLLLLU."
-msgstr "先录制 LULLLLDUUU，再录制 LULLLLDDDU，最后走 LULLLLLLLLLU。"
-
-msgid "One recording powers the upper blade. A second crosses that light to become the projector for the central iris."
-msgstr "一道录制点亮上方扇叶，第二道借光穿过，成为中央光圈的投影器。"
+msgid "Your first echo lights the upper bridge. Cross it on your second recording and step on B to light the way to the centre."
+msgstr "第一道回声点亮上方的桥。录第二段时，过桥踩住 B，就能点亮通往中心的路。"
 
 msgid "A powers the two approaches to B. B powers every entrance to the core. You cannot record the B route first."
 msgstr "A 点亮通往 B 的两条路，B 点亮核心的全部入口。B 路线无法最先录制。"
 
-msgid "Record A, then use that echo to reach B. On the final round, the B echo remembers its crossing even after A has faded."
-msgstr "先录制 A，再借它的回声抵达 B。最后一轮，A 即使已经消散，B 回声仍会重走录下的跨越。"
-
-msgid "Record UULLUULUULDRUL, then UULLUULUURRRUURR. Walk UULLUULULURDLDRRRR."
-msgstr "先录制 UULLUULUULDRUL，再录制 UULLUULUURRRUURR，最后走 UULLUULULURDLDRRRR。"
+msgid "Record the crossing while A is lit. Your second echo will retrace it even if the light goes out."
+msgstr "趁 A 亮着录下过桥的路线。就算光熄灭了，第二道回声也能照样过桥。"
 
 msgid "The projector order and the crossing order disagree. Rewrite the echo route so the right light arrives first."
 msgstr "投影器的顺序与光桥的顺序并不相同。调整回声路线，让正确的光先抵达。"
@@ -1397,11 +1115,8 @@ msgstr "投影器的顺序与光桥的顺序并不相同。调整回声路线，
 msgid "The bridges ask for B, then A, then C. Walking straight past A, B, and C cannot open them in that order."
 msgstr "光桥依次需要 B、A、C。直接沿 A、B、C 向上走，无法按这个顺序点亮它们。"
 
-msgid "Reach B first, return to A, then head toward C. Use the solid landing rows to adjust your own arrival beat."
-msgstr "先去 B，回到 A，再前往 C。利用光桥之间的实心平台调整自己的抵达拍数。"
-
-msgid "Record LLUUUUDDUUUU. Walk RRUULRUUUULRUU."
-msgstr "先录制 LLUUUUDDUUUU，最后走 RRUULRUUUULRUU。"
+msgid "Walk past A to B, double back to A, then head for C. Use the landings between bridges to time your crossings."
+msgstr "录制时，经过 A 继续走到 B，折回 A，再往 C 走。过桥时，在两段桥之间的平台上调整拍数。"
 
 msgid "This route no longer matches the room. Begin a new route."
 msgstr "原来的路线已不适用于这一关，请从起点重新规划。"
@@ -1413,10 +1128,7 @@ msgid "Both doors need A. A recording that ends on its first visit leaves the fa
 msgstr "两扇门都需要 A。录制在第一次抵达时结束，远处的门就无法打开。"
 
 msgid "The small square beside A returns to the plate four beats later. Match that return to the far leaf tip."
-msgstr "A 旁边的小圈会在四拍后回到踏板，让这次返回与你抵达远端叶尖的时机吻合。"
-
-msgid "Record UUUUURDLU. Walk UUUURRRRRR."
-msgstr "先录制 UUUUURDLU，最后走 UUUURRRRRR。"
+msgstr "沿 A 旁的小方环走一圈，四拍后就能回到压板。让回声回到 A 时，你刚好走到远处的叶尖。"
 
 msgid "Two side buds feed one flower. Open the stem with A, then time the upper loop for B."
 msgstr "两侧花苞为一朵花传递信号。先借 A 进入花茎，再绕过上方花心等待 B。"
@@ -1427,9 +1139,6 @@ msgstr "A 打开中央花茎，B 打开花尖。外围枝条无法绕过这两�
 msgid "After the echo leaves A, it still has to cross the lower branch and reach B. Use a circuit inside the flower to meet it."
 msgstr "回声离开 A 后，还要经过下方枝条抵达 B。你可以在花心绕一圈，让两边的抵达时机吻合。"
 
-msgid "Record UULLLUDRRRRRRUU. Walk UULLRRUUULDRRULU."
-msgstr "先录制 UULLLUDRRRRRRUU，最后走 UULLRRUUULDRRULU。"
-
 msgid "Two curling waves share a narrow crest. One voice admits you; both voices lift the last door."
 msgstr "两道卷曲的海浪共用一处浪尖。先借一道声音进入，再让两道声音同时推开最后的门。"
 
@@ -1439,11 +1148,8 @@ msgstr "下方的门需要 A，上方的门需要 A 与 B，因此必须再次�
 msgid "Let the left echo loop through its curl and return to A while the right echo reaches B. The small lower bay gives you a route to the first door."
 msgstr "让左侧回声绕过浪卷返回 A，右侧回声同时抵达 B。下方的小湾可用于调整你抵达第一扇门的时机。"
 
-msgid "Record ULLUULLRULD, then ULDRURRUURR. Walk ULDLURRUUUUU."
-msgstr "先录制 ULLUULLRULD，再录制 ULDRURRUURR，最后走 ULDLURRUUUUU。"
-
 msgid "Two arcs approach an eclipse. Meet the separate posts first, then bring both reflections to the upper lens."
-msgstr "两道弧线接近日蚀。先抵达分开的踏板，再让两道影子在上方透镜会合。"
+msgstr "两道弧线接近日蚀。先抵达分开的压板，再让两道影子在上方透镜会合。"
 
 msgid "A and B open the inner chamber together. Its exit needs two echoes on L; a single reflection is not enough."
 msgstr "A 与 B 同时打开内部空间，出口则需要两道回声站在 L 上，一道影子不足以打开它。"
@@ -1451,24 +1157,14 @@ msgstr "A 与 B 同时打开内部空间，出口则需要两道回声站在 L �
 msgid "Send the echoes around opposite sides of the ring. While they move inward toward L, take the small loop inside the eclipse."
 msgstr "让回声沿圆环两侧走。它们向 L 会合时，你绕过日蚀内部的小圈。"
 
-msgid "Record LLULUUUURURRU, then RRURUUUULULLU. Walk LDRRULUUULDRUU."
-msgstr "先录制 LLULUUUURURRU，再录制 RRURUUUULULLU，最后走 LDRRULUUULDRUU。"
-
 msgid "Two eddies share one channel. Let the first echo open the far crest before they light the exit together."
 msgstr "两道涡流共用一条水道。先让一道回声打开对岸浪尖，再一起点亮出口。"
-
 
 msgid "B sits beyond the A door. The last crossing needs B and C together."
 msgstr "B 位于 A 控制的门后，最后一步需要 B 与 C 同时亮起。"
 
-
 msgid "Pass A on your way to C. Record the other tide with that echo present; either lower loop can adjust your approach to the central channel."
 msgstr "前往 C 时先经过 A。保留这道回声，再录制另一道涡流；下方两条环路都可以调整你进入中央水道的时机。"
-
-
-msgid "Record UUUULLULU, then UUUURRURU. Walk UUUULRUUUU."
-msgstr "先录制 UUUULLULU，再录制 UUUURRURU，最后走 UUUULRUUUU。"
-
 
 msgid "The sandglass has two banks. Turn the switch as your other self passes the narrow waist, then restore the lower fan."
 msgstr "沙漏里有两组桥。让另一个自己穿过细腰，再切换回来，铺好下方展开的沙面。"
@@ -1479,24 +1175,14 @@ msgstr "细腰需要 b，下方所有路径都要跨过 a，因此只踩一次�
 msgid "Circle the small square beside the diamond. Its second pulse should arrive after the waist crossing and before the lower fan."
 msgstr "绕过菱形旁的小方环。第二次切换要落在穿过细腰之后、进入下方沙面之前。"
 
-msgid "Record RDRRRULD. Walk RDRDRDDLDDDR."
-msgstr "先录制 RDRRRULD，最后走 RDRDRDDLDDDR。"
-
 msgid "Two sides of a lantern meet at L. Turn the arrow on the way in, then send the echo back to switch the wick."
 msgstr "灯笼两侧在 L 会合。进入时让单向门反向，再让回声返回开关，切换灯芯的桥。"
-
 
 msgid "The left switch raises b. Crossing its arrow toward L opens the way back; the return visit raises a."
 msgstr "左侧开关升起 b。朝 L 穿过单向门后，回头的路才会打开；返回开关可升起 a。"
 
-
 msgid "Record the left frame, ending one step beyond the lens on the switch. Approach from the right yourself: meet at L, then climb while the echo goes back."
 msgstr "沿左侧灯框录制，经过透镜后返回开关结束。你从右侧接近，在 L 会合后向上走，回声则往回走。"
-
-
-msgid "Record LLULUUUURURRL. Walk RRURUUUULULLUUU."
-msgstr "先录制 LLULUUUURURRL，最后走 RRURUUUULULLUUU。"
-
 
 msgid "A moth opens its wings in three movements: both lights, only B, then only A."
 msgstr "夜蛾分三次展开翅膀：两盏灯同时亮起，只留下 B，再只留下 A。"
@@ -1506,9 +1192,6 @@ msgstr "身体中央依次需要 A 与 B、B 亮且 A 空、A 亮且 B 空。过
 
 msgid "Use a four-step circle in the left wing and a two-step return in the right. B should finish before A comes back."
 msgstr "左翅绕四步的小圈，右翅用两步返回。B 应在 A 再次回来之前结束。"
-
-msgid "Record UULLLUUUURDLU, then UURRRUUUUDU. Walk UULDLURRUUUUUU."
-msgstr "先录制 UULLLUUUURDLU，再录制 UURRRUUUUDU，最后走 UULDLURRUUUUUU。"
 
 msgid "Previous"
 msgstr "上一条"
@@ -1557,6 +1240,12 @@ msgstr "时间轴"
 
 msgid "Timeline (Space)"
 msgstr "时间轴（空格）"
+
+msgid "A lit up earlier. Press Space to see when."
+msgstr "刚才 A 亮过。按空格键看看是哪一拍。"
+
+msgid "A lit up earlier. Tap Beat to see when."
+msgstr "刚才 A 亮过。点拍数看看是哪一拍。"
 
 msgid "Previous Beat"
 msgstr "上一拍"
@@ -1612,11 +1301,11 @@ msgstr "拖动轨道，预览每一拍。"
 msgid "Editing · Pause to cancel"
 msgstr "编辑中 · 可在暂停菜单取消"
 
-msgid "Tap the beat counter to preview or edit routes. Tap a gate to mark its open beats."
-msgstr "轻点节拍数，预览或编辑路线。点选一扇门，时间轴上会标出它开启的节拍。"
+msgid "Tap the beat counter to preview or edit routes. Tap a gate to mark when its plates are ready. Check the arrow on one-way gates."
+msgstr "点拍数可预览或编辑路线。点门可标出压板满足条件的拍数。过单向门还要看箭头方向。"
 
-msgid "Space opens the timeline. Click a gate to mark its open beats, or press I to cycle through mechanisms."
-msgstr "按空格键打开时间轴。点击门查看开启的节拍，或按 I 依次查看机关。"
+msgid "Space opens the timeline. Click a gate to mark when its plates are ready. Check the arrow on one-way gates. Press I to inspect each device."
+msgstr "按空格键打开时间轴。点门可标出压板满足条件的拍数。过单向门还要看箭头方向。按 I 依次查看机关。"
 
 msgid "Pendulum"
 msgstr "钟摆"
@@ -1625,16 +1314,13 @@ msgid "Trace the outer arc from either side. Each crossing needs a different pai
 msgstr "沿左右任意一边的外弧上行。每次通过，都要点亮不同的一对压板。"
 
 msgid "One echo swings between A and B. Its first visit opens a current that can carry the other echo up to C."
-msgstr "让一道回声在 A、B 间摆动。第一次踩下压板时，另一道回声就能乘水流上行，前往 C。"
+msgstr "让一道回声在 A、B 之间摆动。第一次踩下压板时，另一道回声就能沿疾行道上行，前往 C。"
 
 msgid "For the left arc, light B and C at the first gate, then A and C at the hologram. Leave C through the portal to reunite on A and B."
 msgstr "走左弧时，先用 B 和 C 开门，再用 A 和 C 点亮投影桥。随后从 C 走进传送门，回到底部同时点亮 A 和 B。"
 
 msgid "Try A on beat 5, B on 9 and A on 13. The second echo circles back to C on 13. Give it four more beats to reach B."
 msgstr "第一道回声在第 5 拍到 A，第 9 拍到 B，第 13 拍回 A。第二道回声在第 13 拍绕回 C，再用四拍抵达 B。"
-
-msgid "Record LLDDDRRRRLLLLLDRU, then LDLUUUURDRULDDDRR. Walk LDLDLUUULUUURURURR."
-msgstr "先录制 LLDDDRRRRLLLLLDRU，再录制 LDLUUUURDRULDDDRR，最后走 LDLDLUUULUUURURURR。"
 
 msgid "Caldera"
 msgstr "火山口"
@@ -1649,13 +1335,10 @@ msgid "Reach A and B together on beats 12, 18 and 22. On beat 18, have the third
 msgstr "第 12、18、22 拍都要同时踩下 A 和 B。第 18 拍，让第三道回声抵达 C，你则回到起点。"
 
 msgid "Cross the lower arrow on beat 20, just as the first echo hits the switch. The side arrows now point into the currents."
-msgstr "第 20 拍，你穿过下方箭头，第一道回声同时踩下开关。两侧的箭头随即转向，通往水流。"
+msgstr "第 20 拍，你穿过下方箭头，第一道回声同时踩下开关。两侧的箭头随即转向，通往疾行道。"
 
 msgid "End the first recording on A at beat 22. On beat 24, the other two echoes meet on L while A stays empty."
 msgstr "第 22 拍，在 A 上结束第一段录制。第 24 拍，另外两道回声在 L 会合，此时 A 必须空着。"
-
-msgid "Record LLLULULUUURDDDLUURDLUR, then RRRURURUUULDRDDLUURDLUUU, then LLLULULURUUURURURRRRDRDR. Walk LLLULULUURDDDRDRRRUULULRD."
-msgstr "先录制 LLLULULUUURDDDLUURDLUR，再录制 RRRURURUUULDRDDLUURDLUUU，再录制 LLLULULURUUURURURRRRDRDR，最后走 LLLULULUURDDDRDRRRUULULRD。"
 
 msgid "Astrolabe"
 msgstr "星盘"
@@ -1666,17 +1349,14 @@ msgstr "三根指针绕着同一面星盘转动。点亮西侧的桥，打开东
 msgid "The bridge to C needs A and B together. Only the portal lets the two outer paths line up."
 msgstr "通往 C 的桥需要同时踩住 A 和 B。借助传送门，外圈的两条路线才能在同一拍抵达。"
 
-msgid "After opening the bridge, meet both outer echoes on L as the third arrives at C. Use the small lower ring to time your own approach."
-msgstr "点亮桥后，让外圈的两道回声在 L 会合，同时让第三道回声到达 C。你可以绕下方的小环，调整自己抵达东侧的时机。"
+msgid "Have the two outer echoes meet on L as the third reaches C. Use the small lower loop to time your arrival at the east gate."
+msgstr "点亮桥后，让外圈的两道回声在 L 会合，同时让第三道回声到达 C。你可以绕下方的小环，调整自己抵达东门的时机。"
 
-msgid "For the upper arc, reach A and B on beat 23, meet on L on beat 27, then return to A and B on beat 33. End the third route at C on beat 27."
-msgstr "走上弧时，在第 23 拍同时踩下 A 和 B，第 27 拍在 L 会合，第 33 拍回到 A 和 B。第三道回声在第 27 拍抵达 C 后结束。"
+msgid "For the upper arc, have the first two echoes light A and B on beat 23, meet on L on 27 and return to A and B on 33. End the third route on C at beat 27."
+msgstr "走上弧时，让前两道回声第 23 拍同时踩下 A 和 B，第 27 拍在 L 会合，第 33 拍回到 A 和 B。第三道回声在第 27 拍到 C 后结束。"
 
-msgid "The lower arc needs A and C with B empty. End one echo at the lens and take a loop back to C."
-msgstr "走下弧时，A 和 C 要同时亮起，B 要空着。让一道回声在透镜处结束，第三道回声绕一圈回到 C。"
-
-msgid "Record LLULULULUUUUUURURURUUULDURDULDRUL, then RRURURURUURULUUULULULULDDLDURURUL, then RRURULULLLLDDLULULUULURRRRU. Walk LLULURURRRRDDLDRURURURUURULLLULLLD."
-msgstr "先录制 LLULULULUUUUUURURURUUULDURDULDRUL，再录制 RRURURURUURULUUULULULULDDLDURURUL，再录制 RRURULULLLLDDLULULUULURRRRU，最后走 LLULURURRRRDDLDRURURURUURULLLULLLD。"
+msgid "The lower arc needs A and C lit and B empty. End the second recording on L. Give the third echo a loop back to C."
+msgstr "走下弧时，A 和 C 要同时亮起，B 要空着。让第二道回声在 L 结束，第三道回声绕一圈回到 C。"
 
 msgid "Open"
 msgstr "开启"
@@ -1734,3 +1414,72 @@ msgstr "可走"
 
 msgid "Tap a gate or bridge to track it."
 msgstr "点选门或桥，查看开启的节拍。"
+
+msgid "Both echoes start over. Head for the lower gate."
+msgstr "两道回声一起出发。去下方的门。"
+
+msgid "The first echo heads left. The second heads right."
+msgstr "第一道回声向左，第二道向右。"
+
+msgid "A opens the way for the second echo again."
+msgstr "A 又为第二道回声打开了门。"
+
+msgid "A goes dark. Will your first echo return?"
+msgstr "A 熄灭了。第一道回声还会回来吗？"
+
+msgid "A and B are both lit. Cross on your next move."
+msgstr "A 和 B 同时亮了，下一步就能过门。"
+
+msgid "That second visit to A got you through."
+msgstr "正是第二次踩住 A，才让你过了门。"
+
+msgid "You’re in the outlined square. Room cleared."
+msgstr "你走进了空心方框，过关了。"
+
+msgid "The right arc has the same shape. Which pair of plates opens its first gate?"
+msgstr "右弧的形状和左弧一样。哪两块压板能打开右边的第一扇门？"
+
+msgid "Light A and C at the right gate, then B and C at the bridge. The echo on C can take the portal back to A."
+msgstr "走右弧时，先点亮 A 和 C 开门，再点亮 B 和 C 过桥。让 C 上的回声借传送门回到 A。"
+
+msgid "Send the first echo to B on beat 5, A on 9 and B on 13. Visit C on beats 9 and 13 with the second echo, then reach A on 17."
+msgstr "让第一道回声第 5 拍去 B，第 9 拍去 A，第 13 拍回 B。第二道回声第 9、13 拍都去 C，第 17 拍到 A。"
+
+msgid "Study the gate below the exit. After the meeting on L, which echo can afford to fade?"
+msgstr "看看出口下方的门。在 L 会合之后，哪一道回声可以消散了？"
+
+msgid "Keep the meeting on beat 27. Let the second echo fade on 28. On beat 33 the first echo must be back on A and the third on C."
+msgstr "仍然在第 27 拍会合。让第二道回声在第 28 拍消散。第 33 拍，第一道回声要回到 A，第三道回声要回到 C。"
+
+msgid "Try from the Left"
+msgstr "试试左侧入口"
+
+msgid "Try from the Right"
+msgstr "试试右侧入口"
+
+msgid "Try from Above"
+msgstr "试试上方入口"
+
+msgid "Try from Below"
+msgstr "试试下方入口"
+
+msgid "Optional · Enter from the left"
+msgstr "可选挑战 · 从左侧抵达终点"
+
+msgid "Optional · Enter from the right"
+msgstr "可选挑战 · 从右侧抵达终点"
+
+msgid "Optional · Enter from above"
+msgstr "可选挑战 · 从上方抵达终点"
+
+msgid "Optional · Enter from below"
+msgstr "可选挑战 · 从下方抵达终点"
+
+msgid "Can you reach the exit from the other side?"
+msgstr "能从另一侧抵达终点吗？"
+
+msgid "Both entrances found"
+msgstr "两侧入口都走通了"
+
+msgid "Two entrances. Can you find both?"
+msgstr "出口有两条路，你能都找到吗？"
