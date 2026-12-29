@@ -42,6 +42,8 @@ Press **I** to select the gate, then **Space** to open the timeline. Step left t
 
 ## A short playtest
 
+[Print the observer sheet](Playtest.pdf) for five first-time players. Use page 1 for Chinese or page 2 for English. Click a room name or scan its code to open the game. Keep the sheet out of view because it includes the answers.
+
 If the aim is to learn where players get stuck, save the clips for the end. Start at the first room, watch without offering directions, then try the second room and Hush. Note the device, the language, which hints they opened and the first moment they asked for help.
 
 | Room | Watch for | Ask after the attempt |
