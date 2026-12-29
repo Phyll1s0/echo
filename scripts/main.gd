@@ -139,6 +139,8 @@ func _adapt_layout() -> void:
 	var hint_round: int = route_hint.selected_round if is_instance_valid(route_hint) else -1
 	var timeline_actor: int = timeline.actor if is_instance_valid(timeline) else 0
 	var timeline_beat: int = timeline.preview.tick() if is_instance_valid(timeline) else -1
+	var pinned: Dictionary = board.selection if screen == "game" and is_instance_valid(board) else {}
+	var preview_pin: Dictionary = timeline.board.selection if previous_modal == "timeline" else {}
 	var previous_guide_page := guide_page
 	var previous_guide_step: int = guide_demo.step_index if is_instance_valid(guide_demo) else 0
 	var previous_guide_playing: bool = guide_demo.playing if is_instance_valid(guide_demo) else false
@@ -147,11 +149,16 @@ func _adapt_layout() -> void:
 		"home": show_home()
 		"chapters": show_chapters()
 		"rooms": show_rooms(ambient.chapter)
-		"game": _show_game()
+		"game":
+			_show_game()
+			board.selection = pinned
+			_refresh()
 	room_return = return_page
 	match previous_modal:
 		"hint": _show_hint_sheet(hint_round)
-		"timeline": show_timeline(timeline_actor, timeline_beat)
+		"timeline":
+			show_timeline(timeline_actor, timeline_beat)
+			timeline.pin(preview_pin)
 		"settings": show_settings()
 		"pause": show_pause()
 		"help": show_help()
@@ -478,8 +485,8 @@ func _show_game(introduce: bool = false) -> void:
 	pause.accessibility_name = tr("Pause")
 	pause.tooltip_text = tr("Pause (Esc)")
 	var hud := HBoxContainer.new()
-	# Keep the full height for large Extra boards on a landscape phone.
-	if session.level.chapter == EXTRA and touch_landscape() and size.y < 500:
+	# Share the header on short screens so the inspection line never crowds the board.
+	if touch_landscape() and (size.y < 360 or (session.level.chapter == EXTRA and size.y < 500)):
 		top.add_child(hud)
 	else:
 		body.add_child(hud)
@@ -504,9 +511,11 @@ func _show_game(introduce: bool = false) -> void:
 	var arena := BoxContainer.new()
 	arena.vertical = not touch_landscape()
 	arena.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	arena.add_theme_constant_override("separation", 14)
+	arena.add_theme_constant_override("separation", 6 if compact_ui() and arena.vertical else 14)
 	body.add_child(arena)
 	var playfield := VBoxContainer.new()
+	# Reserve a single line so inspecting a mechanism never moves it out from under a finger.
+	if compact_ui(): playfield.add_theme_constant_override("separation", 0)
 	playfield.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	playfield.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	arena.add_child(playfield)
@@ -519,7 +528,7 @@ func _show_game(introduce: bool = false) -> void:
 	board.resized.connect(_refresh_gate_caption)
 	message_label = text_label("", 14 if compact_ui() else 18, ink, HORIZONTAL_ALIGNMENT_CENTER)
 	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	message_label.custom_minimum_size.y = 24 if compact_ui() else 38 * ui_scale()
+	message_label.custom_minimum_size.y = 20 if compact_ui() else 38 * ui_scale()
 	message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	playfield.add_child(message_label)
 	var controls := BoxContainer.new()
@@ -732,13 +741,16 @@ func _refresh() -> void:
 	beat_label.text = tr("Beat %02d") % session.tick()
 	_refresh_gate_caption()
 	message_label.text = tr(status_text)
-	message_label.visible = not compact_ui() or not status_text.is_empty()
+	if status_text.is_empty() and not board.selection.is_empty():
+		message_label.text = board.inspection.describe(session, board.selection)
 	if status_text.begins_with("Projection requires "):
 		message_label.text = tr("Projection requires %s") % status_text.trim_prefix("Projection requires ")
 	if status_text.begins_with("Gate requires "):
 		message_label.text = _gate_caption(status_text.trim_prefix("Gate requires "))
 	elif status_text.begins_with("Gate needs empty "):
 		message_label.text = tr("Gate needs empty %s") % status_text.trim_prefix("Gate needs empty ")
+	if board.selected_gate >= 0 and (board.selection.has("turn") or Puzzle.LENS in session.gates[board.selected_gate].requires):
+		message_label.text = board.inspection.describe(session, board.selection)
 	seal_button.disabled = not session.can_seal()
 	undo_button.disabled = not session.can_undo()
 	board.show_routes = store.data.paths
@@ -762,8 +774,9 @@ func try_move(delta: Vector2i) -> void:
 	if not session.move(delta):
 		var blocked: Dictionary = session.resolve_move(delta)
 		status_text = blocked.reason
-		if status_text.begins_with("Projection requires "):
-			board.selected_projection = blocked.blocked_cell
+		board.inspect_blocked(blocked)
+		if board.selected_gate >= 0 or board.selection.has("turn") or board.selection.has("lava"):
+			status_text = ""
 		_refresh()
 		return
 	status_text = ""
@@ -784,12 +797,12 @@ func _animation_done() -> void:
 func seal_route() -> void:
 	if screen != "game" or modal != null:
 		return
+	board.clear_inspection()
 	if not session.seal():
 		status_text = "Take a step first." if session.tick() == 0 else "All echo slots are full. You can edit your last echo."
 		_refresh()
 		return
 	board.cancel_animation()
-	board.clear_inspection()
 	status_text = ""
 	_play("record")
 	ambient.on_seal()
@@ -810,6 +823,7 @@ func restart_room() -> void:
 
 func edit_last() -> void:
 	ambient.stop_feedback()
+	board.clear_inspection()
 	if not session.edit_origin.is_empty():
 		if session.cancel_edit():
 			board.cancel_animation()
@@ -849,11 +863,13 @@ func show_timeline(actor: int = 0, beat: int = -1) -> void:
 func _edit_timeline(actor: int, beat: int) -> void:
 	if modal_kind != "timeline" or not session.edit_from(actor, beat): return
 	_close_modal()
+	board.clear_inspection()
 	status_text = "Editing · Pause to cancel"
 	_save_session()
 	_refresh()
 
 func next_hint() -> void:
+	board.clear_inspection()
 	# Once revealed, the worked route stays one tap away throughout this attempt.
 	hint_index = mini(hint_index + 1, session.level.hints.size())
 	if modal_kind == "hint" or compact_ui() or touch_controls or hint_index == session.level.hints.size():
@@ -1277,7 +1293,7 @@ func _close_chapter_guide() -> void:
 
 func show_help() -> void:
 	var back: Callable = show_settings
-	var timeline_tip := tr("Tap the beat counter to preview or edit any route." if touch_controls else "Press Space to preview or edit a route on the timeline.")
+	var timeline_tip := tr("Tap the beat counter to preview or edit routes. Tap a gate to mark its open beats." if touch_controls else "Space opens the timeline. Click a gate to mark its open beats, or press I to cycle through mechanisms.")
 	var silence: bool = screen == "game" and session.gates.any(func(gate): return not gate.vacant.is_empty())
 	if screen == "game" and (not session.projections.is_empty() or silence or session.lava_groups > 0 or not session.turnstiles.is_empty() or not session.switches.is_empty() or session.plates.has(Puzzle.LENS) or not session.portals.is_empty() or not session.currents.is_empty()):
 		var rules := PackedStringArray(["Choose a direction each beat. Tap Leave an Echo to record your route. Undo takes back a beat; Pause offers hints and Restart Room." if touch_controls else "Choose a direction each beat. Press Enter to leave an echo. Z undoes a beat. R restarts the room and clears all echoes."])
@@ -1434,6 +1450,7 @@ func _input(event: InputEvent) -> void:
 			KEY_T: toggle_routes()
 			KEY_H: next_hint()
 			KEY_SPACE: show_timeline()
+			KEY_I: board.cycle_inspection()
 			KEY_ESCAPE: show_pause()
 			_: return
 	elif screen == "rooms" and code == KEY_ESCAPE:

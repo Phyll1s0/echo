@@ -36,6 +36,7 @@ run([godot, "--headless", "--path", ".", "--script", "tests/test_progress.gd"], 
 run([godot, "--headless", "--path", ".", "--script", "tests/test_timeline_rules.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_atmosphere.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_timeline.gd"], "0 failures.")
+run([godot, "--headless", "--path", ".", "--script", "tests/test_inspection.gd"], "0 failures.")
 ui_args = ([godot] if args.visual else [godot, "--headless"]) + [
     "--path", ".", "--script", "tests/test_ui.gd"]
 if args.visual:

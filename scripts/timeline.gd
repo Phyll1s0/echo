@@ -36,6 +36,7 @@ var _paper: Color
 var _accent: Color
 var _marks: Array[Dictionary] = []
 var _trips: Array = []
+var _open_beats: Array[int] = []
 
 func configure(ui, selected: int, at: int) -> void:
 	preview = Preview.new(ui.session)
@@ -54,7 +55,9 @@ func configure(ui, selected: int, at: int) -> void:
 	board.set_colors(colors)
 	board.motion = false
 	add_child(board)
-	board.mouse_filter = MOUSE_FILTER_IGNORE
+	board.inspect_only = true
+	board.selection = ui.board.selection
+	board.inspection_changed.connect(func(_message): _refresh())
 	board.custom_minimum_size = Vector2.ZERO
 	board.draw.connect(_mark_actor)
 	title = ui.text_label("Timeline", 22)
@@ -88,6 +91,11 @@ func configure(ui, selected: int, at: int) -> void:
 	actor = clampi(selected, 0, _trips.size() - 1)
 	if at >= 0: preview.seek(at)
 	_layout()
+	_refresh()
+
+## Restore a preview selection after a layout change without touching the live board.
+func pin(target: Dictionary) -> void:
+	board.selection = target
 	_refresh()
 
 func _events(steps: Array) -> Dictionary:
@@ -155,6 +163,7 @@ func _layout() -> void:
 	_span = mini(preview.last_beat, maxi(1, floori(track_width / (9.0 * _scale))))
 	_dx = track_width / maxi(1, _span)
 	_follow_cursor()
+	_update_open_beats()
 	y += height
 	_place(caption, x, y, w, caption_h, 13 if short else 14)
 	y += caption_h
@@ -165,6 +174,34 @@ func _layout() -> void:
 
 func _follow_cursor() -> void:
 	_first = clampi(_first, maxi(0, preview.tick() - _span), mini(preview.tick(), preview.last_beat - _span))
+
+# Only sample the visible range of the detached replay. Occupancy at beat t
+# powers a gate for the move leaving that beat. No future player steps are assumed.
+func _update_open_beats() -> void:
+	_open_beats.clear()
+	if board.inspection.active(preview, board.selection) == null: return
+	var cursor := preview.tick()
+	for t in range(_first, _first + _span + 1):
+		preview.seek(t)
+		if board.inspection.active(preview, board.selection):
+			_open_beats.append(t)
+	preview.seek(cursor)
+
+func _draw_open_beats() -> void:
+	if _open_beats.is_empty(): return
+	var label := tr("Opens")
+	if board.selection.has("turn"): label = tr("Lit")
+	if board.selection.has("lava"): label = tr("Safe")
+	if board.selection.has("plate"): label = tr("On")
+	_text(label, Vector2(27, 9) * _scale, 12, _accent)
+	var radius := minf(2.8 * _scale, _dx * 0.29)
+	var last := -2
+	for t in _open_beats:
+		var dot := Vector2(point_for(0, t).x, 20 * _scale)
+		if last == t - 1:
+			tracks.draw_line(dot - Vector2(_dx, 0), dot, _accent, 2 * _scale, true)
+		tracks.draw_circle(dot, radius, _accent, true, -1, true)
+		last = t
 
 func point_for(index: int, time: int) -> Vector2:
 	return Vector2(_left + (time - _first) * _dx, 20 * _scale + (index + 0.5) * _dy)
@@ -180,6 +217,7 @@ func _draw_tracks() -> void:
 	var stride := maxi(1, ceili(34 * _scale / _dx))
 	var cursor := point_for(0, t).x
 	tracks.draw_line(Vector2(cursor, 19 * _scale), Vector2(cursor, tracks.size.y - 3), Color(_accent, 0.50), 1.4, true)
+	_draw_open_beats()
 	for i in range(_first, _first + _span + 1):
 		if i == t or (i % stride == 0 and absi(i - t) >= stride):
 			_text(str(i), Vector2(point_for(0, i).x, 9 * _scale), 12, _accent if i == t else _muted)
@@ -255,7 +293,8 @@ func _scrub(event: InputEvent) -> void:
 			return
 		if _pointer != -1: return
 		_pointer = id
-		actor = clampi(floori((event.position.y - 20 * _scale) / _dy), 0, _trips.size() - 1)
+		if event.position.y > 23 * _scale:
+			actor = clampi(floori((event.position.y - 20 * _scale) / _dy), 0, _trips.size() - 1)
 	if _pointer != id: return
 	if event.position.x >= _left - 10 * _scale:
 		preview.seek(_first + roundi((event.position.x - _left) / _dx))
@@ -281,6 +320,8 @@ func handle_key(code: Key) -> bool:
 			_refresh()
 		KEY_HOME: step(-preview.last_beat)
 		KEY_END: step(preview.last_beat)
+		KEY_I:
+			if not _confirming: board.cycle_inspection()
 		KEY_ENTER, KEY_KP_ENTER:
 			var focus := get_viewport().gui_get_focus_owner()
 			if focus != null and focus is Button: return false
@@ -298,6 +339,7 @@ func _request_edit() -> void:
 		edit_requested.emit(actor, preview.tick())
 		return
 	_confirming = true
+	board.mouse_filter = MOUSE_FILTER_IGNORE
 	edit.hide()
 	confirm.show()
 	cancel.show()
@@ -309,9 +351,11 @@ func _commit() -> void:
 
 func _refresh() -> void:
 	_confirming = false
+	board.mouse_filter = MOUSE_FILTER_STOP
 	confirm.hide()
 	cancel.hide()
 	_follow_cursor()
+	_update_open_beats()
 	var t := preview.tick()
 	prev.disabled = t == 0
 	next.disabled = t == preview.last_beat
@@ -328,12 +372,18 @@ func _refresh() -> void:
 		_: detail = tr("Plate %s") % _marks[actor][t]
 	if actor > 0 and t >= _trips[actor].size():
 		detail = tr("Echo %d has faded.") % actor
-	if t > _now:
+	var inspecting := not board.selection.is_empty()
+	room.text = tr("Echoes only") if inspecting and t > _now else tr(preview.level.title)
+	if inspecting:
+		caption.text = board.inspection.describe(preview, board.selection)
+	elif t > _now:
 		caption.text = tr("Echoes only") + ("   ·   " + detail if detail else "")
 	elif preview.last_beat == 0:
 		caption.text = tr("Take a step to begin your timeline.")
 	elif detail:
 		caption.text = detail
+	elif not preview.gates.is_empty() or not preview.projections.is_empty():
+		caption.text = tr("Tap a gate or bridge to track it.")
 	else:
 		caption.text = tr("Drag a route to preview a beat.")
 	tracks.accessibility_name = (tr("You") if actor == 0 else tr("Echo %d") % actor) + "   " + beat.text

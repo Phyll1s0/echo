@@ -24,11 +24,19 @@ var show_routes := false
 var path_opacity := 0.5
 var motion := true
 var move_seconds := 0.13
-var selected_plate := ""
-var selected_switch := VOID_CELL
-var selected_portal := VOID_CELL
-var selected_gate := -1
-var selected_projection := VOID_CELL
+var inspection := preload("res://scripts/inspection.gd").new()
+var inspect_only := false
+var selection: Dictionary = {}
+var selected_plate: String:
+	get: return selection.get("plate", "")
+var selected_switch: Vector2i:
+	get: return selection.get("switch", VOID_CELL)
+var selected_portal: Vector2i:
+	get: return selection.get("portal", VOID_CELL)
+var selected_gate: int:
+	get: return selection.get("gate", -1)
+var selected_projection: Vector2i:
+	get: return selection.get("projection", VOID_CELL)
 var hover := VOID_CELL
 var previous: Array = []
 var previous_gates: Array = []
@@ -104,12 +112,67 @@ func cell_at(point: Vector2) -> Vector2i:
 
 ## Clear pinned connections before moving or inspecting another tile.
 func clear_inspection() -> void:
-	selected_gate = -1
-	selected_plate = ""
-	selected_projection = VOID_CELL
-	selected_switch = VOID_CELL
-	selected_portal = VOID_CELL
+	selection = {}
 	queue_redraw()
+
+func _select(target: Dictionary) -> void:
+	selection = {} if selection == target else target
+	var message := ""
+	if selected_gate >= 0:
+		message = "Gate requires " + gate_condition(puzzle.gates[selected_gate])
+	elif selected_projection != VOID_CELL:
+		var required: Array = puzzle.projections[selected_projection]
+		message = "Projection requires " + " + ".join(PackedStringArray(required)).replace("@", "L")
+	inspection_changed.emit(message)
+	queue_redraw()
+
+func _gate_target(index: int) -> Dictionary:
+	var gate: Dictionary = puzzle.gates[index]
+	var turn: int = puzzle.turn_index(gate.a, gate.b)
+	return {"gate":index, "turn":turn} if turn >= 0 else {"gate":index}
+
+func _tile_target(cell: Vector2i) -> Dictionary:
+	if cell in puzzle.projections: return {"projection":cell}
+	if cell in puzzle.switches or cell in puzzle.direction_switches: return {"switch":cell}
+	if cell in puzzle.lava: return {"lava":cell}
+	if cell in puzzle.bridges: return {"bridge":cell}
+	var target := {}
+	if cell in puzzle.plates.values(): target.plate = puzzle.plates.find_key(cell)
+	if cell in puzzle.portals: target.portal = cell
+	return target
+
+## Cycle in a fixed order so even a very small door can be selected without pointing.
+func cycle_inspection() -> void:
+	var targets: Array[Dictionary] = []
+	for i in puzzle.gates.size(): targets.append(_gate_target(i))
+	for i in puzzle.turnstiles.size():
+		if not targets.any(func(target): return target.get("turn", -1) == i):
+			targets.append({"turn":i})
+	for cell in puzzle.floor_cells:
+		var target := _tile_target(cell)
+		if not target.is_empty(): targets.append(target)
+	var index := targets.find(selection) + 1
+	_select(targets[index] if index < targets.size() else {})
+
+## Point to the failing edge or landing, including a landing reached partway through a current.
+func inspect_blocked(step: Dictionary) -> void:
+	if not step.has("blocked_cell"): return
+	var cell: Vector2i = step.blocked_cell
+	var from_cell: Vector2i = step.path.back()
+	if cell in puzzle.projections and not puzzle.projection_active(cell):
+		selection = {"projection":cell}
+	elif cell in puzzle.lava and not puzzle.lava_safe(cell, puzzle.tick() + 1):
+		selection = {"lava":cell}
+	elif cell in puzzle.bridges and not puzzle.bridge_active(cell, puzzle.mechanism_state()):
+		selection = {"bridge":cell}
+	else:
+		for i in puzzle.gates.size():
+			var gate: Dictionary = puzzle.gates[i]
+			if (from_cell == gate.a and cell == gate.b) or (from_cell == gate.b and cell == gate.a):
+				selection = _gate_target(i)
+				return
+		var turn: int = puzzle.turn_index(from_cell, cell)
+		if turn >= 0: selection = {"turn":turn}
 
 func _gui_input(event: InputEvent) -> void:
 	if puzzle == null:
@@ -123,25 +186,24 @@ func _gui_input(event: InputEvent) -> void:
 		var cell := cell_at(event.position)
 		var delta: Vector2i = cell - puzzle.player()
 		var gate_index := gate_at(event.position)
-		clear_inspection()
+		var turn := _turn_at(event.position)
 		if gate_index >= 0:
-			selected_gate = gate_index
-			inspection_changed.emit("Gate requires " + gate_condition(puzzle.gates[gate_index]))
-		elif absi(delta.x) + absi(delta.y) == 1 and cell in puzzle.floor_cells:
+			_select(_gate_target(gate_index))
+		elif turn >= 0:
+			_select({"turn":turn})
+		elif not inspect_only and absi(delta.x) + absi(delta.y) == 1 and cell in puzzle.floor_cells:
 			move_requested.emit(delta)
-		elif cell in puzzle.projections:
-			var required: Array = puzzle.projections[cell]
-			selected_projection = cell
-			inspection_changed.emit("Projection requires " + " + ".join(PackedStringArray(required)).replace("@", "L"))
-		elif cell in puzzle.plates.values():
-			selected_plate = puzzle.plates.find_key(cell)
-			if cell in puzzle.portals: selected_portal = cell
-		elif cell in puzzle.switches or cell in puzzle.direction_switches:
-			selected_switch = cell
-		elif cell in puzzle.portals:
-			selected_portal = cell
-		queue_redraw()
+		else:
+			_select(_tile_target(cell))
 		accept_event()
+
+func _turn_at(point: Vector2) -> int:
+	var unit := cell_size()
+	for i in puzzle.turnstiles.size():
+		var edge: Array = puzzle.turnstiles[i]
+		var midpoint := (center_of(edge[0]) + center_of(edge[1])) * 0.5
+		if point.distance_to(midpoint) < minf(unit * 0.34, maxf(6, unit * 0.20)): return i
+	return -1
 
 func gate_at(point: Vector2) -> int:
 	if puzzle == null: return -1
@@ -162,8 +224,18 @@ func gate_condition(gate: Dictionary) -> String:
 	for id in gate.vacant: result += ("  " if not result.is_empty() else "") + "−" + str(id).replace(puzzle.LENS, "L")
 	return result
 
-func _highlight_cell(cell: Vector2i, unit: float) -> void:
+func _highlight_cell(cell: Vector2i, unit: float, vacant: bool = false) -> void:
 	var rect := Rect2(center_of(cell) - Vector2.ONE * unit * 0.44, Vector2.ONE * unit * 0.88)
+	if vacant:
+		# Broken corners and a minus keep an empty condition distinct in grayscale.
+		for sign_ in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
+			var corner: Vector2 = rect.get_center() + sign_ * rect.size * 0.5
+			var arm: Vector2 = sign_ * unit * 0.22
+			draw_polyline(PackedVector2Array([corner - Vector2(arm.x,0), corner, corner - Vector2(0,arm.y)]), active, 1.8, true)
+		var top := rect.get_center() - Vector2(0, unit * 0.41)
+		var half := Vector2(unit * 0.13, 0)
+		draw_line(top - half, top + half, active, 2, true)
+		return
 	draw_rect(rect, Color(active, 0.10))
 	draw_rect(rect, active, false, maxf(1.6, unit * 0.025), true)
 
@@ -463,11 +535,11 @@ func _draw() -> void:
 	var player: Vector2i = puzzle.player()
 	var state: int = puzzle.mechanism_state()
 	var inspected := selected_plate
-	var inspected_projection: Vector2i = hover if hover in puzzle.projections else selected_projection
-	if hover in puzzle.plates.values(): inspected = puzzle.plates.find_key(hover)
-	var linked_switch: Vector2i = hover if hover in puzzle.switches or hover in puzzle.direction_switches else selected_switch
-	var inspected_portal: Vector2i = hover if hover in puzzle.portals else selected_portal
-	var inspected_gate := gate_at(get_local_mouse_position()) if hover != VOID_CELL else -1
+	var inspected_projection: Vector2i = hover if selection.is_empty() and hover in puzzle.projections else selected_projection
+	if selection.is_empty() and hover in puzzle.plates.values(): inspected = puzzle.plates.find_key(hover)
+	var linked_switch: Vector2i = hover if selection.is_empty() and (hover in puzzle.switches or hover in puzzle.direction_switches) else selected_switch
+	var inspected_portal: Vector2i = hover if selection.is_empty() and hover in puzzle.portals else selected_portal
+	var inspected_gate := gate_at(get_local_mouse_position()) if selection.is_empty() and hover != VOID_CELL else -1
 	if inspected_gate < 0: inspected_gate = selected_gate
 	if puzzle.level.has("art"): _draw_room_print(unit)
 	if puzzle.lava_groups > 0: _draw_lava_cycle()
@@ -475,13 +547,16 @@ func _draw() -> void:
 		var rect := Rect2(center_of(cell) - Vector2.ONE * (unit - gap) * 0.5, Vector2.ONE * (unit - gap))
 		if cell in puzzle.projections:
 			_draw_projection(cell, rect, unit)
-			if inspected in puzzle.projections[cell]: _highlight_cell(cell, unit)
+			if cell == selected_projection or inspected in puzzle.projections[cell]: _highlight_cell(cell, unit)
 			continue
 		if puzzle.lava.has(cell):
 			_draw_lava(cell, rect)
+			if selection.has("lava") and puzzle.lava[cell] == puzzle.lava[selection.lava]:
+				_highlight_cell(cell, unit)
 			continue
 		if puzzle.bridges.has(cell):
 			_draw_bridge(cell, rect, state)
+			if selection.get("bridge", VOID_CELL) == cell: _highlight_cell(cell, unit)
 			continue
 		var fill := floor_color
 		match puzzle.level.get("art", ""):
@@ -529,12 +604,15 @@ func _draw() -> void:
 		_draw_switch(center_of(cell), unit, state)
 	for cell in puzzle.direction_switches:
 		_draw_direction_switch(center_of(cell), unit)
+		if selection.has("turn") and int(puzzle.direction_switches[cell]) & (2 << selection.turn):
+			_highlight_cell(cell, unit)
+	if linked_switch != VOID_CELL: _highlight_cell(linked_switch, unit)
 	for id in puzzle.plates:
 		var cell: Vector2i = puzzle.plates[id]
 		_draw_plate(id, unit)
 		if id == inspected or id in puzzle.projections.get(inspected_projection, []): _highlight_cell(cell, unit)
 		if inspected_gate >= 0 and (id in puzzle.gates[inspected_gate].requires or id in puzzle.gates[inspected_gate].vacant):
-			_highlight_cell(cell, unit)
+			_highlight_cell(cell, unit, id in puzzle.gates[inspected_gate].vacant)
 	var exit_center := center_of(puzzle.goal)
 	var exit_rect := Rect2(exit_center - Vector2.ONE * unit * 0.205, Vector2.ONE * unit * 0.41)
 	draw_rect(exit_rect, ink, false, maxf(1.3, unit * 0.019), true)
@@ -556,13 +634,19 @@ func _draw() -> void:
 			var closed_ink := muted.lightened(0.10) if not signal_colors.is_empty() else ink
 			draw_line(middle - end, middle + end, closed_ink, width, true)
 		var highlighted: bool = i == inspected_gate or inspected in gate.requires or inspected in gate.vacant
-		if highlighted:
+		if highlighted and open:
+			for side in [-1, 1]:
+				draw_circle(middle + end * side * 0.84, width * 1.2, active, true, -1, true)
+		elif highlighted:
 			draw_line(middle - end, middle + end, Color(active, 0.35), width + 5, true)
 		_draw_gate_conditions(gate, unit, highlighted)
 
 	# Keep the direction readable when an edge also has a pressure condition.
 	for i in puzzle.turnstiles.size():
 		_draw_turnstile(i, unit, state)
+		if selection.get("turn", -1) == i or int(puzzle.direction_switches.get(linked_switch, 0)) & (2 << i):
+			var turn_center := (center_of(puzzle.turnstiles[i][0]) + center_of(puzzle.turnstiles[i][1])) * 0.5
+			draw_arc(turn_center, unit * 0.28, 0, TAU, 32, active, 1.6, true)
 	if show_routes:
 		for i in puzzle.echoes.size():
 			for step in puzzle.echo_steps[i]:

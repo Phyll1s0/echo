@@ -174,7 +174,8 @@ func turn_direction(index: int, state: int) -> Vector2i:
 	var direction: Vector2i = edge[1] - edge[0]
 	return -direction if (state & (2 << index)) != 0 else direction
 
-func _turn_index(origin: Vector2i, target: Vector2i) -> int:
+## A pressure gate and a turnstile may share the same edge.
+func turn_index(origin: Vector2i, target: Vector2i) -> int:
 	for i in turnstiles.size():
 		var edge: Array = turnstiles[i]
 		if (origin == edge[0] and target == edge[1]) or (origin == edge[1] and target == edge[0]):
@@ -184,7 +185,7 @@ func _turn_index(origin: Vector2i, target: Vector2i) -> int:
 func _triggers(origin: Vector2i, target: Vector2i) -> int:
 	var mask := 1 if target in switches else 0
 	mask |= int(direction_switches.get(target, 0))
-	var index := _turn_index(origin, target)
+	var index := turn_index(origin, target)
 	if index >= 0 and index not in controlled_turnstiles:
 		mask |= 2 << index
 	return mask
@@ -222,7 +223,7 @@ func _landing_reason(destination: Vector2i) -> String:
 func _edge_reason(origin: Vector2i, destination: Vector2i) -> String:
 	var reason := _landing_reason(destination)
 	if not reason.is_empty(): return reason
-	var turn := _turn_index(origin, destination)
+	var turn := turn_index(origin, destination)
 	var delta := destination - origin
 	if turn >= 0 and delta != turn_direction(turn, mechanism_state()):
 		return "Follow the arrow."

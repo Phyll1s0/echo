@@ -81,6 +81,7 @@ The release is deployed at `/echo/` through the existing [personal-site reposito
 | Leave an echo | Enter or **Leave an Echo** |
 | Undo one beat | Z, Backspace, or **Undo** |
 | Open or close the timeline | Select the **Beat** counter or press Space |
+| Inspect a mechanism | Select it on the timeline board, or press I to cycle through mechanisms |
 | Preview a beat | Drag a track, or use Left and Right to scrub and Up and Down to change tracks |
 | Restart the room, clearing all echoes and the current route | R or Pause → **Restart Room** |
 | Edit the latest recording | Pause → **Edit Last Echo**, then undo steps or continue walking |
@@ -97,6 +98,10 @@ Choose **English** or **Simplified Chinese** in the language row at the top of S
 ### Change one beat
 
 Open **Timeline** to see when each echo reaches a plate, crosses a gate, takes a portal, or hits a switch. A ride through several tiles still takes one beat. Beyond your last move, the preview shows only recorded echoes. Your next move can still change what happens. Close the preview to return to the exact board you left.
+
+**When does the gate open?** Select the door on the timeline board. The dots below the beat numbers mark when the door is open for your next move. Scrub across them to see which plates are still missing, whether a lens has both occupants, or which plate needs to clear. Select the same door again to release it. If you inspect a gate in the room first, the timeline will remember your selection.
+
+Try a projection, a switch or a lava tile, too. A switch reveals the directions of its linked arrows. Lava marks the beats when a step onto that group would land safely. The preview only uses your own routes.
 
 Select **You** to rewind your current route. Select an echo and a beat to edit that recording. After confirmation the game keeps the steps up to that beat and drops the later routes that depended on it. **Pause → Cancel Edit** restores your original plan, even after a reload, until you seal a new route or complete the room.
 

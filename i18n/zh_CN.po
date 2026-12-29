@@ -1612,11 +1612,11 @@ msgstr "拖动轨道，预览每一拍。"
 msgid "Editing · Pause to cancel"
 msgstr "编辑中 · 可在暂停菜单取消"
 
-msgid "Tap the beat counter to preview or edit any route."
-msgstr "轻点节拍数，即可预览或编辑任意一条路线。"
+msgid "Tap the beat counter to preview or edit routes. Tap a gate to mark its open beats."
+msgstr "轻点节拍数，预览或编辑路线。点选一扇门，时间轴上会标出它开启的节拍。"
 
-msgid "Press Space to preview or edit a route on the timeline."
-msgstr "按空格键打开时间轴，预览或编辑路线。"
+msgid "Space opens the timeline. Click a gate to mark its open beats, or press I to cycle through mechanisms."
+msgstr "按空格键打开时间轴。点击门查看开启的节拍，或按 I 依次查看机关。"
 
 msgid "Pendulum"
 msgstr "钟摆"
@@ -1677,3 +1677,60 @@ msgstr "走下弧时，A 和 C 要同时亮起，B 要空着。让一道回声�
 
 msgid "Record LLULULULUUUUUURURURUUULDURDULDRUL, then RRURURURUURULUUULULULULDDLDURURUL, then RRURULULLLLDDLULULUULURRRRU. Walk LLULURURRRRDDLDRURURURUURULLLULLLD."
 msgstr "先录制 LLULULULUUUUUURURURUUULDURDULDRUL，再录制 RRURURURUURULUUULULULULDDLDURURUL，再录制 RRURULULLLLDDLULULUULURRRRU，最后走 LLULURURRRRDDLDRURURURUURULLLULLLD。"
+
+msgid "Open"
+msgstr "开启"
+
+msgid "Opens"
+msgstr "可过"
+
+msgid "%s only"
+msgstr "仅可 %s"
+
+msgid "Lit"
+msgstr "点亮"
+
+msgid "Closed"
+msgstr "关闭"
+
+msgid "Light %s"
+msgstr "点亮 %s"
+
+msgid "Clear %s"
+msgstr "腾空 %s"
+
+msgid "%s empty"
+msgstr "%s 留空"
+
+msgid "Linked arrows"
+msgstr "联动箭头"
+
+msgid "Switches the two bridge sets"
+msgstr "切换两组桥面"
+
+msgid "Switch controlled"
+msgstr "由开关控制方向"
+
+msgid "Reverses after crossing"
+msgstr "穿过后反向"
+
+msgid "Bridge raised"
+msgstr "桥面已展开"
+
+msgid "Bridge folded"
+msgstr "桥面已收起"
+
+msgid "Safe next beat"
+msgstr "下一拍可走"
+
+msgid "Sinks next beat"
+msgstr "下一拍下沉"
+
+msgid "Lava %d"
+msgstr "岩浆 %d"
+
+msgid "Safe"
+msgstr "可走"
+
+msgid "Tap a gate or bridge to track it."
+msgstr "点选门或桥，查看开启的节拍。"
