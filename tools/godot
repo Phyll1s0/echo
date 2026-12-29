@@ -1,0 +1,19 @@
+#!/bin/sh
+# Use the project engine without changing the system Godot for other games.
+set -eu
+if [ -n "${GODOT:-}" ]; then
+    engine=$GODOT
+elif [ -x "$HOME/Applications/Godot 4.8.app/Contents/MacOS/Godot" ]; then
+    engine="$HOME/Applications/Godot 4.8.app/Contents/MacOS/Godot"
+else
+    engine=$(command -v godot || command -v godot4 || true)
+fi
+if [ -z "$engine" ]; then
+    echo 'Install Godot 4.8 or set GODOT to its executable.' >&2
+    exit 1
+fi
+version=$("$engine" --version)
+case "$version" in
+    4.8.stable.*|4.8.[0-9]*.stable.*) exec "$engine" "$@" ;;
+    *) echo "ECHO needs Godot 4.8 stable. Found $version. Set GODOT to the correct executable." >&2; exit 1 ;;
+esac

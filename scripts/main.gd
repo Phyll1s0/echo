@@ -693,10 +693,21 @@ func _save_session() -> void:
 	if not store.flush():
 		status_text = store.last_error
 
+func _gate_caption(condition: String) -> String:
+	# The board uses minus signs for vacant plates. Spell them out in prose.
+	var parts := condition.split("−")
+	var active := parts[0].strip_edges()
+	if parts.size() == 1:
+		return tr("Gate requires %s") % active
+	var empty := " + ".join(parts.slice(1))
+	if active.is_empty():
+		return tr("Gate needs empty %s") % empty
+	return tr("%s active · %s empty") % [active, empty]
+
 func _refresh_gate_caption() -> void:
 	if not is_instance_valid(board) or not is_instance_valid(capacity_label): return
 	capacity_label.text = tr("  /  Echoes  %d / %d") % [session.echoes.size(), session.level.max_echoes]
-	if board.cell_size() >= 26: return
+	if board.cell_size() >= Board.SIGNAL_TEXT_SIZE: return
 	var adjacent: Array[String] = []
 	var condition := ""
 	var arrows := {Vector2i.LEFT: "←", Vector2i.RIGHT: "→", Vector2i.UP: "↑", Vector2i.DOWN: "↓"}
@@ -705,17 +716,15 @@ func _refresh_gate_caption() -> void:
 			var toward: Vector2i = gate.b if session.player() == gate.a else gate.a
 			condition = board.gate_condition(gate)
 			adjacent.append(arrows[toward - session.player()] + " " + condition)
-	if adjacent.size() == 1:
-		capacity_label.text = "  /  " + (tr("Gate requires %s") % condition)
-	elif adjacent.size() > 1:
+	for direction in arrows:
+		var required: Array = session.projections.get(session.player() + direction, [])
+		if not required.is_empty():
+			var signals := " + ".join(PackedStringArray(required)).replace(Puzzle.LENS, "L")
+			adjacent.append(arrows[direction] + " " + signals)
+	if adjacent.size() == 1 and not condition.is_empty():
+		capacity_label.text = "  /  " + _gate_caption(condition)
+	elif not adjacent.is_empty():
 		capacity_label.text = "  /  " + "   ".join(adjacent)
-	elif session.level.chapter == EXTRA:
-		for direction in arrows:
-			var required: Array = session.projections.get(session.player() + direction, [])
-			if not required.is_empty():
-				adjacent.append(arrows[direction] + " " + " + ".join(PackedStringArray(required)))
-		if not adjacent.is_empty():
-			capacity_label.text = "  /  " + "   ".join(adjacent)
 
 func _refresh() -> void:
 	if screen != "game":
@@ -727,7 +736,7 @@ func _refresh() -> void:
 	if status_text.begins_with("Projection requires "):
 		message_label.text = tr("Projection requires %s") % status_text.trim_prefix("Projection requires ")
 	if status_text.begins_with("Gate requires "):
-		message_label.text = tr("Gate requires %s") % status_text.trim_prefix("Gate requires ")
+		message_label.text = _gate_caption(status_text.trim_prefix("Gate requires "))
 	elif status_text.begins_with("Gate needs empty "):
 		message_label.text = tr("Gate needs empty %s") % status_text.trim_prefix("Gate needs empty ")
 	seal_button.disabled = not session.can_seal()
@@ -749,8 +758,12 @@ func try_move(delta: Vector2i) -> void:
 	var gate_states: Array = []
 	for gate in session.gates:
 		gate_states.append(session.gate_open(gate))
+	board.clear_inspection()
 	if not session.move(delta):
-		status_text = session.blocked_reason(delta)
+		var blocked: Dictionary = session.resolve_move(delta)
+		status_text = blocked.reason
+		if status_text.begins_with("Projection requires "):
+			board.selected_projection = blocked.blocked_cell
 		_refresh()
 		return
 	status_text = ""
@@ -776,6 +789,7 @@ func seal_route() -> void:
 		_refresh()
 		return
 	board.cancel_animation()
+	board.clear_inspection()
 	status_text = ""
 	_play("record")
 	ambient.on_seal()
@@ -784,6 +798,7 @@ func seal_route() -> void:
 
 func undo_move() -> void:
 	if session.undo():
+		board.clear_inspection()
 		ambient.stop_feedback()
 		board.cancel_animation()
 		status_text = ""
@@ -841,7 +856,7 @@ func _edit_timeline(actor: int, beat: int) -> void:
 func next_hint() -> void:
 	# Once revealed, the worked route stays one tap away throughout this attempt.
 	hint_index = mini(hint_index + 1, session.level.hints.size())
-	if compact_ui() or touch_controls or hint_index == session.level.hints.size():
+	if modal_kind == "hint" or compact_ui() or touch_controls or hint_index == session.level.hints.size():
 		_show_hint_sheet()
 	else:
 		status_text = _hint_text()

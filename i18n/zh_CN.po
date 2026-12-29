@@ -92,6 +92,9 @@ msgstr "请沿箭头方向通过。"
 msgid "Two selves must meet on L."
 msgstr "需要两个自己在 L 上相遇。"
 
+msgid "%s active · %s empty"
+msgstr "点亮 %s，%s 留空"
+
 msgid "Gate requires %s"
 msgstr "需要同时踩住 %s。"
 
@@ -1297,9 +1300,6 @@ msgstr "先录制 RRURRDDLLURDL，再录制 LLULDDLUURDDR，最后走 RRURDRULDD
 
 msgid "A projector makes its matching holographic tiles solid before your move. When its last occupant leaves, the light fades. You can step off a vanished tile; echoes finish their recorded routes."
 msgstr "投影器在你移动之前亮起，才能踏入对应的全息格。最后一个人离开，光就消失。你可以走出已经消失的格子，回声也会完成录下的路线。"
-
-msgid "This holographic bridge needs its projector."
-msgstr "这座全息桥需要对应的投影器亮起。"
 
 msgid "Orbital Rendezvous"
 msgstr "轨道会合"

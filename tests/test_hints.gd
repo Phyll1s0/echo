@@ -1,5 +1,43 @@
 extends "res://tests/test_ui.gd"
 
+func test_compact_projection(id: String, signals: String) -> void:
+	for use_pad in [false, true]:
+		ui.open_level(ui.room_index(id), false, false)
+		await settle()
+		verify(ui.capacity_label.text.contains("↑ " + signals), id + " names the adjacent projection before moving")
+		if use_pad:
+			await click_named("Move up")
+		else:
+			await key(KEY_UP)
+		verify(ui.session.tick() == 0, id + " rejects an unpowered crossing without advancing time")
+		verify(ui.message_label.visible and ui.message_label.text.contains(signals), id + " identifies the missing signals")
+		verify(ui.board.selected_projection == ui.session.player() + Vector2i.UP, id + " highlights the failed span")
+		await key(KEY_LEFT)
+		verify(ui.session.tick() == 1 and ui.board.selected_projection == ui.board.VOID_CELL, id + " clears the highlight on a legal step")
+
+func test_desktop_hint_navigation() -> void:
+	root.size = Vector2i(1280,820)
+	ui.touch_controls = false
+	TranslationServer.set_locale("en")
+	ui.open_level(ui.room_index("X08"), false, false)
+	await settle()
+	var hints: Array = ui.session.level.hints
+	for step in hints.size() + 1:
+		await key(KEY_H)
+	verify(ui.route_hint != null, "Desktop hints reach the example route")
+	for use_key in [false, true]:
+		await click_named("Previous")
+		await click_named("Previous")
+		verify(ui.modal_kind == "hint" and has_label(ui.modal, hints[-3]), "Previous returns to the penultimate written hint")
+		if use_key:
+			await key(KEY_H)
+		else:
+			await click_named("Next Hint")
+		verify(ui.modal_kind == "hint" and has_label(ui.modal, hints[-2]), "The next hint replaces the visible sheet on desktop")
+		await click_named("Example Route")
+		verify(ui.route_hint != null and ui.session.tick() == 0, "Hint navigation returns to the example without moving")
+	await key(KEY_ESCAPE)
+
 func _run() -> void:
 	root.min_size = Vector2i.ONE
 	root.size = Vector2i(320,568)
@@ -35,8 +73,10 @@ func _run() -> void:
 	verify(ui.capacity_label.text.contains("→ A") and ui.capacity_label.text.contains("← B"), "Between two star gates both directions must be readable")
 	await key(KEY_LEFT)
 	verify(ui.capacity_label.text.contains("← −A") and ui.capacity_label.text.contains("→ B"), "The last star gate needs A empty")
-	root.size = Vector2i(320,568)
+	await test_compact_projection("43", "A")
 	ui.show_rooms("Extra")
+	await test_compact_projection("X07", "A + B + C")
+	root.size = Vector2i(320,568)
 	for locale in ["en", "zh_CN"]:
 		TranslationServer.set_locale(locale)
 		ui.open_level(1, false, false)
@@ -60,6 +100,7 @@ func _run() -> void:
 		verify(ui.route_hint.next_step == 1, "Reopen on the next arrow after moving")
 		await capture("hint-portrait-"+locale)
 		await key(KEY_ESCAPE)
+	await test_desktop_hint_navigation()
 	DirAccess.remove_absolute(path)
 	print("ECHO hints: %d checks; %d failures." % [checks, failures])
 	quit(1 if failures else 0)

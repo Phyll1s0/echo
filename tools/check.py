@@ -1,5 +1,6 @@
 """Run the campaign oracle and actual Godot tests. Pass --visual for rendered QA."""
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -9,9 +10,9 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("--visual", action="store_true")
 args = parser.parse_args()
-godot = shutil.which("godot") or shutil.which("godot4")
+godot = str(root / "tools/godot") if os.name == "posix" else os.environ.get("GODOT") or shutil.which("godot") or shutil.which("godot4")
 if not godot:
-    raise SystemExit("Godot 4.6 is required.")
+    raise SystemExit("Godot 4.8 is required.")
 
 
 def run(command, marker=None):
@@ -24,7 +25,7 @@ def run(command, marker=None):
         raise SystemExit(1)
 
 
-run([sys.executable, "tools/verify_levels.py"], "X04 Switchyard")
+run([sys.executable, "tools/verify_levels.py"], "X08 Astrolabe")
 run([godot, "--headless", "--editor", "--import", "--path", "."])
 run([godot, "--headless", "--path", ".", "--script", "tests/test_rules.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_transport.gd"], "0 failures.")
@@ -43,4 +44,5 @@ run(ui_args, "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_guides.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_chapters.gd"], "0 failures.")
 run([godot, "--headless", "--path", ".", "--script", "tests/test_composition.gd"], "0 failures.")
+run([godot, "--headless", "--path", ".", "--script", "tests/test_mobile.gd"], "0 failures.")
 print("All ECHO checks passed.")

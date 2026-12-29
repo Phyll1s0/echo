@@ -27,6 +27,7 @@ func _run() -> void:
 		var middle: Vector2 = (ui.board.center_of(gate.a) + ui.board.center_of(gate.b)) * 0.5
 		await click(ui.board.global_position + middle)
 		verify(ui.board.selected_gate == ui.session.gates.size()-1 and ui.status_text == "Gate requires B  −A", "A door edge reveals its full occupied and empty conditions")
+		verify(ui.message_label.text == "B active · A empty", "Inspection separates required and vacant plates")
 		verify(ui.session.snapshot() == snapshot, "Inspecting a door costs no beat and changes no recording")
 		ui.open_level(ui.room_index("28"), false, false)
 		await settle()
@@ -40,6 +41,11 @@ func _run() -> void:
 		verify(ui.board.selected_projection == projected and ui.status_text == "Projection requires A + B", "A projected span reveals both power sources")
 		verify(ui.session.snapshot() == snapshot, "Inspecting a projection preserves the beat and recordings")
 	# The twofold composition offers distinct, legal plans for either door.
+	TranslationServer.set_locale("zh_CN")
+	verify(ui._gate_caption("A + B  −C") == "点亮 A + B，C 留空", "Chinese distinguishes a plate that must stay empty")
+	verify(ui._gate_caption("L  −A") == "点亮 L，A 留空", "Lens and empty plate are separate requirements")
+	verify(ui._gate_caption("−L") == tr("Gate needs empty %s") % "L", "An empty lens has no occupancy requirement")
+	TranslationServer.set_locale("en")
 	root.size = Vector2i(390,664)
 	for plan in JSON.parse_string(FileAccess.get_file_as_string("res://tests/composition_routes.json")):
 		ui.open_level(ui.room_index(plan.id), false, false)

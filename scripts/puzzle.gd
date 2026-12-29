@@ -213,7 +213,8 @@ func _landing_reason(destination: Vector2i) -> String:
 	if not lava_safe(destination, tick() + 1):
 		return "That group sinks on the next beat."
 	if not projection_active(destination):
-		return "This holographic bridge needs its projector."
+		var missing: Array = projections[destination].filter(func(id): return not plate_on(id))
+		return "Projection requires " + " + ".join(PackedStringArray(missing)).replace(LENS, "L")
 	if not bridge_active(destination, mechanism_state()):
 		return "This bridge is folded."
 	return ""
@@ -247,12 +248,16 @@ func resolve_move(delta: Vector2i) -> Dictionary:
 	while true:
 		var target := origin + direction
 		step.reason = _edge_reason(origin, target)
-		if not step.reason.is_empty(): return step
+		if not step.reason.is_empty():
+			step.blocked_cell = target
+			return step
 		step.path.append(target)
 		if portals.has(target):
 			target = portals[target]
 			step.reason = _landing_reason(target)
-			if not step.reason.is_empty(): return step
+			if not step.reason.is_empty():
+				step.blocked_cell = target
+				return step
 			step.jumps.append(step.path.size())
 			step.path.append(target)
 		# A portal's exit never immediately teleports back. An arrow there can

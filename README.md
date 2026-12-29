@@ -4,7 +4,7 @@ Every step you take moves your past selves, too.
 
 **[Play in your browser](https://phyll1s0.com/echo/)** — on desktop or phone.
 
-ECHO is a minimalist, turn-based puzzle game built with Godot 4.6.2. Record a route, leave an echo, and work alongside your previous selves through forty-four rooms across eleven chapters and five optional Extra challenges. Take your time. The world advances only when you move.
+ECHO is a minimalist, turn-based puzzle game built with Godot 4.8. Record a route, leave an echo, and work alongside your previous selves through forty-four rooms across eleven chapters and five optional Extra challenges. Take your time. The world advances only when you move.
 
 Paper-white backgrounds, dark ink, and sparse dots frame the interface. The first four chapters explore pale green forests, blue seas, sandy hills, and a violet eclipse. Chapter V, **Nocturne**, shifts to black backgrounds and bright pieces. Chapter VI, **Wonderland**, adds coral-pink paper, a playable Ferris wheel with a switch at the axle, and a carousel controlled from another branch. Chapter VII, **Inferno**, pairs charcoal and ember orange with four groups of sinking lava tiles. The interface defaults to English, with Simplified Chinese available in Settings.
 
@@ -40,17 +40,17 @@ Four more rooms now turn their chapter motifs into playable routes: [**08 Interl
 
 ## Run
 
-Open `project.godot` in Godot 4.6.2 and press **F5**, or launch it from the command line:
+Open `project.godot` in Godot 4.8 and press **F5**. On macOS and Linux, the launcher checks the engine version before opening the project. It uses the executable in `GODOT` if set, then `~/Applications/Godot 4.8.app`, then Godot on your PATH. On Windows run the Godot 4.8 executable directly.
 
 ```sh
-godot --path .
+./tools/godot --path .
 ```
 
-To build the macOS app, install the Godot 4.6.2 export templates, then run these commands from the project directory. Extract `ECHO.zip` to get `ECHO.app`.
+To build the macOS app, install the Godot 4.8 export templates, then run these commands from the project directory. Extract `ECHO.zip` to get `ECHO.app`.
 
 ```sh
 mkdir -p builds/macos
-godot --headless --path . --export-release macOS builds/macos/ECHO.zip
+./tools/godot --headless --path . --export-release macOS builds/macos/ECHO.zip
 ```
 
 ## Web and mobile
@@ -59,7 +59,7 @@ The Web build uses the same Godot puzzle rules and includes both the campaign an
 
 ```sh
 mkdir -p builds/web
-godot --headless --path . --export-release Web builds/web/index.html
+./tools/godot --headless --path . --export-release Web builds/web/index.html
 python3 tools/serve_web.py
 ```
 
@@ -231,8 +231,8 @@ An independent Python model checks maps and example solutions, then searches for
 Phone checks exercise every room at 320×568, 390×664, 844×390, 844×300, 750×279 (landscape safe area), and 768×1024. Browser tests use real touch and keyboard events, verify echo completion and undo, rotate during a round, switch languages, reload saved progress, and check loading failure handling.
 
 ```sh
-godot --headless --path . --script tests/test_mobile.gd
-godot --headless --path . --script tests/test_timeline.gd
+./tools/godot --headless --path . --script tests/test_mobile.gd
+./tools/godot --headless --path . --script tests/test_timeline.gd
 # With Playwright installed and the preview server running:
 node tools/check_web.cjs
 BROWSER=webkit node tools/check_web.cjs

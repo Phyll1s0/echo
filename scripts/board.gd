@@ -16,6 +16,7 @@ var piece_shadow := Color("0c1115")
 var signal_colors: Dictionary = {}
 var dark_board := true
 var piece_scale := 1.0
+const SIGNAL_TEXT_SIZE := 27.0
 const VOID_CELL := Vector2i(-999, -999)
 var puzzle
 var font: Font
@@ -101,6 +102,15 @@ func cell_at(point: Vector2) -> Vector2i:
 	var local := (point - origin()) / cell_size()
 	return Vector2i(floori(local.x), floori(local.y))
 
+## Clear pinned connections before moving or inspecting another tile.
+func clear_inspection() -> void:
+	selected_gate = -1
+	selected_plate = ""
+	selected_projection = VOID_CELL
+	selected_switch = VOID_CELL
+	selected_portal = VOID_CELL
+	queue_redraw()
+
 func _gui_input(event: InputEvent) -> void:
 	if puzzle == null:
 		return
@@ -113,11 +123,7 @@ func _gui_input(event: InputEvent) -> void:
 		var cell := cell_at(event.position)
 		var delta: Vector2i = cell - puzzle.player()
 		var gate_index := gate_at(event.position)
-		selected_gate = -1
-		selected_plate = ""
-		selected_projection = VOID_CELL
-		selected_switch = VOID_CELL
-		selected_portal = VOID_CELL
+		clear_inspection()
 		if gate_index >= 0:
 			selected_gate = gate_index
 			inspection_changed.emit("Gate requires " + gate_condition(puzzle.gates[gate_index]))
@@ -215,7 +221,7 @@ func condition_layout(gate: Dictionary) -> Array:
 		# Equal entrances share a single condition, centred above the exit.
 		if gate != exit_gates[0]: return []
 		center = center_of(puzzle.goal) + Vector2(0, -unit * 0.65)
-	var radius := unit * 0.10 if unit < 26 else clampf(unit * 0.12, 4.4, 10)
+	var radius := unit * 0.10 if unit < SIGNAL_TEXT_SIZE else clampf(unit * 0.12, 4.4, 10)
 	var gap := maxf(1.5, unit * 0.045)
 	var result: Array = []
 	var span := 0.0
@@ -236,7 +242,7 @@ func _draw_gate_conditions(gate: Dictionary, unit: float, highlighted: bool) -> 
 		if item.vacant: met = puzzle.plates[item.id] not in puzzle.occupied()
 		var color: Color = active if met or highlighted else muted
 		if not signal_colors.is_empty(): color = _signal_color(item.id, met or highlighted)
-		if unit < 26:
+		if unit < SIGNAL_TEXT_SIZE:
 			draw_circle(center, maxf(1.1, r * 0.70), color, not item.vacant, 1.0 if item.vacant else -1.0, true)
 			continue
 		draw_circle(center, r + 1, floor_color, true, -1, true)
@@ -281,7 +287,7 @@ func _draw_projection(cell: Vector2i, rect: Rect2, unit: float) -> void:
 	while puzzle.projections.get(Vector2i(right+1,cell.y),[]) == puzzle.projections[cell]: right += 1
 	if cell.x != floori((left+right)/2.0): return
 	var label := "".join(PackedStringArray(puzzle.projections[cell])).replace("@","L")
-	if unit < 27:
+	if unit < SIGNAL_TEXT_SIZE:
 		for i in label.length():
 			var dot := rect.get_center() + Vector2((i-(label.length()-1)*0.5)*4.0,-unit*0.22)
 			draw_circle(dot, 1.2, light if enabled else Color(light,0.96), true, -1, true)
